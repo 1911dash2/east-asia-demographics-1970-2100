@@ -1,0 +1,1356 @@
+#!/usr/bin/env python3
+"""
+Build self-contained interactive HTML artifact for East Asia Birth Rate & Total Population Projections.
+"""
+
+import json
+import os
+import sys
+from pathlib import Path
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+ROOT_DIR = SCRIPT_DIR.parent
+sys.path.insert(0, str(SCRIPT_DIR))
+import model_demographics as md
+
+DATA_PATH = str(ROOT_DIR / "data" / "east_asia_demographics_1970_2100.json")
+DOCS_DIR = str(ROOT_DIR / "docs")
+os.makedirs(DOCS_DIR, exist_ok=True)
+
+with open(DATA_PATH, "r", encoding="utf-8") as f:
+    payload = json.load(f)
+
+male2025, female2025 = md.build_china_2025_pyramid()
+# Calibrate base_mult & fert_cal identically to Python model for exact parity in JS live simulator
+lo_m, hi_m = 0.4, 3.0
+for _ in range(40):
+    mid_m = 0.5 * (lo_m + hi_m)
+    d_try = sum(male2025[a] * md.gompertz_qx(a, "M", mid_m) + female2025[a] * md.gompertz_qx(a, "F", mid_m) for a in range(101))
+    if d_try < 11.31:
+        lo_m = mid_m
+    else:
+        hi_m = mid_m
+base_mult = 0.5 * (lo_m + hi_m)
+w2025 = md.fertility_schedule(29.6)
+fert_cal = 7.92 / (0.98 * sum(w2025[a] * female2025[a] for a in range(15, 50)))
+
+payload["pyramid_2025"] = {
+    "male": [round(x, 5) for x in male2025],
+    "female": [round(x, 5) for x in female2025],
+    "base_mult": round(base_mult, 6),
+    "fert_cal": round(fert_cal, 6),
+}
+
+json_blob = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+
+HTML_TEMPLATE = r"""<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>东亚参照下的人口出生率与总人口预估</title>
+<style>
+  :root {
+    --bg: #F8FAFC;
+    --card: #FFFFFF;
+    --border: #E2E8F0;
+    --text: #0F172A;
+    --sub: #475569;
+    --muted: #64748B;
+    --chn: #C81D25;
+    --chn-hi: #E06D53;
+    --chn-lo: #7A1C24;
+    --chn-un: #8B6B3E;
+    --custom: #7C3AED;
+    --jpn: #1D5B9B;
+    --kor: #008B74;
+    --twn: #D97706;
+    --accent-bg: #F1F5F9;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.58;
+    padding: 24px 20px 56px;
+  }
+  .container { max-width: 1360px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+    color: #F8FAFC;
+    border-radius: 16px;
+    padding: 28px 32px;
+    margin-bottom: 20px;
+    box-shadow: 0 10px 28px rgba(15,23,42,0.12);
+  }
+  .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .badge {
+    font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+    background: rgba(255,255,255,0.12); color: #E2E8F0; letter-spacing: 0.2px;
+  }
+  .badge.highlight { background: rgba(200,29,37,0.85); color: #FFF; }
+  header h1 { font-size: 25px; font-weight: 800; margin-bottom: 8px; letter-spacing: -0.3px; }
+  header p { font-size: 14px; color: #CBD5E1; max-width: 1120px; }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+  @media (max-width: 980px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .kpi-grid { grid-template-columns: 1fr; } }
+  .kpi-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    border-top: 4px solid var(--chn);
+    box-shadow: 0 2px 6px rgba(15,23,42,0.03);
+  }
+  .kpi-card.jpn { border-top-color: var(--jpn); }
+  .kpi-card.kor { border-top-color: var(--kor); }
+  .kpi-card.twn { border-top-color: var(--twn); }
+  .kpi-title { font-size: 12.5px; font-weight: 700; color: var(--sub); display: flex; justify-content: space-between; }
+  .kpi-main { font-size: 24px; font-weight: 800; margin: 6px 0 4px; color: var(--text); }
+  .kpi-main span { font-size: 13.5px; font-weight: 600; color: var(--sub); margin-left: 6px; }
+  .kpi-foot { font-size: 12px; color: var(--muted); }
+
+  .section-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 24px;
+    margin-bottom: 22px;
+    box-shadow: 0 3px 10px rgba(15,23,42,0.035);
+  }
+  .section-head {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start;
+    gap: 12px; margin-bottom: 14px;
+  }
+  .section-head h2 { font-size: 19px; font-weight: 800; color: var(--text); }
+  .section-head p { font-size: 13px; color: var(--sub); margin-top: 3px; }
+
+  .toolbar {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  }
+  .seg-group {
+    display: inline-flex; flex-wrap: wrap; background: var(--accent-bg);
+    padding: 4px; border-radius: 10px; gap: 4px;
+  }
+  .seg-btn {
+    border: none; background: transparent; color: var(--sub);
+    font-size: 12.5px; font-weight: 600; padding: 6px 12px; border-radius: 7px;
+    cursor: pointer; transition: all 0.15s; font-family: inherit;
+  }
+  .seg-btn:hover { color: var(--text); background: rgba(255,255,255,0.6); }
+  .seg-btn.active {
+    background: #FFFFFF; color: var(--text);
+    box-shadow: 0 1px 4px rgba(15,23,42,0.1);
+  }
+  .seg-btn.warn.active { background: #FEF2F2; color: #B91C1C; }
+  .dl-btn {
+    border: 1px solid var(--border); background: #FFF; color: var(--sub);
+    font-size: 12px; font-weight: 600; padding: 6px 11px; border-radius: 8px;
+    cursor: pointer; font-family: inherit;
+  }
+  .dl-btn:hover { background: var(--accent-bg); color: var(--text); }
+
+  .coord-callout {
+    background: #F8FAFC;
+    border-left: 4px solid #1D5B9B;
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin-bottom: 14px;
+    font-size: 13px;
+    color: #1E293B;
+  }
+  .coord-callout.warn {
+    background: #FEF2F2;
+    border-left-color: #DC2626;
+    color: #7F1D1D;
+  }
+  .coord-callout strong { font-weight: 700; }
+
+  .legend-bar {
+    display: flex; flex-wrap: wrap; gap: 14px; align-items: center;
+    padding: 8px 12px; background: #FAFBFD; border: 1px solid #EDF2F7;
+    border-radius: 8px; margin-bottom: 12px; font-size: 12.5px;
+  }
+  .leg-item {
+    display: inline-flex; align-items: center; gap: 6px; cursor: pointer; user-select: none;
+    color: var(--text); font-weight: 600;
+  }
+  .leg-item.off { opacity: 0.35; }
+  .swatch { width: 20px; height: 3px; border-radius: 2px; display: inline-block; }
+  .swatch.dash { background: repeating-linear-gradient(90deg, currentColor 0 5px, transparent 5px 9px); height: 2.5px; }
+  .swatch.dot { background: repeating-linear-gradient(90deg, currentColor 0 2.5px, transparent 2.5px 5.5px); height: 2.5px; }
+
+  .canvas-wrap {
+    position: relative;
+    width: 100%;
+    height: 460px;
+  }
+  canvas { width: 100%; height: 100%; display: block; cursor: crosshair; }
+
+  .tooltip {
+    position: absolute;
+    pointer-events: none;
+    background: rgba(15, 23, 42, 0.94);
+    color: #F8FAFC;
+    padding: 11px 14px;
+    border-radius: 10px;
+    font-size: 12px;
+    min-width: 235px;
+    box-shadow: 0 8px 24px rgba(15,23,42,0.28);
+    display: none;
+    z-index: 20;
+    backdrop-filter: blur(4px);
+  }
+  .tt-head {
+    font-size: 13px; font-weight: 800; border-bottom: 1px solid rgba(255,255,255,0.16);
+    padding-bottom: 5px; margin-bottom: 6px; display: flex; justify-content: space-between;
+  }
+  .tt-row { display: flex; justify-content: space-between; gap: 14px; margin: 3px 0; }
+  .tt-lbl { display: flex; align-items: center; gap: 6px; color: #E2E8F0; }
+  .tt-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .tt-val { font-weight: 700; font-variant-numeric: tabular-nums; }
+
+  /* Sandbox controls */
+  .sandbox-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 20px;
+    align-items: stretch;
+  }
+  @media (max-width: 960px) { .sandbox-grid { grid-template-columns: 1fr; } }
+  .controls-box {
+    background: #F8FAFC; border: 1px solid var(--border); border-radius: 12px; padding: 18px;
+  }
+  .ctrl-row { margin-bottom: 14px; }
+  .ctrl-row:last-child { margin-bottom: 0; }
+  .ctrl-label {
+    display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 5px;
+  }
+  .ctrl-label span.v { color: var(--custom); font-variant-numeric: tabular-nums; }
+  input[type="range"] { width: 100%; accent-color: var(--custom); cursor: pointer; }
+  .preset-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .preset-btn {
+    font-size: 11.8px; padding: 5px 10px; border-radius: 6px; border: 1px solid #CBD5E1;
+    background: #FFF; cursor: pointer; font-family: inherit; font-weight: 600; color: var(--sub);
+  }
+  .preset-btn:hover { border-color: var(--custom); color: var(--custom); }
+
+  .sim-summary {
+    background: linear-gradient(135deg, #FAF5FF 0%, #F3E8FF 100%);
+    border: 1px solid #DDD6FE; border-radius: 12px; padding: 18px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .sim-kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 10px 0; }
+  .sim-kpi { background: rgba(255,255,255,0.85); border-radius: 9px; padding: 11px 13px; border: 1px solid #E9D5FF; }
+  .sim-kpi .k { font-size: 11.5px; color: #6B21A8; font-weight: 600; }
+  .sim-kpi .v { font-size: 20px; font-weight: 800; color: #4C1D95; margin-top: 2px; }
+  .sim-kpi .d { font-size: 11.5px; color: var(--sub); }
+
+  /* Factor & Table */
+  .factor-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 12px;
+  }
+  @media (max-width: 960px) { .factor-grid { grid-template-columns: 1fr; } }
+  .factor-item {
+    border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; background: #FAFBFD;
+  }
+  .factor-item h4 { font-size: 14px; font-weight: 800; margin-bottom: 6px; color: var(--text); }
+  .factor-item p { font-size: 12.6px; color: var(--sub); }
+
+  table.data-table {
+    width: 100%; border-collapse: collapse; font-size: 12.6px; margin-top: 10px;
+    font-variant-numeric: tabular-nums;
+  }
+  table.data-table th, table.data-table td {
+    padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: right;
+  }
+  table.data-table th:first-child, table.data-table td:first-child { text-align: left; font-weight: 700; }
+  table.data-table thead th {
+    background: #F1F5F9; color: var(--text); font-weight: 700; position: sticky; top: 0;
+  }
+  table.data-table tr.curr-row { background: #FEF2F2; font-weight: 700; }
+  .table-scroll { overflow-x: auto; }
+  footer { font-size: 12px; color: var(--muted); margin-top: 16px; text-align: center; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="badge-row">
+      <span class="badge highlight">最新实测校准至 2025 年度统计公报</span>
+      <span class="badge">单岁组分性别队列要素法 (Cohort-Component, 0–100岁)</span>
+      <span class="badge">东亚参照系：日本 IPSS · 韩国 KOSTAT · 台湾国发会(2026.08) · 联合国 WPP 2024</span>
+    </div>
+    <h1>东亚参照系下的人口出生率与总人口预估曲线（1970–2100）</h1>
+    <p>综合育龄妇女队列断崖、婚育推迟与终生不婚率、城镇化与教育住房成本、出生性别比失衡及 1962–1973 婴儿潮老龄死亡洪峰六大机制，以日、韩、台先行轨迹标定中国远期边界，并针对跨 60 倍人口体量设计严谨的科学坐标体系。</p>
+  </header>
+
+  <!-- KPI Cards (2025 Latest Actuals + 2100 Projections) -->
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-title"><span>中国大陆 · 2025 最新公报</span><span>2021 达峰 14.13亿</span></div>
+      <div class="kpi-main">5.63‰ <span>TFR ≈ 0.98 | 14.05亿</span></div>
+      <div class="kpi-foot">2025 出生 792 万(首破800万)，净减 339 万；基准预估 2050 年 12.48 亿，2100 年 5.55 亿(留存 39.3%)</div>
+    </div>
+    <div class="kpi-card jpn">
+      <div class="kpi-title"><span>日本 · 缓坡托底上限参照</span><span>2010 达峰 1.28亿</span></div>
+      <div class="kpi-main">5.50‰ <span>TFR = 1.14 | 1.234亿</span></div>
+      <div class="kpi-foot">1990“1.57冲击”后长期托底于 1.14–1.45；IPSS 推计 2070 年 8,700 万，2100 年 6,520 万(留存 50.9%)</div>
+    </div>
+    <div class="kpi-card kor">
+      <div class="kpi-title"><span>韩国 · 首都圈极化下限参照</span><span>2020 达峰 5,184万</span></div>
+      <div class="kpi-main">4.90‰ <span>TFR = 0.80 | 5,168万</span></div>
+      <div class="kpi-foot">2023 触及 0.72(4.5‰)极值，2024–25 疫后补婚微弹至 0.80；2072 推计 3,622 万，2100 年 2,280 万(留存 44.0%)</div>
+    </div>
+    <div class="kpi-card twn">
+      <div class="kpi-title"><span>中国台湾 · 华人婚育文化镜像</span><span>2019 达峰 2,360万</span></div>
+      <div class="kpi-main">4.62‰ <span>TFR = 0.695 | 2,330万</span></div>
+      <div class="kpi-foot">2025 出生骤降 20.1% 至 10.78 万；国发会 2026.08 将长期 TFR 中推估下修至 0.80，2100 年约 735 万(留存 31.1%)</div>
+    </div>
+  </div>
+
+  <!-- CHART 1: CRUDE BIRTH RATE -->
+  <section class="section-card">
+    <div class="section-head">
+      <div>
+        <h2>图一：人口出生率历史与多情景预估曲线（同图对比，1970–2100）</h2>
+        <p>粗出生率（CBR，‰）本身是剔除总人口规模后的强度比率指标，四地可直接共用同一零基线线性纵轴。</p>
+      </div>
+      <div class="toolbar">
+        <div class="seg-group" id="cbrModeGroup">
+          <button class="seg-btn active" data-mode="cbr_full">全景出生率 (1970–2100, 0–36‰)</button>
+          <button class="seg-btn" data-mode="cbr_zoom">低生育时代放大 (2005–2100, 0–15‰)</button>
+          <button class="seg-btn" data-mode="tfr_comp">底层总和生育率 TFR (1980–2100)</button>
+          <button class="seg-btn" data-mode="chn_scissors">中国出生 vs 死亡剪刀差</button>
+        </div>
+        <button class="dl-btn" onclick="downloadCanvas('chartCBR', '人口出生率预估曲线.png')">导出 PNG</button>
+      </div>
+    </div>
+
+    <div class="coord-callout" id="cbrCoordNote">
+      <strong>坐标设置意义（零基线等量纲千分比纵轴）：</strong>粗出生率以“每千名年中人口的年活产婴儿数（‰）”度量，14 亿人的中国大陆与 2,330 万人的台湾处于完全相同的密度标尺（当前均在 4.6‰–5.6‰ 之间）。纵轴严格以 <strong>0‰ 为绝对零基线</strong>，并标出预期寿命 82 岁下的<strong>稳态更替平衡带（~12.2‰）</strong>，直观揭示即使 TFR 企稳，年龄结构老化仍会在 2050–2065 年制造“二次出生率下台阶”。
+    </div>
+
+    <div class="legend-bar" id="legendBar1"></div>
+    <div class="canvas-wrap">
+      <canvas id="chartCBR"></canvas>
+      <div class="tooltip" id="ttCBR"></div>
+    </div>
+  </section>
+
+  <!-- CHART 2: TOTAL POPULATION & COORDINATE SYSTEM SWITCHER -->
+  <section class="section-card">
+    <div class="section-head">
+      <div>
+        <h2>图二：总人口历史与预估曲线（同图对比与跨量级坐标体系，1970–2100）</h2>
+        <p>点击右侧坐标切换按钮，直观对比不同坐标变换下的几何含义（含线性共轴失真反例）。</p>
+      </div>
+      <div class="toolbar">
+        <div class="seg-group" id="popModeGroup">
+          <button class="seg-btn active" data-mode="peak_idx">① 峰值归一化 (Peak=100)</button>
+          <button class="seg-btn" data-mode="peak_align">② 达峰年相位对齐 (t - t_peak)</button>
+          <button class="seg-btn" data-mode="log_abs">③ 对数绝对规模 (Log10 同图)</button>
+          <button class="seg-btn" data-mode="chn_abs">④ 中国独立绝对量级 (亿人)</button>
+          <button class="seg-btn warn" data-mode="naive_linear">⚠️ 误区演示：线性直接共轴</button>
+        </div>
+        <button class="dl-btn" onclick="downloadCanvas('chartPop', '总人口预估曲线.png')">导出 PNG</button>
+      </div>
+    </div>
+
+    <div class="coord-callout" id="popCoordNote"></div>
+    <div class="legend-bar" id="legendBar2"></div>
+    <div class="canvas-wrap">
+      <canvas id="chartPop"></canvas>
+      <div class="tooltip" id="ttPop"></div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE COHORT SANDBOX -->
+  <section class="section-card">
+    <div class="section-head">
+      <div>
+        <h2>交互式队列要素推演沙盘：动态调整中国生育与人口参数（实时叠加紫色推演线）</h2>
+        <p>在浏览器内直接运行 2025–2100 年中国 0–100 岁分性别队列模型，验证“即便生育率回升至 2.1，人口惯性仍将驱动总量继续惯性下滑数十年”。</p>
+      </div>
+      <div class="toolbar">
+        <label style="font-size:13px;font-weight:700;color:var(--custom);display:flex;align-items:center;gap:6px;cursor:pointer;">
+          <input type="checkbox" id="toggleCustom" checked onchange="onSandboxChange()"> 在上方两张图中显示【紫色自定义沙盘曲线】
+        </label>
+      </div>
+    </div>
+
+    <div class="sandbox-grid">
+      <div class="controls-box">
+        <div class="ctrl-row">
+          <div class="ctrl-label">
+            <span>远期稳态总和生育率目标（TFR Target）</span>
+            <span class="v" id="valTfr">1.20 子/妇女</span>
+          </div>
+          <input type="range" id="slTfr" min="0.55" max="2.15" step="0.01" value="1.20" oninput="onSandboxChange()">
+        </div>
+        <div class="ctrl-row">
+          <div class="ctrl-label">
+            <span>政策发力与生育修复半程年份（Inflection Year）</span>
+            <span class="v" id="valYear">2038 年</span>
+          </div>
+          <input type="range" id="slYear" min="2028" max="2055" step="1" value="2038" oninput="onSandboxChange()">
+        </div>
+        <div class="ctrl-row">
+          <div class="ctrl-label">
+            <span>远期平均生育年龄推迟幅度（Tempo Shift vs 2025）</span>
+            <span class="v" id="valMac">+2.0 岁 (至31.6岁)</span>
+          </div>
+          <input type="range" id="slMac" min="0.0" max="3.8" step="0.2" value="2.0" oninput="onSandboxChange()">
+        </div>
+        <div class="ctrl-row">
+          <div class="ctrl-label">
+            <span>年均国际净迁移人口（Net Migration）</span>
+            <span class="v" id="valMig">-15 万人/年</span>
+          </div>
+          <input type="range" id="slMig" min="-40" max="60" step="5" value="-15" oninput="onSandboxChange()">
+        </div>
+        <div class="preset-row">
+          <span style="font-size:12px;color:var(--muted);line-height:26px;margin-right:4px;">一键加载参照模板：</span>
+          <button class="preset-btn" onclick="applyPreset(0.75, 2035, 2.6, -25)">对标韩国/台湾极低 (TFR 0.75)</button>
+          <button class="preset-btn" onclick="applyPreset(1.08, 2042, 2.4, -20)">本文基准收敛 (TFR 1.08)</button>
+          <button class="preset-btn" onclick="applyPreset(1.28, 2036, 2.0, 5)">对标日本稳态 (TFR 1.28)</button>
+          <button class="preset-btn" onclick="applyPreset(1.65, 2035, 1.4, 20)">北欧/法国式强福利 (TFR 1.65)</button>
+          <button class="preset-btn" onclick="applyPreset(2.10, 2035, 1.0, 10)">理论更替水平测试 (TFR 2.10)</button>
+        </div>
+      </div>
+
+      <div class="sim-summary">
+        <div>
+          <div style="font-size:14.5px;font-weight:800;color:#4C1D95;">紫色自定义沙盘推演结果（中国大陆）</div>
+          <div style="font-size:12.2px;color:#6B21A8;margin-top:2px;" id="simDesc">当前设定下的人口轨迹关键读数：</div>
+        </div>
+        <div class="sim-kpis">
+          <div class="sim-kpi">
+            <div class="k">2035 年总人口 / 出生率</div>
+            <div class="v" id="sim2035Pop">--</div>
+            <div class="d" id="sim2035Sub">--</div>
+          </div>
+          <div class="sim-kpi">
+            <div class="k">2050 年总人口 / 出生率</div>
+            <div class="v" id="sim2050Pop">--</div>
+            <div class="d" id="sim2050Sub">--</div>
+          </div>
+          <div class="sim-kpi">
+            <div class="k">2100 年总人口 / 留存率</div>
+            <div class="v" id="sim2100Pop">--</div>
+            <div class="d" id="sim2100Sub">--</div>
+          </div>
+          <div class="sim-kpi">
+            <div class="k">跌破 10 亿门槛年份</div>
+            <div class="v" id="simSub1B">--</div>
+            <div class="d" id="sim65Pct">--</div>
+          </div>
+        </div>
+        <div style="font-size:12px;color:#581C87;background:rgba(255,255,255,0.65);padding:8px 11px;border-radius:8px;" id="simInsight"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STRUCTURAL DRIVERS & MILESTONE TABLE -->
+  <section class="section-card">
+    <div class="section-head">
+      <div>
+        <h2>核心影响因素拆解与关键年份预估对照表（1980–2100）</h2>
+        <p>综合人口学队列惯性、经济社会成本及东亚制度环境六大维度。</p>
+      </div>
+    </div>
+
+    <div class="factor-grid">
+      <div class="factor-item">
+        <h4>① 育龄妇女双轮断崖与性别比挤压</h4>
+        <p>1986–1990 婴儿潮女性正退出主育龄；1995–2015 出生性别比偏高（最高达 120.5）使当前育龄女青年额外少约 6.5%。更关键的是 2018–2025 新生儿腰斩，将在 <strong>2048–2062 年引发第二轮育龄母体断崖</strong>。</p>
+      </div>
+      <div class="factor-item">
+        <h4>② 婚育推迟（Tempo 效应）与终身不婚</h4>
+        <p>东亚非婚生子女占比极低（中日韩台均 &lt;5%，欧美达 40%+），结婚率直接锁死一孩上限。中国初婚年龄逼近 30 岁，结婚登记自 2013 年 1,347 万对降至 610 万对量级，复刻日本 1995–2015 与台湾 2005–2025 轨迹。</p>
+      </div>
+      <div class="factor-item">
+        <h4>③ 养育直接成本与教育/居住竞争</h4>
+        <p>抚养孩童至 18 岁人均 GDP 倍数：韩国 7.79 倍、中国大陆约 6.3 倍、台湾约 5.8 倍、日本 4.26 倍。高房价收入比与升学竞争使城镇二孩、三孩边际意愿显著受抑（2025 城镇化率已达 67.89%）。</p>
+      </div>
+      <div class="factor-item">
+        <h4>④ 1962–1973 婴儿潮老龄死亡洪峰</h4>
+        <p>1962–1973 年累计出生的近 3 亿人口将在 2045–2065 年集中进入 80–95 岁高龄段。即便预期寿命稳步延长至 86 岁+，粗死亡率仍将从 2025 年 8.04‰ 升至 16‰–19‰，主导本世纪中叶最快减量期。</p>
+      </div>
+      <div class="factor-item">
+        <h4>⑤ 日本上限 vs 韩台下限的制度锚定</h4>
+        <p>日本经泡沫出清与育儿补贴扩张，TFR 稳定在 1.14–1.45（构成东亚文化圈强干预参考上限）；韩国（0.72–0.80）与台湾（2025 跌至 0.695）则揭示若高工时与高房价未解，TFR 可长期锁定在 0.7–0.8。</p>
+      </div>
+      <div class="factor-item">
+        <h4>⑥ 出生率（‰）与生育率（TFR）背离定律</h4>
+        <p>当人口金字塔呈倒梯形时，老年人口占总人口比重达 35%–50%，育龄女性占比萎缩。因此即便中国远期 TFR 修复并稳定在 1.08，粗出生率也会从当前的 5.63‰ 继续下探至 2.5‰–3.2‰ 区间。</p>
+      </div>
+    </div>
+
+    <div class="table-scroll" style="margin-top:18px;">
+      <table class="data-table" id="milestoneTable">
+        <thead>
+          <tr>
+            <th>年份</th>
+            <th>中国基准总人口</th>
+            <th>中国出生率 / 死亡率</th>
+            <th>中国出生人数</th>
+            <th>中国乐观 / 悲观人口</th>
+            <th>日本人口 / 出生率</th>
+            <th>韩国人口 / 出生率</th>
+            <th>台湾人口 / 出生率</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    数据口径与来源：中国国家统计局（1970–2025，含七普修订与2025统计公报）、日本厚劳省与国立社会保障·人口问题研究所（IPSS 2023推计）、韩国国家数据处（KOSTAT 2025终值及2022–2072推计）、台湾内政部户政司及国发会（2026年8月《2026–2075人口推估》）、联合国 DESA《World Population Prospects 2024》。
+  </footer>
+</div>
+
+<script>
+const RAW = __JSON_BLOB__;
+const S = RAW.series;
+const PEAKS = RAW.meta.peaks;
+const PYR = RAW.pyramid_2025;
+
+// Index series by year for O(1) lookup
+const BY_YEAR = {};
+for (const k of Object.keys(S)) {
+  BY_YEAR[k] = {};
+  for (const r of S[k]) BY_YEAR[k][r.year] = r;
+}
+
+// Visibility toggles
+const VIS = {
+  CHN_baseline: true,
+  CHN_high: true,
+  CHN_low: true,
+  CHN_un_wpp: true,
+  CHN_custom: true,
+  JPN: true,
+  KOR: true,
+  TWN: true,
+  CHN_cdr: true,
+};
+
+let cbrMode = 'cbr_full';
+let popMode = 'peak_idx';
+let customSeries = [];
+let customByYear = {};
+
+// ============================================================================
+// JS Live Single-Year Cohort-Component Engine (exact match to Python model)
+// ============================================================================
+function getHistSrb(byear) {
+  if (byear <= 1982) return 106.5;
+  if (byear <= 1990) return 106.5 + (byear - 1982) * 5.0 / 8.0;
+  if (byear <= 2004) return 111.5 + (byear - 1990) * 9.0 / 14.0;
+  if (byear <= 2009) return 120.5;
+  if (byear <= 2025) return 120.5 - (byear - 2009) * 16.0 / 16.0;
+  return Math.max(104.5, 105.0 - 0.02 * (byear - 2025));
+}
+
+function gompertzQx(age, sex, mortMult) {
+  if (age === 0) return Math.min(0.99, (sex === 'M' ? 0.0045 : 0.0038) * mortMult);
+  if (age < 15) return Math.min(0.99, (sex === 'M' ? 0.00024 : 0.00018) * mortMult);
+  const A = sex === 'M' ? 0.00045 : 0.00025;
+  const B = sex === 'M' ? 0.000068 : 0.000031;
+  const c = sex === 'M' ? 0.0995 : 0.1035;
+  const mx = (A + B * Math.exp(c * (age - 15))) * mortMult;
+  return 1.0 - Math.exp(-mx);
+}
+
+function fertilitySchedule(meanAge) {
+  const w = new Float64Array(101);
+  let tot = 0;
+  for (let a = 15; a < 50; a++) {
+    const z = (a - (meanAge - 0.6)) / 5.1;
+    let v = Math.exp(-0.5 * z * z) * (1.0 + 0.15 * Math.tanh(z));
+    if (a < 19 || a > 44) v *= 0.25;
+    w[a] = Math.max(0, v);
+    tot += w[a];
+  }
+  for (let a = 15; a < 50; a++) w[a] /= tot;
+  return w;
+}
+
+function runCustomSimulation(tfrTarget, inflYear, macShift, netMigWan) {
+  let male = Float64Array.from(PYR.male);
+  let female = Float64Array.from(PYR.female);
+  const baseMult = PYR.base_mult;
+  const fertCal = PYR.fert_cal;
+  const netMigM = netMigWan / 100.0;
+
+  const out = [];
+  for (let y = 1970; y <= 2025; y++) {
+    out.push({...BY_YEAR.CHN_baseline[y]});
+  }
+
+  for (let y = 2026; y <= 2100; y++) {
+    const t = y - 2025;
+    const mortMult = baseMult * Math.exp(-0.0135 * t + 0.000045 * t * t);
+    const meanMac = 29.6 + macShift * (1.0 - Math.exp(-0.075 * t));
+
+    // Smooth transition from 2025 TFR (0.98) toward tfrTarget centered around inflYear
+    const sCurve = 1.0 / (1.0 + Math.exp(-(y - inflYear) / 4.8));
+    const s0 = 1.0 / (1.0 + Math.exp(-(2025 - inflYear) / 4.8));
+    const normS = (sCurve - s0) / (1.0 - s0);
+    // Short-term marriage-postponement drag if tfrTarget >= 0.9
+    const drag = tfrTarget >= 0.90 ? -0.06 * Math.exp(-Math.pow((y - 2029) / 4.2, 2)) : 0;
+    const tfr = Math.max(0.45, 0.98 + (tfrTarget - 0.98) * normS + drag);
+
+    const wSched = fertilitySchedule(meanMac);
+    const srb = getHistSrb(y);
+    const fShare = 100.0 / (100.0 + srb);
+    const mShare = srb / (100.0 + srb);
+
+    const newMale = new Float64Array(101);
+    const newFemale = new Float64Array(101);
+    let deaths = 0;
+    for (let a = 0; a < 100; a++) {
+      const dm = male[a] * gompertzQx(a, 'M', mortMult);
+      const df = female[a] * gompertzQx(a, 'F', mortMult);
+      deaths += dm + df;
+      newMale[a + 1] = male[a] - dm;
+      newFemale[a + 1] = female[a] - df;
+    }
+    const qm100 = gompertzQx(100, 'M', mortMult);
+    const qf100 = gompertzQx(100, 'F', mortMult);
+    deaths += male[100] * qm100 + female[100] * qf100;
+    newMale[100] += male[100] * (1.0 - qm100);
+    newFemale[100] += female[100] * (1.0 - qf100);
+
+    let births = 0;
+    for (let a = 15; a < 50; a++) {
+      births += fertCal * tfr * wSched[a] * 0.5 * (female[a] + newFemale[a]);
+    }
+    const q0m = 0.5 * gompertzQx(0, 'M', mortMult);
+    const q0f = 0.5 * gompertzQx(0, 'F', mortMult);
+    const bm = births * mShare, bf = births * fShare;
+    deaths += bm * q0m + bf * q0f;
+    newMale[0] = bm * (1.0 - q0m);
+    newFemale[0] = bf * (1.0 - q0f);
+
+    const rampMig = netMigM * (1.0 - Math.exp(-0.08 * t));
+    for (let a = 20; a < 40; a++) {
+      newMale[a] = Math.max(0, newMale[a] + rampMig * 0.5 / 20.0);
+      newFemale[a] = Math.max(0, newFemale[a] + rampMig * 0.5 / 20.0);
+    }
+
+    let prevPop = 0, curPop = 0, pop65 = 0;
+    for (let a = 0; a <= 100; a++) {
+      prevPop += male[a] + female[a];
+      curPop += newMale[a] + newFemale[a];
+      if (a >= 65) pop65 += newMale[a] + newFemale[a];
+    }
+    male = newMale;
+    female = newFemale;
+    const midPop = 0.5 * (prevPop + curPop);
+    out.push({
+      year: y,
+      pop_m: curPop,
+      cbr: (births / midPop) * 1000.0,
+      cdr: (deaths / midPop) * 1000.0,
+      tfr: tfr,
+      births_m: births,
+      deaths_m: deaths,
+      share_65: (pop65 / curPop) * 100.0
+    });
+  }
+  return out;
+}
+
+// ============================================================================
+// High-DPI Canvas Plotting Engine
+// ============================================================================
+const SERIES_META = [
+  { key: 'CHN_baseline', label: '中国大陆基准 (TFR→1.08)', color: '#C81D25', width: 2.8, style: 'solid' },
+  { key: 'CHN_high',     label: '中国乐观 (TFR→1.35)',     color: '#E06D53', width: 1.8, style: 'dash' },
+  { key: 'CHN_low',      label: '中国悲观 (TFR→0.75)',     color: '#7A1C24', width: 1.8, style: 'dot' },
+  { key: 'CHN_un_wpp',   label: '联合国 WPP 2024',         color: '#8B6B3E', width: 1.6, style: 'dash' },
+  { key: 'CHN_custom',   label: '自定义沙盘推演',          color: '#7C3AED', width: 2.6, style: 'solid' },
+  { key: 'JPN',          label: '日本 (MHLW/IPSS)',        color: '#1D5B9B', width: 2.2, style: 'peer' },
+  { key: 'KOR',          label: '韩国 (KOSTAT)',           color: '#008B74', width: 2.2, style: 'peer' },
+  { key: 'TWN',          label: '中国台湾 (MOI/国发会)',   color: '#D97706', width: 2.2, style: 'peer' },
+];
+
+function buildLegends() {
+  for (const [barId, includeCdr] of [['legendBar1', true], ['legendBar2', false]]) {
+    const el = document.getElementById(barId);
+    el.innerHTML = '';
+    const list = includeCdr
+      ? [...SERIES_META, { key: 'CHN_cdr', label: '中国粗死亡率 CDR', color: '#64748B', style: 'dot' }]
+      : SERIES_META;
+    for (const item of list) {
+      if (item.key === 'CHN_custom' && !document.getElementById('toggleCustom').checked) continue;
+      const div = document.createElement('div');
+      div.className = 'leg-item' + (VIS[item.key] ? '' : ' off');
+      const swCls = item.style === 'dash' ? 'swatch dash' : (item.style === 'dot' ? 'swatch dot' : 'swatch');
+      div.innerHTML = `<span class="${swCls}" style="color:${item.color};background-color:${item.style==='solid'||item.style==='peer'?item.color:'transparent'}"></span><span>${item.label}</span>`;
+      div.onclick = () => {
+        VIS[item.key] = !VIS[item.key];
+        buildLegends();
+        drawCBR();
+        drawPop();
+      };
+      el.appendChild(div);
+    }
+  }
+}
+
+function setupCanvas(canvas) {
+  const dpr = window.devicePixelRatio || 1;
+  const rect = canvas.parentElement.getBoundingClientRect();
+  canvas.width = rect.width * dpr;
+  canvas.height = rect.height * dpr;
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { ctx, w: rect.width, h: rect.height };
+}
+
+function setDash(ctx, style, isProjected) {
+  if (style === 'dash') ctx.setLineDash([7, 4]);
+  else if (style === 'dot') ctx.setLineDash([2.5, 3.5]);
+  else if (style === 'peer' && isProjected) ctx.setLineDash([6, 4]);
+  else ctx.setLineDash([]);
+}
+
+// Chart 1 State for hover
+let cbrState = null;
+function drawCBR(hoverYear = null) {
+  const canvas = document.getElementById('chartCBR');
+  const { ctx, w, h } = setupCanvas(canvas);
+  const pad = { l: 64, r: 128, t: 26, b: 44 };
+  const pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
+
+  let x0 = 1970, x1 = 2100, y0 = 0, y1 = 36, field = 'cbr', unit = '‰';
+  let yStep = 5;
+  if (cbrMode === 'cbr_zoom') {
+    x0 = 2005; x1 = 2100; y0 = 0; y1 = 15; yStep = 3;
+  } else if (cbrMode === 'tfr_comp') {
+    x0 = 1980; x1 = 2100; y0 = 0; y1 = 2.8; field = 'tfr'; unit = ''; yStep = 0.5;
+  } else if (cbrMode === 'chn_scissors') {
+    x0 = 1990; x1 = 2100; y0 = 0; y1 = 26; field = 'cbr'; unit = '‰'; yStep = 5;
+  }
+
+  const px = xv => pad.l + (xv - x0) / (x1 - x0) * pw;
+  const py = yv => pad.t + ph - (yv - y0) / (y1 - y0) * ph;
+
+  ctx.fillStyle = '#FFFFFF';
+  ctx.fillRect(0, 0, w, h);
+
+  // Shaded forecast zone
+  if (2025 > x0 && 2025 < x1) {
+    const fx = px(2025);
+    ctx.fillStyle = '#F1F5F9';
+    ctx.fillRect(fx, pad.t, pad.l + pw - fx, ph);
+  }
+
+  // Gridlines & ticks
+  ctx.font = '12px PingFang SC, sans-serif';
+  ctx.textAlign = 'right';
+  ctx.textBaseline = 'middle';
+  for (let v = y0; v <= y1 + 1e-6; v += yStep) {
+    const yy = py(v);
+    ctx.strokeStyle = '#E2E8F0';
+    ctx.lineWidth = 1;
+    ctx.setLineDash([]);
+    ctx.beginPath(); ctx.moveTo(pad.l, yy); ctx.lineTo(pad.l + pw, yy); ctx.stroke();
+    ctx.fillStyle = '#475569';
+    ctx.fillText(field === 'tfr' ? v.toFixed(1) : `${Math.round(v)}‰`, pad.l - 8, yy);
+  }
+
+  const xTickStep = (x1 - x0) > 100 ? 15 : 10;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'top';
+  for (let yr = x0; yr <= x1; yr += xTickStep) {
+    const xx = px(yr);
+    ctx.strokeStyle = '#EDF2F7';
+    ctx.setLineDash([2, 3]);
+    ctx.beginPath(); ctx.moveTo(xx, pad.t); ctx.lineTo(xx, pad.t + ph); ctx.stroke();
+    ctx.fillStyle = '#475569';
+    ctx.fillText(String(yr), xx, pad.t + ph + 8);
+  }
+  if ((x1 - x0) % xTickStep !== 0) {
+    ctx.fillText('2100', px(2100), pad.t + ph + 8);
+  }
+
+  // Reference bands
+  ctx.setLineDash([]);
+  if (field === 'cbr' && y1 >= 13) {
+    const ry1 = py(12.6), ry2 = py(11.8);
+    ctx.fillStyle = 'rgba(34, 197, 94, 0.14)';
+    ctx.fillRect(pad.l, ry1, pw, ry2 - ry1);
+    ctx.fillStyle = '#15803D';
+    ctx.textAlign = 'left';
+    ctx.font = '600 11.5px PingFang SC, sans-serif';
+    ctx.fillText('稳态人口更替隐含出生率平衡带 (~12.2‰)', pad.l + 8, ry1 - 8);
+  } else if (field === 'tfr') {
+    const ry = py(2.1);
+    ctx.strokeStyle = '#16A34A'; ctx.lineWidth = 1.3; ctx.setLineDash([6, 4]);
+    ctx.beginPath(); ctx.moveTo(pad.l, ry); ctx.lineTo(pad.l + pw, ry); ctx.stroke();
+    ctx.fillStyle = '#15803D'; ctx.textAlign = 'left'; ctx.font = '600 11.5px PingFang SC, sans-serif';
+    ctx.fillText('世代更替水平 TFR = 2.10', pad.l + 8, ry - 10);
+  }
+
+  // Forecast divider
+  if (2025 > x0) {
+    const fx = px(2025);
+    ctx.strokeStyle = '#64748B'; ctx.lineWidth = 1.2; ctx.setLineDash([5, 4]);
+    ctx.beginPath(); ctx.moveTo(fx, pad.t); ctx.lineTo(fx, pad.t + ph); ctx.stroke();
+    ctx.fillStyle = '#475569'; ctx.textAlign = 'left'; ctx.font = '600 11.5px PingFang SC, sans-serif';
+    ctx.fillText('2025 实测截止 → 预估', fx + 6, pad.t + 10);
+  }
+
+  // China fan (Low..High)
+  if (VIS.CHN_low && VIS.CHN_high) {
+    ctx.fillStyle = 'rgba(200, 29, 37, 0.11)';
+    ctx.beginPath();
+    for (let y = Math.max(2025, x0); y <= x1; y++) {
+      const xx = px(y), yy = py(BY_YEAR.CHN_high[y][field]);
+      if (y === Math.max(2025, x0)) ctx.moveTo(xx, yy); else ctx.lineTo(xx, yy);
+    }
+    for (let y = x1; y >= Math.max(2025, x0); y--) {
+      ctx.lineTo(px(y), py(BY_YEAR.CHN_low[y][field]));
+    }
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  // Scissors shading if chn_scissors mode
+  if (cbrMode === 'chn_scissors') {
+    ctx.fillStyle = 'rgba(100, 116, 139, 0.13)';
+    ctx.beginPath();
+    for (let y = 2022; y <= x1; y++) {
+      const xx = px(y), yy = py(BY_YEAR.CHN_baseline[y].cdr);
+      if (y === 2022) ctx.moveTo(xx, yy); else ctx.lineTo(xx, yy);
+    }
+    for (let y = x1; y >= 2022; y--) {
+      ctx.lineTo(px(y), py(BY_YEAR.CHN_baseline[y].cbr));
+    }
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  // CDR line
+  if (field === 'cbr' && (VIS.CHN_cdr || cbrMode === 'chn_scissors')) {
+    ctx.strokeStyle = '#64748B';
+    ctx.lineWidth = cbrMode === 'chn_scissors' ? 2.5 : 1.5;
+    ctx.setLineDash([3, 3]);
+    ctx.beginPath();
+    let started = false;
+    for (let y = Math.max(x0, 2000); y <= x1; y++) {
+      const v = BY_YEAR.CHN_baseline[y].cdr;
+      if (v == null) continue;
+      const xx = px(y), yy = py(v);
+      if (!started) { ctx.moveTo(xx, yy); started = true; } else ctx.lineTo(xx, yy);
+    }
+    ctx.stroke();
+  }
+
+  const showCustom = document.getElementById('toggleCustom').checked && VIS.CHN_custom;
+  const endLabels = [];
+
+  for (const m of SERIES_META) {
+    if (m.key === 'CHN_custom' && !showCustom) continue;
+    if (m.key !== 'CHN_custom' && !VIS[m.key]) continue;
+    if (cbrMode === 'chn_scissors' && ['JPN','KOR','TWN'].includes(m.key)) continue;
+
+    const map = m.key === 'CHN_custom' ? customByYear : BY_YEAR[m.key];
+
+    // Historical segment (<=2025)
+    if (['CHN_baseline', 'JPN', 'KOR', 'TWN'].includes(m.key) && x0 <= 2025) {
+      ctx.strokeStyle = m.color;
+      ctx.lineWidth = m.width;
+      setDash(ctx, m.style, false);
+      ctx.beginPath();
+      for (let y = x0; y <= Math.min(2025, x1); y++) {
+        const xx = px(y), yy = py(map[y][field]);
+        if (y === x0) ctx.moveTo(xx, yy); else ctx.lineTo(xx, yy);
+      }
+      ctx.stroke();
+    }
+
+    // Projected segment (>=2025)
+    ctx.strokeStyle = m.color;
+    ctx.lineWidth = m.width;
+    setDash(ctx, m.style, true);
+    ctx.beginPath();
+    const ys = Math.max(2025, x0);
+    for (let y = ys; y <= x1; y++) {
+      const xx = px(y), yy = py(map[y][field]);
+      if (y === ys) ctx.moveTo(xx, yy); else ctx.lineTo(xx, yy);
+    }
+    ctx.stroke();
+
+    const endVal = map[x1][field];
+    endLabels.push({ yPx: py(endVal), color: m.color, text: `${m.label.split(' ')[0]} ${endVal.toFixed(field==='tfr'?2:1)}${unit}` });
+  }
+
+  // Anti-collision right margin labels
+  ctx.setLineDash([]);
+  endLabels.sort((a, b) => a.yPx - b.yPx);
+  for (let i = 1; i < endLabels.length; i++) {
+    if (endLabels[i].yPx - endLabels[i - 1].yPx < 14) {
+      endLabels[i].yPx = endLabels[i - 1].yPx + 14;
+    }
+  }
+  ctx.font = '700 11px PingFang SC, sans-serif';
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'middle';
+  for (const lb of endLabels) {
+    ctx.fillStyle = lb.color;
+    ctx.fillText(lb.text, pad.l + pw + 6, Math.min(pad.t + ph, Math.max(pad.t, lb.yPx)));
+  }
+
+  // Axes border
+  ctx.strokeStyle = '#94A3B8'; ctx.lineWidth = 1.2;
+  ctx.beginPath();
+  ctx.moveTo(pad.l, pad.t); ctx.lineTo(pad.l, pad.t + ph); ctx.lineTo(pad.l + pw, pad.t + ph);
+  ctx.stroke();
+
+  // Hover crosshair
+  if (hoverYear !== null && hoverYear >= x0 && hoverYear <= x1) {
+    const hx = px(hoverYear);
+    ctx.strokeStyle = '#0F172A'; ctx.lineWidth = 1; ctx.setLineDash([3, 3]);
+    ctx.beginPath(); ctx.moveTo(hx, pad.t); ctx.lineTo(hx, pad.t + ph); ctx.stroke();
+    ctx.setLineDash([]);
+  }
+
+  cbrState = { pad, pw, ph, x0, x1, field, unit };
+}
+
+// Coordinate notes for Chart 2
+const POP_NOTES = {
+  peak_idx: {
+    warn: false,
+    html: '<strong>当前坐标：【峰值人口 = 100 归一化零基线坐标】</strong> —— 将中国(2021峰值14.13亿)、日本(2010峰值1.28亿)、韩国(2020峰值5,184万)、台湾(2019峰值2,360万)统一映射为 <code>Index = P(t) / P_peak × 100</code>，且<strong>纵轴严格从 0 起步</strong>（刻度 50 即代表真实人口腰斩）。这是跨 60 倍体量同图比较“相对存量留存率”最直观、无失真的科学坐标。'
+  },
+  peak_align: {
+    warn: false,
+    html: '<strong>当前坐标：【人口达峰年相位对齐坐标 (t - t_peak)】</strong> —— 横轴不再按日历年排列，而是以各自总人口达峰年为原点 <code>t = 0</code>（图中实心圆点代表 2025 年各经济体所处位置：日本已走到 +15 年，台湾 +6 年，韩国 +5 年，中国 +4 年）。消除人口转型早晚的时间差后，日本已发生的轨迹直接成为中韩台未来十余年的实证路标。'
+  },
+  log_abs: {
+    warn: false,
+    html: '<strong>当前坐标：【Log10 对数绝对规模同图坐标（500万 – 20亿）】</strong> —— 若既想在一张图上读取真实人数（亿/万），又想比较衰减快慢，对数纵轴是唯一严谨解法：由微积分性质 <code>d(ln P)/dt = r(t)</code>，<strong>对数图上任意两点的曲线斜率严格等于年复合人口增长/萎缩率</strong>，台湾与韩国最陡的尾部斜率直观对应其最剧烈的年化人口收缩。'
+  },
+  chn_abs: {
+    warn: false,
+    html: '<strong>当前坐标：【中国大陆总人口独立绝对坐标（0–16 亿零基线）】</strong> —— 聚焦本国绝对体量规划时，采用 0–16 亿等距线性纵轴，完整呈现乐观(2100: 6.58亿)、UN中方案(6.10亿)、基准(5.55亿)、悲观(4.62亿)与紫色自定义沙盘曲线的整数关口跨越时点。'
+  },
+  naive_linear: {
+    warn: true,
+    html: '<strong>⚠️ 坐标误区反例：【未经归一化的线性绝对人数直接共轴（0–15 亿）】</strong> —— 请看下方效果：由于中国大陆体量（14.1亿）是日本的 11 倍、韩国的 27 倍、台湾的 60 倍，直接线性共轴会导致日本被压缩在底部 8.5% 高度，韩国（3.5%）与台湾（1.6%）退化成紧贴 X 轴的水平死线，完全丧失趋势可读性！这正是为什么跨国总人口同图必须使用 ①峰值归一化 或 ③对数坐标。'
+  }
+};
+
+let popState = null;
+function drawPop(hoverX = null) {
+  const noteObj = POP_NOTES[popMode];
+  const noteEl = document.getElementById('popCoordNote');
+  noteEl.className = 'coord-callout' + (noteObj.warn ? ' warn' : '');
+  noteEl.innerHTML = noteObj.html;
+
+  const canvas = document.getElementById('chartPop');
+  const { ctx, w, h } = setupCanvas(canvas);
+  const pad = { l: 72, r: 138, t: 26, b: 44 };
+  const pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
+
+  let x0 = 1970, x1 = 2100, y0 = 0, y1 = 112, isLog = false;
+  if (popMode === 'peak_align') { x0 = -35; x1 = 80; y0 = 0; y1 = 112; }
+  else if (popMode === 'log_abs') { y0 = 5.0; y1 = 2000.0; isLog = true; }
+  else if (popMode === 'chn_abs') { y0 = 0; y1 = 16.0; }
+  else if (popMode === 'naive_linear') { y0 = 0; y1 = 15.5; }
+
+  const px = xv => pad.l + (xv - x0) / (x1 - x0) * pw;
+  const py = yv => {
+    if (isLog) {
+      const lv = Math.log10(Math.max(yv, 0.1));
+      return pad.t + ph - (lv - Math.log10(y0)) / (Math.log10(y1) - Math.log10(y0)) * ph;
+    }
+    return pad.t + ph - (yv - y0) / (y1 - y0) * ph;
+  };
+
+  ctx.fillStyle = '#FFFFFF';
+  ctx.fillRect(0, 0, w, h);
+
+  if (popMode !== 'peak_align') {
+    const fx = px(2025);
+    ctx.fillStyle = '#F1F5F9';
+    ctx.fillRect(fx, pad.t, pad.l + pw - fx, ph);
+  }
+
+  // Y grid & labels
+  ctx.font = '12px PingFang SC, sans-serif';
+  ctx.textAlign = 'right';
+  ctx.textBaseline = 'middle';
+  let yTicks = [];
+  if (popMode === 'peak_idx' || popMode === 'peak_align') {
+    yTicks = [0, 25, 50, 75, 100].map(v => [v, String(v)]);
+  } else if (popMode === 'log_abs') {
+    yTicks = [[5,'500万'],[10,'1,000万'],[25,'2,500万'],[50,'5,000万'],[100,'1亿'],[250,'2.5亿'],[500,'5亿'],[1000,'10亿'],[1500,'15亿']];
+  } else {
+    yTicks = [0, 3, 6, 9, 12, 15].map(v => [v, `${v}亿`]);
+  }
+  for (const [yv, lbl] of yTicks) {
+    const yy = py(yv);
+    ctx.strokeStyle = '#E2E8F0'; ctx.lineWidth = 1; ctx.setLineDash([]);
+    ctx.beginPath(); ctx.moveTo(pad.l, yy); ctx.lineTo(pad.l + pw, yy); ctx.stroke();
+    ctx.fillStyle = '#475569';
+    ctx.fillText(lbl, pad.l - 8, yy);
+  }
+
+  // X grid & labels
+  ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+  if (popMode === 'peak_align') {
+    for (let t = -30; t <= 75; t += 15) {
+      const xx = px(t);
+      ctx.strokeStyle = '#EDF2F7'; ctx.setLineDash([2, 3]);
+      ctx.beginPath(); ctx.moveTo(xx, pad.t); ctx.lineTo(xx, pad.t + ph); ctx.stroke();
+      ctx.fillStyle = '#475569';
+      ctx.fillText(t === 0 ? '达峰年(0)' : (t > 0 ? `+${t}年` : `${t}年`), xx, pad.t + ph + 8);
+    }
+    const z0 = px(0);
+    ctx.strokeStyle = '#64748B'; ctx.lineWidth = 1.2; ctx.setLineDash([5, 4]);
+    ctx.beginPath(); ctx.moveTo(z0, pad.t); ctx.lineTo(z0, pad.t + ph); ctx.stroke();
+  } else {
+    for (let yr = 1970; yr <= 2100; yr += 15) {
+      const xx = px(yr);
+      ctx.strokeStyle = '#EDF2F7'; ctx.setLineDash([2, 3]);
+      ctx.beginPath(); ctx.moveTo(xx, pad.t); ctx.lineTo(xx, pad.t + ph); ctx.stroke();
+      ctx.fillStyle = '#475569';
+      ctx.fillText(String(yr), xx, pad.t + ph + 8);
+    }
+    ctx.fillText('2100', px(2100), pad.t + ph + 8);
+    const fx = px(2025);
+    ctx.strokeStyle = '#64748B'; ctx.lineWidth = 1.2; ctx.setLineDash([5, 4]);
+    ctx.beginPath(); ctx.moveTo(fx, pad.t); ctx.lineTo(fx, pad.t + ph); ctx.stroke();
+  }
+
+  // Half-population line on index views
+  if (popMode === 'peak_idx' || popMode === 'peak_align') {
+    const y50 = py(50);
+    ctx.strokeStyle = '#EF4444'; ctx.lineWidth = 1.1; ctx.setLineDash([5, 4]);
+    ctx.beginPath(); ctx.moveTo(pad.l, y50); ctx.lineTo(pad.l + pw, y50); ctx.stroke();
+    ctx.fillStyle = '#B91C1C'; ctx.textAlign = 'left'; ctx.font = '600 11.5px PingFang SC, sans-serif';
+    ctx.fillText('50 = 历史峰值规模腰斩线', pad.l + 8, y50 - 14);
+  }
+
+  const getPeak = key => {
+    if (key.startsWith('CHN')) return PEAKS.CHN;
+    return PEAKS[key];
+  };
+
+  const transformVal = (key, popM) => {
+    if (popMode === 'peak_idx' || popMode === 'peak_align') {
+      return popM / getPeak(key)[1] * 100.0;
+    } else if (popMode === 'log_abs') {
+      return popM;
+    } else {
+      return popM / 100.0; // 亿人
+    }
+  };
+
+  // Uncertainty fan for China
+  if (VIS.CHN_low && VIS.CHN_high) {
+    ctx.fillStyle = 'rgba(200, 29, 37, 0.11)';
+    ctx.beginPath();
+    for (let y = 2025; y <= 2100; y++) {
+      const xv = popMode === 'peak_align' ? (y - 2021) : y;
+      const yy = py(transformVal('CHN_high', BY_YEAR.CHN_high[y].pop_m));
+      if (y === 2025) ctx.moveTo(px(xv), yy); else ctx.lineTo(px(xv), yy);
+    }
+    for (let y = 2100; y >= 2025; y--) {
+      const xv = popMode === 'peak_align' ? (y - 2021) : y;
+      ctx.lineTo(px(xv), py(transformVal('CHN_low', BY_YEAR.CHN_low[y].pop_m)));
+    }
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  const showCustom = document.getElementById('toggleCustom').checked && VIS.CHN_custom;
+  const endLabels = [];
+
+  for (const m of SERIES_META) {
+    if (m.key === 'CHN_custom' && !showCustom) continue;
+    if (m.key !== 'CHN_custom' && !VIS[m.key]) continue;
+    if (popMode === 'chn_abs' && ['JPN', 'KOR', 'TWN'].includes(m.key)) continue;
+
+    const map = m.key === 'CHN_custom' ? customByYear : BY_YEAR[m.key];
+    const [pkYr] = getPeak(m.key);
+
+    // Historical
+    if (['CHN_baseline', 'JPN', 'KOR', 'TWN'].includes(m.key)) {
+      ctx.strokeStyle = m.color; ctx.lineWidth = m.width;
+      setDash(ctx, m.style, false);
+      ctx.beginPath();
+      let started = false;
+      for (let y = 1970; y <= 2025; y++) {
+        const xv = popMode === 'peak_align' ? (y - pkYr) : y;
+        if (xv < x0 || xv > x1) continue;
+        const yy = py(transformVal(m.key, map[y].pop_m));
+        if (!started) { ctx.moveTo(px(xv), yy); started = true; } else ctx.lineTo(px(xv), yy);
+      }
+      ctx.stroke();
+
+      // Current 2025 dot on peak_align
+      if (popMode === 'peak_align') {
+        const cx = px(2025 - pkYr), cy = py(transformVal(m.key, map[2025].pop_m));
+        ctx.fillStyle = m.color;
+        ctx.beginPath(); ctx.arc(cx, cy, 4.5, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#FFF'; ctx.lineWidth = 1.4; ctx.setLineDash([]); ctx.stroke();
+      }
+    }
+
+    // Projected
+    ctx.strokeStyle = m.color; ctx.lineWidth = m.width;
+    setDash(ctx, m.style, true);
+    ctx.beginPath();
+    let startedP = false, lastX = 0, lastVal = 0, lastRaw = 0;
+    for (let y = 2025; y <= 2100; y++) {
+      const xv = popMode === 'peak_align' ? (y - pkYr) : y;
+      if (xv < x0 || xv > x1) continue;
+      const tv = transformVal(m.key, map[y].pop_m);
+      const yy = py(tv);
+      if (!startedP) { ctx.moveTo(px(xv), yy); startedP = true; } else ctx.lineTo(px(xv), yy);
+      lastX = xv; lastVal = tv; lastRaw = map[y].pop_m;
+    }
+    ctx.stroke();
+
+    let fmtVal = '';
+    if (popMode === 'peak_idx' || popMode === 'peak_align') fmtVal = `${lastVal.toFixed(1)}`;
+    else fmtVal = lastRaw >= 100 ? `${(lastRaw/100).toFixed(2)}亿` : `${Math.round(lastRaw*100)}万`;
+    endLabels.push({ yPx: py(lastVal), color: m.color, text: `${m.label.split(' ')[0]} ${fmtVal}` });
+  }
+
+  // Right margin labels
+  ctx.setLineDash([]);
+  endLabels.sort((a, b) => a.yPx - b.yPx);
+  for (let i = 1; i < endLabels.length; i++) {
+    if (endLabels[i].yPx - endLabels[i - 1].yPx < 14) endLabels[i].yPx = endLabels[i - 1].yPx + 14;
+  }
+  ctx.font = '700 11px PingFang SC, sans-serif';
+  ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  for (const lb of endLabels) {
+    ctx.fillStyle = lb.color;
+    ctx.fillText(lb.text, pad.l + pw + 6, Math.min(pad.t + ph, Math.max(pad.t, lb.yPx)));
+  }
+
+  // Border
+  ctx.strokeStyle = '#94A3B8'; ctx.lineWidth = 1.2;
+  ctx.beginPath();
+  ctx.moveTo(pad.l, pad.t); ctx.lineTo(pad.l, pad.t + ph); ctx.lineTo(pad.l + pw, pad.t + ph);
+  ctx.stroke();
+
+  if (hoverX !== null && hoverX >= x0 && hoverX <= x1) {
+    const hx = px(hoverX);
+    ctx.strokeStyle = '#0F172A'; ctx.lineWidth = 1; ctx.setLineDash([3, 3]);
+    ctx.beginPath(); ctx.moveTo(hx, pad.t); ctx.lineTo(hx, pad.t + ph); ctx.stroke();
+    ctx.setLineDash([]);
+  }
+
+  popState = { pad, pw, ph, x0, x1 };
+}
+
+// ============================================================================
+// Hover Tooltips
+// ============================================================================
+function attachHover(canvasId, ttId, isPop) {
+  const canvas = document.getElementById(canvasId);
+  const tt = document.getElementById(ttId);
+
+  canvas.addEventListener('mousemove', e => {
+    const rect = canvas.getBoundingClientRect();
+    const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+    const st = isPop ? popState : cbrState;
+    if (!st || mx < st.pad.l || mx > st.pad.l + st.pw || my < st.pad.t || my > st.pad.t + st.ph) {
+      tt.style.display = 'none';
+      isPop ? drawPop(null) : drawCBR(null);
+      return;
+    }
+    const xVal = Math.round(st.x0 + (mx - st.pad.l) / st.pw * (st.x1 - st.x0));
+    if (isPop) drawPop(xVal); else drawCBR(xVal);
+
+    const showCustom = document.getElementById('toggleCustom').checked && VIS.CHN_custom;
+    let rowsHtml = '';
+
+    if (!isPop) {
+      const f = st.field;
+      for (const m of SERIES_META) {
+        if (m.key === 'CHN_custom' && !showCustom) continue;
+        if (m.key !== 'CHN_custom' && !VIS[m.key]) continue;
+        if (xVal < 2025 && ['CHN_high','CHN_low','CHN_un_wpp','CHN_custom'].includes(m.key)) continue;
+        const map = m.key === 'CHN_custom' ? customByYear : BY_YEAR[m.key];
+        const r = map[xVal];
+        if (!r) continue;
+        const vStr = f === 'tfr' ? r.tfr.toFixed(2) : `${r.cbr.toFixed(2)}‰` + (r.births_m ? ` (${r.births_m.toFixed(2)}M)` : '');
+        rowsHtml += `<div class="tt-row"><span class="tt-lbl"><i class="tt-dot" style="background:${m.color}"></i>${m.label.split(' ')[0]}</span><span class="tt-val">${vStr}</span></div>`;
+      }
+      if (f === 'cbr' && BY_YEAR.CHN_baseline[xVal] && BY_YEAR.CHN_baseline[xVal].cdr) {
+        rowsHtml += `<div class="tt-row"><span class="tt-lbl"><i class="tt-dot" style="background:#64748B"></i>中国粗死亡率</span><span class="tt-val">${BY_YEAR.CHN_baseline[xVal].cdr.toFixed(2)}‰</span></div>`;
+      }
+      tt.innerHTML = `<div class="tt-head"><span>${xVal} 年 ${xVal <= 2025 ? '(实测)' : '(预估)'}</span><span>${f==='tfr'?'TFR':'出生率(出生数)'}</span></div>${rowsHtml}`;
+    } else {
+      for (const m of SERIES_META) {
+        if (m.key === 'CHN_custom' && !showCustom) continue;
+        if (m.key !== 'CHN_custom' && !VIS[m.key]) continue;
+        if (popMode === 'chn_abs' && ['JPN','KOR','TWN'].includes(m.key)) continue;
+        const map = m.key === 'CHN_custom' ? customByYear : BY_YEAR[m.key];
+        const pk = m.key.startsWith('CHN') ? PEAKS.CHN : PEAKS[m.key];
+        const yr = popMode === 'peak_align' ? (pk[0] + xVal) : xVal;
+        if (yr < 2025 && ['CHN_high','CHN_low','CHN_un_wpp','CHN_custom'].includes(m.key) && popMode !== 'peak_align') continue;
+        const r = map[yr];
+        if (!r) continue;
+        const absStr = r.pop_m >= 100 ? `${(r.pop_m/100).toFixed(2)}亿` : `${(r.pop_m*100).toFixed(0)}万`;
+        const idxStr = (r.pop_m / pk[1] * 100).toFixed(1);
+        rowsHtml += `<div class="tt-row"><span class="tt-lbl"><i class="tt-dot" style="background:${m.color}"></i>${m.label.split(' ')[0]}${popMode==='peak_align'?`(${yr})`:''}</span><span class="tt-val">${absStr} (${idxStr}%)</span></div>`;
+      }
+      const headLeft = popMode === 'peak_align' ? `达峰年 ${xVal>=0?'+'+xVal:xVal} 年` : `${xVal} 年 ${xVal <= 2025 ? '(实测)' : '(预估)'}`;
+      tt.innerHTML = `<div class="tt-head"><span>${headLeft}</span><span>总人口 (占峰值%)</span></div>${rowsHtml}`;
+    }
+
+    tt.style.display = 'block';
+    const leftPos = (mx + 260 < rect.width) ? (mx + 16) : (mx - 252);
+    tt.style.left = Math.max(8, leftPos) + 'px';
+    tt.style.top = Math.max(12, Math.min(rect.height - tt.offsetHeight - 12, my - 20)) + 'px';
+  });
+
+  canvas.addEventListener('mouseleave', () => {
+    tt.style.display = 'none';
+    isPop ? drawPop(null) : drawCBR(null);
+  });
+}
+
+// ============================================================================
+// Sandbox & Milestone Table Updates
+// ============================================================================
+function onSandboxChange() {
+  const tfr = parseFloat(document.getElementById('slTfr').value);
+  const infl = parseInt(document.getElementById('slYear').value, 10);
+  const mac = parseFloat(document.getElementById('slMac').value);
+  const mig = parseInt(document.getElementById('slMig').value, 10);
+
+  document.getElementById('valTfr').textContent = `${tfr.toFixed(2)} 子/妇女`;
+  document.getElementById('valYear').textContent = `${infl} 年`;
+  document.getElementById('valMac').textContent = `+${mac.toFixed(1)} 岁 (至${(29.6+mac).toFixed(1)}岁)`;
+  document.getElementById('valMig').textContent = `${mig >= 0 ? '+' : ''}${mig} 万人/年`;
+
+  customSeries = runCustomSimulation(tfr, infl, mac, mig);
+  customByYear = {};
+  for (const r of customSeries) customByYear[r.year] = r;
+
+  const r35 = customByYear[2035], r50 = customByYear[2050], r100 = customByYear[2100];
+  document.getElementById('sim2035Pop').textContent = `${(r35.pop_m/100).toFixed(2)} 亿`;
+  document.getElementById('sim2035Sub').textContent = `出生率 ${r35.cbr.toFixed(2)}‰ (${Math.round(r35.births_m*100)}万)`;
+  document.getElementById('sim2050Pop').textContent = `${(r50.pop_m/100).toFixed(2)} 亿`;
+  document.getElementById('sim2050Sub').textContent = `出生率 ${r50.cbr.toFixed(2)}‰ (${Math.round(r50.births_m*100)}万)`;
+  document.getElementById('sim2100Pop').textContent = `${(r100.pop_m/100).toFixed(2)} 亿`;
+  document.getElementById('sim2100Sub').textContent = `峰值留存率 ${(r100.pop_m/1412.6*100).toFixed(1)}% | CBR ${r100.cbr.toFixed(2)}‰`;
+
+  let sub1B = '本世纪未跌破';
+  for (let y = 2026; y <= 2100; y++) {
+    if (customByYear[y].pop_m < 1000.0) { sub1B = `${y} 年`; break; }
+  }
+  document.getElementById('simSub1B').textContent = sub1B;
+  document.getElementById('sim65Pct').textContent = `2100 年 65岁+ 老龄化率 ${r100.share_65.toFixed(1)}%`;
+
+  const diffBase = ((r100.pop_m - BY_YEAR.CHN_baseline[2100].pop_m) / 100).toFixed(2);
+  let msg = `相较本文基准情景（2100年 5.55亿），当前设定在 2100 年人口差值为 ${diffBase >= 0 ? '+'+diffBase : diffBase} 亿人。`;
+  if (tfr >= 2.0) {
+    msg += ' 注意“人口负惯性”效应：即便 TFR 逐步重回 2.1 更替水平，因前期育龄母体已缩水且婴儿潮老龄死亡洪峰不可逆，总人口仍会先下滑至本世纪七八十年代才企稳！';
+  } else if (tfr <= 0.82) {
+    msg += ' 在韩台超低生育锁定区间下，每代新生队列以 ~65% 速率递减，2060 年后老龄抚养比将突破临界点。';
+  }
+  document.getElementById('simInsight').textContent = msg;
+
+  buildLegends();
+  drawCBR();
+  drawPop();
+}
+
+function applyPreset(tfr, yr, mac, mig) {
+  document.getElementById('slTfr').value = tfr;
+  document.getElementById('slYear').value = yr;
+  document.getElementById('slMac').value = mac;
+  document.getElementById('slMig').value = mig;
+  document.getElementById('toggleCustom').checked = true;
+  onSandboxChange();
+}
+
+function populateTable() {
+  const tbody = document.querySelector('#milestoneTable tbody');
+  const yrs = [1980, 1990, 2000, 2010, 2020, 2025, 2030, 2035, 2040, 2050, 2060, 2075, 2100];
+  tbody.innerHTML = yrs.map(y => {
+    const b = BY_YEAR.CHN_baseline[y];
+    const hi = BY_YEAR.CHN_high[y], lo = BY_YEAR.CHN_low[y];
+    const jp = BY_YEAR.JPN[y], kr = BY_YEAR.KOR[y], tw = BY_YEAR.TWN[y];
+    const hiLo = y <= 2025 ? '历史实测值' : `${(hi.pop_m/100).toFixed(2)}亿 / ${(lo.pop_m/100).toFixed(2)}亿`;
+    return `<tr class="${y===2025?'curr-row':''}">
+      <td>${y}${y===2025?' (最新实测)':(y>2025?' (预估)':'')}</td>
+      <td>${(b.pop_m/100).toFixed(2)} 亿</td>
+      <td>${b.cbr.toFixed(2)}‰ / ${b.cdr.toFixed(2)}‰</td>
+      <td>${Math.round(b.births_m*100).toLocaleString()} 万</td>
+      <td>${hiLo}</td>
+      <td>${(jp.pop_m/100).toFixed(3)}亿 (${jp.cbr.toFixed(1)}‰)</td>
+      <td>${Math.round(kr.pop_m*100).toLocaleString()}万 (${kr.cbr.toFixed(1)}‰)</td>
+      <td>${Math.round(tw.pop_m*100).toLocaleString()}万 (${tw.cbr.toFixed(2)}‰)</td>
+    </tr>`;
+  }).join('');
+}
+
+function downloadCanvas(id, filename) {
+  const c = document.getElementById(id);
+  const a = document.createElement('a');
+  a.download = filename;
+  a.href = c.toDataURL('image/png');
+  a.click();
+}
+
+// Mode switchers
+document.getElementById('cbrModeGroup').addEventListener('click', e => {
+  const btn = e.target.closest('.seg-btn');
+  if (!btn) return;
+  document.querySelectorAll('#cbrModeGroup .seg-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  cbrMode = btn.dataset.mode;
+  drawCBR();
+});
+
+document.getElementById('popModeGroup').addEventListener('click', e => {
+  const btn = e.target.closest('.seg-btn');
+  if (!btn) return;
+  document.querySelectorAll('#popModeGroup .seg-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  popMode = btn.dataset.mode;
+  drawPop();
+});
+
+window.addEventListener('resize', () => { drawCBR(); drawPop(); });
+
+// Init
+populateTable();
+attachHover('chartCBR', 'ttCBR', false);
+attachHover('chartPop', 'ttPop', true);
+onSandboxChange();
+</script>
+</body>
+</html>
+"""
+
+html_out = HTML_TEMPLATE.replace("__JSON_BLOB__", json_blob)
+html_path = os.path.join(DOCS_DIR, "index.html")
+with open(html_path, "w", encoding="utf-8") as f:
+    f.write(html_out)
+
+print("Built interactive HTML:", html_path, "size:", len(html_out), "bytes")

@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>东亚参照下的人口出生率与总人口预估</title>
+<style>
+  :root {
+    --bg: #F8FAFC;
+    --card: #FFFFFF;
+    --border: #E2E8F0;
+    --text: #0F172A;
+    --sub: #475569;
+    --muted: #64748B;
+    --chn: #C81D25;
+    --chn-hi: #E06D53;
+    --chn-lo: #7A1C24;
+    --chn-un: #8B6B3E;
+    --custom: #7C3AED;
+    --jpn: #1D5B9B;
+    --kor: #008B74;
+    --twn: #D97706;
+    --accent-bg: #F1F5F9;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.58;
+    padding: 24px 20px 56px;
+  }
+  .container { max-width: 1360px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+    color: #F8FAFC;
+    border-radius: 16px;
+    padding: 28px 32px;
+    margin-bottom: 20px;
+    box-shadow: 0 10px 28px rgba(15,23,42,0.12);
+  }
+  .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .badge {
+    font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+    background: rgba(255,255,255,0.12); color: #E2E8F0; letter-spacing: 0.2px;
+  }
+  .badge.highlight { background: rgba(200,29,37,0.85); color: #FFF; }
+  header h1 { font-size: 25px; font-weight: 800; margin-bottom: 8px; letter-spacing: -0.3px; }
+  header p { font-size: 14px; color: #CBD5E1; max-width: 1120px; }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+  @media (max-width: 980px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .kpi-grid { grid-template-columns: 1fr; } }
+  .kpi-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    border-top: 4px solid var(--chn);
+    box-shadow: 0 2px 6px rgba(15,23,42,0.03);
+  }
+  .kpi-card.jpn { border-top-color: var(--jpn); }
+  .kpi-card.kor { border-top-color: var(--kor); }
+  .kpi-card.twn { border-top-color: var(--twn); }
+  .kpi-title { font-size: 12.5px; font-weight: 700; color: var(--sub); display: flex; justify-content: space-between; }
+  .kpi-main { font-size: 24px; font-weight: 800; margin: 6px 0 4px; color: var(--text); }
+  .kpi-main span { font-size: 13.5px; font-weight: 600; color: var(--sub); margin-left: 6px; }
+  .kpi-foot { font-size: 12px; color: var(--muted); }
+
+  .section-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 24px;
+    margin-bottom: 22px;
+    box-shadow: 0 3px 10px rgba(15,23,42,0.035);
+  }
+  .section-head {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start;
+    gap: 12px; margin-bottom: 14px;
+  }
+  .section-head h2 { font-size: 19px; font-weight: 800; color: var(--text); }
+  .section-head p { font-size: 13px; color: var(--sub); margin-top: 3px; }
+
+  .toolbar {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  }
+  .seg-group {
+    display: inline-flex; flex-wrap: wrap; background: var(--accent-bg);
+    padding: 4px; border-radius: 10px; gap: 4px;
+  }
+  .seg-btn {
+    border: none; background: transparent; color: var(--sub);
+    font-size: 12.5px; font-weight: 600; padding: 6px 12px; border-radius: 7px;
+    cursor: pointer; transition: all 0.15s; font-family: inherit;
+  }
+  .seg-btn:hover { color: var(--text); background: rgba(255,255,255,0.6); }
+  .seg-btn.active {
+    background: #FFFFFF; color: var(--text);
+    box-shadow: 0 1px 4px rgba(15,23,42,0.1);
+  }
+  .seg-btn.warn.active { background: #FEF2F2; color: #B91C1C; }
+  .dl-btn {
+    border: 1px solid var(--border); background: #FFF; color: var(--sub);
+    font-size: 12px; font-weight: 600; padding: 6px 11px; border-radius: 8px;
+    cursor: pointer; font-family: inherit;
+  }
+  .dl-btn:hover { background: var(--accent-bg); color: var(--text); }
+
+  .coord-callout {
+    background: #F8FAFC;
+    border-left: 4px solid #1D5B9B;
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin-bottom: 14px;
+    font-size: 13px;
+    color: #1E293B;
+  }
+  .coord-callout.warn {
+    background: #FEF2F2;
+    border-left-color: #DC2626;
+    color: #7F1D1D;
+  }
+  .coord-callout strong { font-weight: 700; }
+
+  .legend-bar {
+    display: flex; flex-wrap: wrap; gap: 14px; align-items: center;
+    padding: 8px 12px; background: #FAFBFD; border: 1px solid #EDF2F7;
+    border-radius: 8px; margin-bottom: 12px; font-size: 12.5px;
+  }
+  .leg-item {
+    display: inline-flex; align-items: center; gap: 6px; cursor: pointer; user-select: none;
+    color: var(--text); font-weight: 600;
+  }
+  .leg-item.off { opacity: 0.35; }
+  .swatch { width: 20px; height: 3px; border-radius: 2px; display: inline-block; }
+  .swatch.dash { background: repeating-linear-gradient(90deg, currentColor 0 5px, transparent 5px 9px); height: 2.5px; }
+  .swatch.dot { background: repeating-linear-gradient(90deg, currentColor 0 2.5px, transparent 2.5px 5.5px); height: 2.5px; }
+
+  .canvas-wrap {
+    position: relative;
+    width: 100%;
+    height: 460px;
+  }
+  canvas { width: 100%; height: 100%; display: block; cursor: crosshair; }
+
+  .tooltip {
+    position: absolute;
+    pointer-events: none;
+    background: rgba(15, 23, 42, 0.94);
+    color: #F8FAFC;
+    padding: 11px 14px;
+    border-radius: 10px;
+    font-size: 12px;
+    min-width: 235px;
+    box-shadow: 0 8px 24px rgba(15,23,42,0.28);
+    display: none;
+    z-index: 20;
+    backdrop-filter: blur(4px);
+  }
+  .tt-head {
+    font-size: 13px; font-weight: 800; border-bottom: 1px solid rgba(255,255,255,0.16);
+    padding-bottom: 5px; margin-bottom: 6px; display: flex; justify-content: space-between;
+  }
+  .tt-row { display: flex; justify-content: space-between; gap: 14px; margin: 3px 0; }
+  .tt-lbl { display: flex; align-items: center; gap: 6px; color: #E2E8F0; }
+  .tt-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .tt-val { font-weight: 700; font-variant-numeric: tabular-nums; }
+
+  /* Sandbox controls */
+  .sandbox-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 20px;
+    align-items: stretch;
+  }
+  @media (max-width: 960px) { .sandbox-grid { grid-template-columns: 1fr; } }
+  .controls-box {
+    background: #F8FAFC; border: 1px solid var(--border); border-radius: 12px; padding: 18px;
+  }
+  .ctrl-row { margin-bottom: 14px; }
+  .ctrl-row:last-child { margin-bottom: 0; }
+  .ctrl-label {
+    display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 5px;
+  }
+  .ctrl-label span.v { color: var(--custom); font-variant-numeric: tabular-nums; }
+  input[type="range"] { width: 100%; accent-color: var(--custom); cursor: pointer; }
+  .preset-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .preset-btn {
+    font-size: 11.8px; padding: 5px 10px; border-radius: 6px; border: 1px solid #CBD5E1;
+    background: #FFF; cursor: pointer; font-family: inherit; font-weight: 600; color: var(--sub);
+  }
+  .preset-btn:hover { border-color: var(--custom); color: var(--custom); }
+
+  .sim-summary {
+    background: linear-gradient(135deg, #FAF5FF 0%, #F3E8FF 100%);
+    border: 1px solid #DDD6FE; border-radius: 12px; padding: 18px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .sim-kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 10px 0; }
+  .sim-kpi { background: rgba(255,255,255,0.85); border-radius: 9px; padding: 11px 13px; border: 1px solid #E9D5FF; }
+  .sim-kpi .k { font-size: 11.5px; color: #6B21A8; font-weight: 600; }
+  .sim-kpi .v { font-size: 20px; font-weight: 800; color: #4C1D95; margin-top: 2px; }
+  .sim-kpi .d { font-size: 11.5px; color: var(--sub); }
+
+  /* Factor & Table */
+  .factor-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 12px;
+  }
+  @media (max-width: 960px) { .factor-grid { grid-template-columns: 1fr; } }
+  .factor-item {
+    border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; background: #FAFBFD;
+  }
+  .factor-item h4 { font-size: 14px; font-weight: 800; margin-bottom: 6px; color: var(--text); }
+  .factor-item p { font-size: 12.6px; color: var(--sub); }
+
+  table.data-table {
+    width: 100%; border-collapse: collapse; font-size: 12.6px; margin-top: 10px;
+    font-variant-numeric: tabular-nums;
+  }
+  table.data-table th, table.data-table td {
+    padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: right;
+  }
+  table.data-table th:first-child, table.data-table td:first-child { text-align: left; font-weight: 700; }
+  table.data-table thead th {
+    background: #F1F5F9; color: var(--text); font-weight: 700; position: sticky; top: 0;
+  }
+  table.data-table tr.curr-row { background: #FEF2F2; font-weight: 700; }
+  .table-scroll { overflow-x: auto; }
+  footer { font-size: 12px; color: var(--muted); margin-top: 16px; text-align: center; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="badge-row">
+      <span class="badge highlight">最新实测校准至 2025 年度统计公报</span>
+      <span class="badge">单岁组分性别队列要素法 (Cohort-Component, 0–100岁)</span>
+      <span class="badge">东亚参照系：日本 IPSS · 韩国 KOSTAT · 台湾国发会(2026.08) · 联合国 WPP 2024</span>
+    </div>
+    <h1>东亚参照系下的人口出生率与总人口预估曲线（1970–2100）</h1>
+    <p>综合育龄妇女队列断崖、婚育推迟与终生不婚率、城镇化与教育住房成本、出生性别比失衡及 1962–1973 婴儿潮老龄死亡洪峰六大机制，以日、韩、台先行轨迹标定中国远期边界，并针对跨 60 倍人口体量设计严谨的科学坐标体系。</p>
+  </header>
+
+  <!-- KPI Cards (2025 Latest Actuals + 2100 Projections) -->
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-title"><span>中国大陆 · 2025 最新公报</span><span>2021 达峰 14.13亿</span></div>
+      <div class="kpi-main">5.63‰ <span>TFR ≈ 0.98 | 14.05亿</span></div>
+      <div class="kpi-foot">2025 出生 792 万(首破800万)，净减 339 万；基准预估 2050 年 12.48 亿，2100 年 5.55 亿(留存 39.3%)</div>
+    </div>
+    <div class="kpi-card jpn">
+      <div class="kpi-title"><span>日本 · 缓坡托底上限参照</span><span>2010 达峰 1.28亿</span></div>
+      <div class="kpi-main">5.50‰ <span>TFR = 1.14 | 1.234亿</span></div>
+      <div class="kpi-foot">1990“1.57冲击”后长期托底于 1.14–1.45；IPSS 推计 2070 年 8,700 万，2100 年 6,520 万(留存 50.9%)</div>
+    </div>
+    <div class="kpi-card kor">
+      <div class="kpi-title"><span>韩国 · 首都圈极化下限参照</span><span>2020 达峰 5,184万</span></div>
+      <div class="kpi-main">4.90‰ <span>TFR = 0.80 | 5,168万</span></div>
+      <div class="kpi-foot">2023 触及 0.72(4.5‰)极值，2024–25 疫后补婚微弹至 0.80；2072 推计 3,622 万，2100 年 2,280 万(留存 44.0%)</div>
+    </div>
+    <div class="kpi-card twn">
+      <div class="kpi-title"><span>中国台湾 · 华人婚育文化镜像</span><span>2019 达峰 2,360万</span></div>
+      <div class="kpi-main">4.62‰ <span>TFR = 0.695 | 2,330万</span></div>
+      <div class="kpi-foot">2025 出生骤降 20.1% 至 10.78 万；国发会 2026.08 将长期 TFR 中推估下修至 0.80，2100 年约 735 万(留存 31.1%)</div>
+    </div>
+  </div>
+
+  <!-- CHART 1: CRUDE BIRTH RATE -->
+  <section class="section-card">
+    <div class="section-head">
+      <div>
+        <h2>图一：人口出生率历史与多情景预估曲线（同图对比，1970–2100）</h2>
+        <p>粗出生率（CBR，‰）本身是剔除总人口规模后的强度比率指标，四地可直接共用同一零基线线性纵轴。</p>
+      </div>
+      <div class="toolbar">
+        <div class="seg-group" id="cbrModeGroup">
+          <button class="seg-btn active" data-mode="cbr_full">全景出生率 (1970–2100, 0–36‰)</button>
+          <button class="seg-btn" data-mode="cbr_zoom">低生育时代放大 (2005–2100, 0–15‰)</button>
+          <button class="seg-btn" data-mode="tfr_comp">底层总和生育率 TFR (1980–2100)</button>
+          <button class="seg-btn" data-mode="chn_scissors">中国出生 vs 死亡剪刀差</button>
+        </div>
+        <button class="dl-btn" onclick="downloadCanvas('chartCBR', '人口出生率预估曲线.png')">导出 PNG</button>
+      </div>
+    </div>
+
+    <div class="coord-callout" id="cbrCoordNote">
+      <strong>坐标设置意义（零基线等量纲千分比纵轴）：</strong>粗出生率以“每千名年中人口的年活产婴儿数（‰）”度量，14 亿人的中国大陆与 2,330 万人的台湾处于完全相同的密度标尺（当前均在 4.6‰–5.6‰ 之间）。纵轴严格以 <strong>0‰ 为绝对零基线</strong>，并标出预期寿命 82 岁下的<strong>稳态更替平衡带（~12.2‰）</strong>，直观揭示即使 TFR 企稳，年龄结构老化仍会在 2050–2065 年制造“二次出生率下台阶”。
+    </div>
+
+    <div class="legend-bar" id="legendBar1"></div>
+    <div class="canvas-wrap">
+      <canvas id="chartCBR"></canvas>
+      <div class="tooltip" id="ttCBR"></div>
+    </div>
+  </section>
+
+  <!-- CHART 2: TOTAL POPULATION & COORDINATE SYSTEM SWITCHER -->
+  <section class="section-card">
+    <div class="section-head">
+      <div>
+        <h2>图二：总人口历史与预估曲线（同图对比与跨量级坐标体系，1970–2100）</h2>
+        <p>点击右侧坐标切换按钮，直观对比不同坐标变换下的几何含义（含线性共轴失真反例）。</p>
+      </div>
+      <div class="toolbar">
+        <div class="seg-group" id="popModeGroup">
+          <button class="seg-btn active" data-mode="peak_idx">① 峰值归一化 (Peak=100)</button>
+          <button class="seg-btn" data-mode="peak_align">② 达峰年相位对齐 (t - t_peak)</button>
+          <button class="seg-btn" data-mode="log_abs">③ 对数绝对规模 (Log10 同图)</button>
+          <button class="seg-btn" data-mode="chn_abs">④ 中国独立绝对量级 (亿人)</button>
+          <button class="seg-btn warn" data-mode="naive_linear">⚠️ 误区演示：线性直接共轴</button>
+        </div>
+        <button class="dl-btn" onclick="downloadCanvas('chartPop', '总人口预估曲线.png')">导出 PNG</button>
+      </div>
+    </div>
+
+    <div class="coord-callout" id="popCoordNote"></div>
+    <div class="legend-bar" id="legendBar2"></div>
+    <div class="canvas-wrap">
+      <canvas id="chartPop"></canvas>
+      <div class="tooltip" id="ttPop"></div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE COHORT SANDBOX -->
+  <section class="section-card">
+    <div class="section-head">
+      <div>
+        <h2>交互式队列要素推演沙盘：动态调整中国生育与人口参数（实时叠加紫色推演线）</h2>
+        <p>在浏览器内直接运行 2025–2100 年中国 0–100 岁分性别队列模型，验证“即便生育率回升至 2.1，人口惯性仍将驱动总量继续惯性下滑数十年”。</p>
+      </div>
+      <div class="toolbar">
+        <label style="font-size:13px;font-weight:700;color:var(--custom);display:flex;align-items:center;gap:6px;cursor:pointer;">
+          <input type="checkbox" id="toggleCustom" checked onchange="onSandboxChange()"> 在上方两张图中显示【紫色自定义沙盘曲线】
+        </label>
+      </div>
+    </div>
+
+    <div class="sandbox-grid">
+      <div class="controls-box">
+        <div class="ctrl-row">
+          <div class="ctrl-label">
+            <span>远期稳态总和生育率目标（TFR Target）</span>
+            <span class="v" id="valTfr">1.20 子/妇女</span>
+          </div>
+          <input type="range" id="slTfr" min="0.55" max="2.15" step="0.01" value="1.20" oninput="onSandboxChange()">
+        </div>
+        <div class="ctrl-row">
+          <div class="ctrl-label">
+            <span>政策发力与生育修复半程年份（Inflection Year）</span>
+            <span class="v" id="valYear">2038 年</span>
+          </div>
+          <input type="range" id="slYear" min="2028" max="2055" step="1" value="2038" oninput="onSandboxChange()">
+        </div>
+        <div class="ctrl-row">
+          <div class="ctrl-label">
+            <span>远期平均生育年龄推迟幅度（Tempo Shift vs 2025）</span>
+            <span class="v" id="valMac">+2.0 岁 (至31.6岁)</span>
+          </div>
+          <input type="range" id="slMac" min="0.0" max="3.8" step="0.2" value="2.0" oninput="onSandboxChange()">
+        </div>
+        <div class="ctrl-row">
+          <div class="ctrl-label">
+            <span>年均国际净迁移人口（Net Migration）</span>
+            <span class="v" id="valMig">-15 万人/年</span>
+          </div>
+          <input type="range" id="slMig" min="-40" max="60" step="5" value="-15" oninput="onSandboxChange()">
+        </div>
+        <div class="preset-row">
+          <span style="font-size:12px;color:var(--muted);line-height:26px;margin-right:4px;">一键加载参照模板：</span>
+          <button class="preset-btn" onclick="applyPreset(0.75, 2035, 2.6, -25)">对标韩国/台湾极低 (TFR 0.75)</button>
+          <button class="preset-btn" onclick="applyPreset(1.08, 2042, 2.4, -20)">本文基准收敛 (TFR 1.08)</button>
+          <button class="preset-btn" onclick="applyPreset(1.28, 2036, 2.0, 5)">对标日本稳态 (TFR 1.28)</button>
+          <button class="preset-btn" onclick="applyPreset(1.65, 2035, 1.4, 20)">北欧/法国式强福利 (TFR 1.65)</button>
+          <button class="preset-btn" onclick="applyPreset(2.10, 2035, 1.0, 10)">理论更替水平测试 (TFR 2.10)</button>
+        </div>
+      </div>
+
+      <div class="sim-summary">
+        <div>
+          <div style="font-size:14.5px;font-weight:800;color:#4C1D95;">紫色自定义沙盘推演结果（中国大陆）</div>
+          <div style="font-size:12.2px;color:#6B21A8;margin-top:2px;" id="simDesc">当前设定下的人口轨迹关键读数：</div>
+        </div>
+        <div class="sim-kpis">
+          <div class="sim-kpi">
+            <div class="k">2035 年总人口 / 出生率</div>
+            <div class="v" id="sim2035Pop">--</div>
+            <div class="d" id="sim2035Sub">--</div>
+          </div>
+          <div class="sim-kpi">
+            <div class="k">2050 年总人口 / 出生率</div>
+            <div class="v" id="sim2050Pop">--</div>
+            <div class="d" id="sim2050Sub">--</div>
+          </div>
+          <div class="sim-kpi">
+            <div class="k">2100 年总人口 / 留存率</div>
+            <div class="v" id="sim2100Pop">--</div>
+            <div class="d" id="sim2100Sub">--</div>
+          </div>
+          <div class="sim-kpi">
+            <div class="k">跌破 10 亿门槛年份</div>
+            <div class="v" id="simSub1B">--</div>
+            <div class="d" id="sim65Pct">--</div>
+          </div>
+        </div>
+        <div style="font-size:12px;color:#581C87;background:rgba(255,255,255,0.65);padding:8px 11px;border-radius:8px;" id="simInsight"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STRUCTURAL DRIVERS & MILESTONE TABLE -->
+  <section class="section-card">
+    <div class="section-head">
+      <div>
+        <h2>核心影响因素拆解与关键年份预估对照表（1980–2100）</h2>
+        <p>综合人口学队列惯性、经济社会成本及东亚制度环境六大维度。</p>
+      </div>
+    </div>
+
+    <div class="factor-grid">
+      <div class="factor-item">
+        <h4>① 育龄妇女双轮断崖与性别比挤压</h4>
+        <p>1986–1990 婴儿潮女性正退出主育龄；1995–2015 出生性别比偏高（最高达 120.5）使当前育龄女青年额外少约 6.5%。更关键的是 2018–2025 新生儿腰斩，将在 <strong>2048–2062 年引发第二轮育龄母体断崖</strong>。</p>
+      </div>
+      <div class="factor-item">
+        <h4>② 婚育推迟（Tempo 效应）与终身不婚</h4>
+        <p>东亚非婚生子女占比极低（中日韩台均 &lt;5%，欧美达 40%+），结婚率直接锁死一孩上限。中国初婚年龄逼近 30 岁，结婚登记自 2013 年 1,347 万对降至 610 万对量级，复刻日本 1995–2015 与台湾 2005–2025 轨迹。</p>
+      </div>
+      <div class="factor-item">
+        <h4>③ 养育直接成本与教育/居住竞争</h4>
+        <p>抚养孩童至 18 岁人均 GDP 倍数：韩国 7.79 倍、中国大陆约 6.3 倍、台湾约 5.8 倍、日本 4.26 倍。高房价收入比与升学竞争使城镇二孩、三孩边际意愿显著受抑（2025 城镇化率已达 67.89%）。</p>
+      </div>
+      <div class="factor-item">
+        <h4>④ 1962–1973 婴儿潮老龄死亡洪峰</h4>
+        <p>1962–1973 年累计出生的近 3 亿人口将在 2045–2065 年集中进入 80–95 岁高龄段。即便预期寿命稳步延长至 86 岁+，粗死亡率仍将从 2025 年 8.04‰ 升至 16‰–19‰，主导本世纪中叶最快减量期。</p>
+      </div>
+      <div class="factor-item">
+        <h4>⑤ 日本上限 vs 韩台下限的制度锚定</h4>
+        <p>日本经泡沫出清与育儿补贴扩张，TFR 稳定在 1.14–1.45（构成东亚文化圈强干预参考上限）；韩国（0.72–0.80）与台湾（2025 跌至 0.695）则揭示若高工时与高房价未解，TFR 可长期锁定在 0.7–0.8。</p>
+      </div>
+      <div class="factor-item">
+        <h4>⑥ 出生率（‰）与生育率（TFR）背离定律</h4>
+        <p>当人口金字塔呈倒梯形时，老年人口占总人口比重达 35%–50%，育龄女性占比萎缩。因此即便中国远期 TFR 修复并稳定在 1.08，粗出生率也会从当前的 5.63‰ 继续下探至 2.5‰–3.2‰ 区间。</p>
+      </div>
+    </div>
+
+    <div class="table-scroll" style="margin-top:18px;">
+      <table class="data-table" id="milestoneTable">
+        <thead>
+          <tr>
+            <th>年份</th>
+            <th>中国基准总人口</th>
+            <th>中国出生率 / 死亡率</th>
+            <th>中国出生人数</th>
+            <th>中国乐观 / 悲观人口</th>
+            <th>日本人口 / 出生率</th>
+            <th>韩国人口 / 出生率</th>
+            <th>台湾人口 / 出生率</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    数据口径与来源：中国国家统计局（1970–2025，含七普修订与2025统计公报）、日本厚劳省与国立社会保障·人口问题研究所（IPSS 2023推计）、韩国国家数据处（KOSTAT 2025终值及2022–2072推计）、台湾内政部户政司及国发会（2026年8月《2026–2075人口推估》）、联合国 DESA《World Population Prospects 2024》。
+  </footer>
+</div>
+
+<script>
+const RAW = {"meta":{"generated_at":"2026-12-29","historical_cutoff":2025,"peaks":{"CHN":[2021,1412.6],"JPN":[2010,128.07],"KOR":[2020,51.84],"TWN":[2019,23.6]},"sources":["中国国家统计局 (NBS)《中国统计年鉴2025》及2025年统计公报 (2026年2月发布)","日本厚生劳动省 (MHLW) 2025人口动态统计 & 国立社会保障·人口问题研究所 (IPSS 2023推计)","韩国国家数据处/统计厅 (KOSTAT) 2025出生统计终值 &《将来人口推计 2022-2072》","台湾内政部户政司 2025人口统计 & 国发会 (NDC)《人口推估 2026-2075》(2026年8月发布)","联合国经济和社会事务部 (UN DESA)《World Population Prospects 2024》"]},"series":{"CHN_baseline":[{"year":1970,"pop_m":818.32,"cbr":33.43,"cdr":6.85,"tfr":5.81,"births_m":27.36,"deaths_m":5.61,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1971,"pop_m":841.11,"cbr":30.65,"cdr":6.88,"tfr":5.52,"births_m":25.78,"deaths_m":5.79,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1972,"pop_m":862.03,"cbr":29.77,"cdr":6.91,"tfr":5.11,"births_m":25.66,"deaths_m":5.96,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1973,"pop_m":881.94,"cbr":27.93,"cdr":6.94,"tfr":4.73,"births_m":24.63,"deaths_m":6.12,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1974,"pop_m":900.35,"cbr":24.82,"cdr":6.97,"tfr":4.17,"births_m":22.35,"deaths_m":6.28,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1975,"pop_m":916.4,"cbr":23.01,"cdr":7.0,"tfr":3.57,"births_m":21.09,"deaths_m":6.41,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1976,"pop_m":930.69,"cbr":19.91,"cdr":7.03,"tfr":3.24,"births_m":18.53,"deaths_m":6.54,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1977,"pop_m":943.46,"cbr":18.93,"cdr":7.06,"tfr":2.84,"births_m":17.86,"deaths_m":6.66,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1978,"pop_m":956.17,"cbr":18.25,"cdr":7.09,"tfr":2.72,"births_m":17.45,"deaths_m":6.78,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1979,"pop_m":969.01,"cbr":17.82,"cdr":7.12,"tfr":2.75,"births_m":17.27,"deaths_m":6.9,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1980,"pop_m":981.24,"cbr":18.21,"cdr":7.15,"tfr":2.61,"births_m":17.87,"deaths_m":7.02,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1981,"pop_m":993.89,"cbr":20.91,"cdr":7.18,"tfr":2.71,"births_m":20.78,"deaths_m":7.14,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1982,"pop_m":1008.63,"cbr":22.28,"cdr":7.21,"tfr":2.86,"births_m":22.47,"deaths_m":7.27,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1983,"pop_m":1023.31,"cbr":20.19,"cdr":7.24,"tfr":2.42,"births_m":20.66,"deaths_m":7.41,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1984,"pop_m":1036.83,"cbr":19.9,"cdr":7.27,"tfr":2.35,"births_m":20.63,"deaths_m":7.54,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1985,"pop_m":1051.04,"cbr":21.04,"cdr":7.3,"tfr":2.38,"births_m":22.11,"deaths_m":7.67,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1986,"pop_m":1066.79,"cbr":22.43,"cdr":7.33,"tfr":2.52,"births_m":23.93,"deaths_m":7.82,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1987,"pop_m":1084.04,"cbr":23.33,"cdr":7.36,"tfr":2.59,"births_m":25.29,"deaths_m":7.98,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1988,"pop_m":1101.63,"cbr":22.37,"cdr":7.39,"tfr":2.42,"births_m":24.64,"deaths_m":8.14,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1989,"pop_m":1118.65,"cbr":21.58,"cdr":7.42,"tfr":2.35,"births_m":24.14,"deaths_m":8.3,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1990,"pop_m":1143.33,"cbr":21.06,"cdr":7.45,"tfr":2.31,"births_m":24.08,"deaths_m":8.52,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1991,"pop_m":1158.23,"cbr":19.68,"cdr":7.48,"tfr":1.93,"births_m":22.79,"deaths_m":8.66,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1992,"pop_m":1171.71,"cbr":18.27,"cdr":7.51,"tfr":1.78,"births_m":21.41,"deaths_m":8.8,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1993,"pop_m":1185.17,"cbr":18.09,"cdr":7.54,"tfr":1.69,"births_m":21.44,"deaths_m":8.94,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1994,"pop_m":1198.5,"cbr":17.7,"cdr":7.57,"tfr":1.63,"births_m":21.21,"deaths_m":9.07,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1995,"pop_m":1211.21,"cbr":17.12,"cdr":7.6,"tfr":1.59,"births_m":20.74,"deaths_m":9.21,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1996,"pop_m":1223.89,"cbr":16.98,"cdr":7.57,"tfr":1.55,"births_m":20.78,"deaths_m":9.26,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1997,"pop_m":1236.26,"cbr":16.57,"cdr":7.54,"tfr":1.53,"births_m":20.48,"deaths_m":9.32,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1998,"pop_m":1247.61,"cbr":15.64,"cdr":7.51,"tfr":1.52,"births_m":19.51,"deaths_m":9.37,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1999,"pop_m":1257.86,"cbr":14.64,"cdr":7.48,"tfr":1.53,"births_m":18.42,"deaths_m":9.41,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2000,"pop_m":1267.43,"cbr":14.03,"cdr":7.45,"tfr":1.55,"births_m":17.78,"deaths_m":9.44,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2001,"pop_m":1276.27,"cbr":13.38,"cdr":7.42,"tfr":1.56,"births_m":17.08,"deaths_m":9.47,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2002,"pop_m":1284.53,"cbr":12.86,"cdr":7.39,"tfr":1.57,"births_m":16.52,"deaths_m":9.49,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2003,"pop_m":1292.27,"cbr":12.41,"cdr":7.36,"tfr":1.57,"births_m":16.04,"deaths_m":9.51,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2004,"pop_m":1299.88,"cbr":12.29,"cdr":7.33,"tfr":1.6,"births_m":15.98,"deaths_m":9.53,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2005,"pop_m":1307.56,"cbr":12.4,"cdr":7.3,"tfr":1.62,"births_m":16.21,"deaths_m":9.55,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2006,"pop_m":1314.48,"cbr":12.09,"cdr":7.27,"tfr":1.64,"births_m":15.89,"deaths_m":9.56,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2007,"pop_m":1321.29,"cbr":12.1,"cdr":7.24,"tfr":1.67,"births_m":15.99,"deaths_m":9.57,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2008,"pop_m":1328.02,"cbr":12.14,"cdr":7.21,"tfr":1.7,"births_m":16.12,"deaths_m":9.58,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2009,"pop_m":1334.5,"cbr":11.95,"cdr":7.18,"tfr":1.71,"births_m":15.95,"deaths_m":9.58,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2010,"pop_m":1340.91,"cbr":11.9,"cdr":7.15,"tfr":1.65,"births_m":15.96,"deaths_m":9.59,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2011,"pop_m":1349.16,"cbr":13.27,"cdr":7.12,"tfr":1.67,"births_m":17.9,"deaths_m":9.61,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2012,"pop_m":1359.22,"cbr":14.57,"cdr":7.09,"tfr":1.78,"births_m":19.8,"deaths_m":9.64,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2013,"pop_m":1367.26,"cbr":13.03,"cdr":7.06,"tfr":1.71,"births_m":17.82,"deaths_m":9.65,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2014,"pop_m":1376.46,"cbr":13.83,"cdr":7.03,"tfr":1.77,"births_m":19.04,"deaths_m":9.68,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2015,"pop_m":1383.26,"cbr":11.99,"cdr":7.0,"tfr":1.62,"births_m":16.59,"deaths_m":9.68,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2016,"pop_m":1392.32,"cbr":13.57,"cdr":6.97,"tfr":1.77,"births_m":18.89,"deaths_m":9.7,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2017,"pop_m":1400.11,"cbr":12.64,"cdr":6.94,"tfr":1.79,"births_m":17.7,"deaths_m":9.72,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2018,"pop_m":1405.41,"cbr":10.86,"cdr":6.91,"tfr":1.52,"births_m":15.26,"deaths_m":9.71,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2019,"pop_m":1410.08,"cbr":10.41,"cdr":6.88,"tfr":1.47,"births_m":14.68,"deaths_m":9.7,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2020,"pop_m":1412.12,"cbr":8.52,"cdr":7.07,"tfr":1.3,"births_m":12.03,"deaths_m":9.98,"share_65":13.5,"women_20_34_m":null,"e0":null},{"year":2021,"pop_m":1412.6,"cbr":7.52,"cdr":7.18,"tfr":1.15,"births_m":10.62,"deaths_m":10.14,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2022,"pop_m":1411.75,"cbr":6.77,"cdr":7.37,"tfr":1.05,"births_m":9.56,"deaths_m":10.4,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2023,"pop_m":1409.67,"cbr":6.39,"cdr":7.87,"tfr":1.0,"births_m":9.02,"deaths_m":11.09,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2024,"pop_m":1408.28,"cbr":6.77,"cdr":7.76,"tfr":1.09,"births_m":9.54,"deaths_m":10.93,"share_65":15.4,"women_20_34_m":null,"e0":null},{"year":2025,"pop_m":1404.89,"cbr":5.63,"cdr":8.04,"tfr":0.98,"births_m":7.92,"deaths_m":11.31,"share_65":15.9,"women_20_34_m":128.69,"e0":82.7},{"year":2026,"pop_m":1400.96,"cbr":5.32,"cdr":7.97,"tfr":0.932,"births_m":7.47,"deaths_m":11.18,"share_65":16.4,"women_20_34_m":125.21,"e0":82.9},{"year":2027,"pop_m":1396.65,"cbr":5.15,"cdr":8.08,"tfr":0.918,"births_m":7.2,"deaths_m":11.3,"share_65":17.06,"women_20_34_m":122.49,"e0":83.0},{"year":2028,"pop_m":1392.0,"cbr":4.99,"cdr":8.17,"tfr":0.907,"births_m":6.96,"deaths_m":11.4,"share_65":18.03,"women_20_34_m":119.84,"e0":83.2},{"year":2029,"pop_m":1387.05,"cbr":4.85,"cdr":8.27,"tfr":0.9,"births_m":6.75,"deaths_m":11.49,"share_65":18.92,"women_20_34_m":117.22,"e0":83.3},{"year":2030,"pop_m":1381.85,"cbr":4.75,"cdr":8.37,"tfr":0.899,"births_m":6.58,"deaths_m":11.58,"share_65":19.83,"women_20_34_m":114.89,"e0":83.5},{"year":2031,"pop_m":1376.45,"cbr":4.7,"cdr":8.46,"tfr":0.904,"births_m":6.48,"deaths_m":11.67,"share_65":20.69,"women_20_34_m":113.47,"e0":83.6},{"year":2032,"pop_m":1370.9,"cbr":4.67,"cdr":8.57,"tfr":0.914,"births_m":6.42,"deaths_m":11.77,"share_65":21.57,"women_20_34_m":113.07,"e0":83.7},{"year":2033,"pop_m":1365.25,"cbr":4.68,"cdr":8.67,"tfr":0.929,"births_m":6.4,"deaths_m":11.87,"share_65":22.58,"women_20_34_m":112.27,"e0":83.9},{"year":2034,"pop_m":1359.49,"cbr":4.71,"cdr":8.79,"tfr":0.947,"births_m":6.41,"deaths_m":11.97,"share_65":23.56,"women_20_34_m":112.58,"e0":84.0},{"year":2035,"pop_m":1353.66,"cbr":4.75,"cdr":8.91,"tfr":0.964,"births_m":6.44,"deaths_m":12.09,"share_65":24.56,"women_20_34_m":112.22,"e0":84.2},{"year":2036,"pop_m":1347.75,"cbr":4.8,"cdr":9.04,"tfr":0.98,"births_m":6.48,"deaths_m":12.21,"share_65":25.47,"women_20_34_m":113.26,"e0":84.3},{"year":2037,"pop_m":1341.74,"cbr":4.85,"cdr":9.18,"tfr":0.993,"births_m":6.52,"deaths_m":12.34,"share_65":26.38,"women_20_34_m":114.05,"e0":84.4},{"year":2038,"pop_m":1335.65,"cbr":4.91,"cdr":9.32,"tfr":1.004,"births_m":6.57,"deaths_m":12.48,"share_65":27.23,"women_20_34_m":114.0,"e0":84.6},{"year":2039,"pop_m":1329.45,"cbr":4.96,"cdr":9.48,"tfr":1.012,"births_m":6.61,"deaths_m":12.63,"share_65":27.93,"women_20_34_m":113.78,"e0":84.7},{"year":2040,"pop_m":1323.14,"cbr":5.02,"cdr":9.65,"tfr":1.019,"births_m":6.66,"deaths_m":12.79,"share_65":28.56,"women_20_34_m":112.23,"e0":84.8},{"year":2041,"pop_m":1316.7,"cbr":5.08,"cdr":9.82,"tfr":1.024,"births_m":6.7,"deaths_m":12.97,"share_65":29.01,"women_20_34_m":110.22,"e0":84.9},{"year":2042,"pop_m":1310.12,"cbr":5.13,"cdr":10.01,"tfr":1.029,"births_m":6.74,"deaths_m":13.15,"share_65":29.43,"women_20_34_m":107.69,"e0":85.1},{"year":2043,"pop_m":1303.37,"cbr":5.17,"cdr":10.21,"tfr":1.033,"births_m":6.76,"deaths_m":13.34,"share_65":29.83,"women_20_34_m":104.84,"e0":85.2},{"year":2044,"pop_m":1296.43,"cbr":5.2,"cdr":10.42,"tfr":1.037,"births_m":6.76,"deaths_m":13.54,"share_65":30.2,"women_20_34_m":102.33,"e0":85.3},{"year":2045,"pop_m":1289.25,"cbr":5.21,"cdr":10.63,"tfr":1.041,"births_m":6.74,"deaths_m":13.75,"share_65":30.61,"women_20_34_m":99.02,"e0":85.4},{"year":2046,"pop_m":1281.8,"cbr":5.19,"cdr":10.86,"tfr":1.045,"births_m":6.67,"deaths_m":13.97,"share_65":31.22,"women_20_34_m":94.6,"e0":85.6},{"year":2047,"pop_m":1274.03,"cbr":5.14,"cdr":11.1,"tfr":1.048,"births_m":6.57,"deaths_m":14.19,"share_65":31.95,"women_20_34_m":89.2,"e0":85.7},{"year":2048,"pop_m":1265.89,"cbr":5.06,"cdr":11.35,"tfr":1.052,"births_m":6.43,"deaths_m":14.42,"share_65":32.55,"women_20_34_m":84.55,"e0":85.8},{"year":2049,"pop_m":1257.33,"cbr":4.95,"cdr":11.61,"tfr":1.055,"births_m":6.25,"deaths_m":14.65,"share_65":33.16,"women_20_34_m":79.21,"e0":85.9},{"year":2050,"pop_m":1248.31,"cbr":4.81,"cdr":11.88,"tfr":1.057,"births_m":6.02,"deaths_m":14.89,"share_65":33.89,"women_20_34_m":74.8,"e0":86.0},{"year":2051,"pop_m":1238.81,"cbr":4.64,"cdr":12.16,"tfr":1.06,"births_m":5.77,"deaths_m":15.12,"share_65":34.74,"women_20_34_m":69.28,"e0":86.2},{"year":2052,"pop_m":1228.79,"cbr":4.45,"cdr":12.45,"tfr":1.062,"births_m":5.49,"deaths_m":15.36,"share_65":35.71,"women_20_34_m":64.24,"e0":86.3},{"year":2053,"pop_m":1218.25,"cbr":4.25,"cdr":12.75,"tfr":1.064,"births_m":5.2,"deaths_m":15.6,"share_65":36.63,"women_20_34_m":60.27,"e0":86.4},{"year":2054,"pop_m":1207.17,"cbr":4.05,"cdr":13.06,"tfr":1.066,"births_m":4.91,"deaths_m":15.84,"share_65":37.53,"women_20_34_m":56.55,"e0":86.5},{"year":2055,"pop_m":1195.59,"cbr":3.85,"cdr":13.38,"tfr":1.068,"births_m":4.63,"deaths_m":16.07,"share_65":38.44,"women_20_34_m":54.05,"e0":86.6},{"year":2056,"pop_m":1183.5,"cbr":3.66,"cdr":13.7,"tfr":1.07,"births_m":4.35,"deaths_m":16.3,"share_65":39.27,"women_20_34_m":52.2,"e0":86.7},{"year":2057,"pop_m":1170.95,"cbr":3.49,"cdr":14.03,"tfr":1.071,"births_m":4.1,"deaths_m":16.52,"share_65":40.0,"women_20_34_m":50.84,"e0":86.8},{"year":2058,"pop_m":1157.96,"cbr":3.33,"cdr":14.37,"tfr":1.072,"births_m":3.88,"deaths_m":16.73,"share_65":40.75,"women_20_34_m":49.73,"e0":87.0},{"year":2059,"pop_m":1144.57,"cbr":3.2,"cdr":14.71,"tfr":1.073,"births_m":3.68,"deaths_m":16.93,"share_65":41.5,"women_20_34_m":48.39,"e0":87.1},{"year":2060,"pop_m":1130.84,"cbr":3.09,"cdr":15.05,"tfr":1.074,"births_m":3.51,"deaths_m":17.12,"share_65":42.22,"women_20_34_m":47.83,"e0":87.2},{"year":2061,"pop_m":1116.79,"cbr":3.0,"cdr":15.39,"tfr":1.075,"births_m":3.37,"deaths_m":17.29,"share_65":42.96,"women_20_34_m":47.48,"e0":87.3},{"year":2062,"pop_m":1102.47,"cbr":2.93,"cdr":15.73,"tfr":1.076,"births_m":3.26,"deaths_m":17.45,"share_65":43.69,"women_20_34_m":47.27,"e0":87.4},{"year":2063,"pop_m":1087.91,"cbr":2.89,"cdr":16.07,"tfr":1.076,"births_m":3.17,"deaths_m":17.59,"share_65":44.35,"women_20_34_m":47.2,"e0":87.5},{"year":2064,"pop_m":1073.19,"cbr":2.87,"cdr":16.38,"tfr":1.077,"births_m":3.1,"deaths_m":17.7,"share_65":44.94,"women_20_34_m":47.22,"e0":87.6},{"year":2065,"pop_m":1058.35,"cbr":2.86,"cdr":16.67,"tfr":1.077,"births_m":3.05,"deaths_m":17.76,"share_65":45.48,"women_20_34_m":47.31,"e0":87.7},{"year":2066,"pop_m":1043.45,"cbr":2.87,"cdr":16.93,"tfr":1.078,"births_m":3.01,"deaths_m":17.79,"share_65":45.97,"women_20_34_m":47.42,"e0":87.8},{"year":2067,"pop_m":1028.52,"cbr":2.89,"cdr":17.18,"tfr":1.078,"births_m":2.99,"deaths_m":17.8,"share_65":46.43,"women_20_34_m":47.52,"e0":87.9},{"year":2068,"pop_m":1013.59,"cbr":2.91,"cdr":17.42,"tfr":1.078,"births_m":2.98,"deaths_m":17.79,"share_65":46.86,"women_20_34_m":47.54,"e0":88.0},{"year":2069,"pop_m":998.69,"cbr":2.95,"cdr":17.65,"tfr":1.078,"births_m":2.97,"deaths_m":17.76,"share_65":47.3,"women_20_34_m":47.48,"e0":88.1},{"year":2070,"pop_m":983.82,"cbr":2.99,"cdr":17.87,"tfr":1.079,"births_m":2.97,"deaths_m":17.72,"share_65":47.78,"women_20_34_m":47.29,"e0":88.2},{"year":2071,"pop_m":969.02,"cbr":3.04,"cdr":18.09,"tfr":1.079,"births_m":2.97,"deaths_m":17.66,"share_65":48.24,"women_20_34_m":46.96,"e0":88.3},{"year":2072,"pop_m":954.28,"cbr":3.09,"cdr":18.3,"tfr":1.079,"births_m":2.97,"deaths_m":17.6,"share_65":48.73,"women_20_34_m":46.47,"e0":88.4},{"year":2073,"pop_m":939.59,"cbr":3.13,"cdr":18.52,"tfr":1.079,"births_m":2.96,"deaths_m":17.54,"share_65":49.26,"women_20_34_m":45.83,"e0":88.4},{"year":2074,"pop_m":924.97,"cbr":3.17,"cdr":18.75,"tfr":1.079,"births_m":2.96,"deaths_m":17.48,"share_65":49.79,"women_20_34_m":45.01,"e0":88.5},{"year":2075,"pop_m":910.4,"cbr":3.21,"cdr":18.98,"tfr":1.079,"births_m":2.95,"deaths_m":17.42,"share_65":50.34,"women_20_34_m":44.04,"e0":88.6},{"year":2076,"pop_m":895.86,"cbr":3.24,"cdr":19.23,"tfr":1.079,"births_m":2.93,"deaths_m":17.37,"share_65":51.11,"women_20_34_m":42.91,"e0":88.7},{"year":2077,"pop_m":881.34,"cbr":3.27,"cdr":19.49,"tfr":1.08,"births_m":2.9,"deaths_m":17.32,"share_65":52.1,"women_20_34_m":41.65,"e0":88.8},{"year":2078,"pop_m":866.81,"cbr":3.28,"cdr":19.78,"tfr":1.08,"births_m":2.87,"deaths_m":17.29,"share_65":52.92,"women_20_34_m":40.26,"e0":88.9},{"year":2079,"pop_m":852.27,"cbr":3.28,"cdr":20.08,"tfr":1.08,"births_m":2.82,"deaths_m":17.26,"share_65":53.89,"women_20_34_m":38.78,"e0":89.0},{"year":2080,"pop_m":837.71,"cbr":3.27,"cdr":20.4,"tfr":1.08,"births_m":2.76,"deaths_m":17.24,"share_65":54.65,"women_20_34_m":37.23,"e0":89.1},{"year":2081,"pop_m":823.1,"cbr":3.25,"cdr":20.73,"tfr":1.08,"births_m":2.7,"deaths_m":17.21,"share_65":55.69,"women_20_34_m":35.64,"e0":89.1},{"year":2082,"pop_m":808.45,"cbr":3.22,"cdr":21.06,"tfr":1.08,"births_m":2.63,"deaths_m":17.18,"share_65":56.63,"women_20_34_m":34.04,"e0":89.2},{"year":2083,"pop_m":793.78,"cbr":3.17,"cdr":21.38,"tfr":1.08,"births_m":2.54,"deaths_m":17.13,"share_65":57.34,"women_20_34_m":32.46,"e0":89.3},{"year":2084,"pop_m":779.08,"cbr":3.12,"cdr":21.69,"tfr":1.08,"births_m":2.46,"deaths_m":17.06,"share_65":58.0,"women_20_34_m":30.94,"e0":89.4},{"year":2085,"pop_m":764.37,"cbr":3.06,"cdr":22.0,"tfr":1.08,"births_m":2.36,"deaths_m":16.98,"share_65":58.38,"women_20_34_m":29.51,"e0":89.5},{"year":2086,"pop_m":749.67,"cbr":2.99,"cdr":22.3,"tfr":1.08,"births_m":2.27,"deaths_m":16.88,"share_65":58.62,"women_20_34_m":28.18,"e0":89.5},{"year":2087,"pop_m":734.99,"cbr":2.92,"cdr":22.58,"tfr":1.08,"births_m":2.17,"deaths_m":16.76,"share_65":58.74,"women_20_34_m":26.97,"e0":89.6},{"year":2088,"pop_m":720.36,"cbr":2.85,"cdr":22.84,"tfr":1.08,"births_m":2.07,"deaths_m":16.62,"share_65":58.82,"women_20_34_m":25.9,"e0":89.7},{"year":2089,"pop_m":705.8,"cbr":2.78,"cdr":23.08,"tfr":1.08,"births_m":1.98,"deaths_m":16.46,"share_65":58.98,"women_20_34_m":24.96,"e0":89.8},{"year":2090,"pop_m":691.33,"cbr":2.71,"cdr":23.3,"tfr":1.08,"births_m":1.89,"deaths_m":16.28,"share_65":58.95,"women_20_34_m":24.17,"e0":89.8},{"year":2091,"pop_m":676.97,"cbr":2.64,"cdr":23.51,"tfr":1.08,"births_m":1.81,"deaths_m":16.09,"share_65":58.88,"women_20_34_m":23.5,"e0":89.9},{"year":2092,"pop_m":662.74,"cbr":2.59,"cdr":23.71,"tfr":1.08,"births_m":1.73,"deaths_m":15.88,"share_65":58.79,"women_20_34_m":22.96,"e0":90.0},{"year":2093,"pop_m":648.66,"cbr":2.54,"cdr":23.9,"tfr":1.08,"births_m":1.66,"deaths_m":15.67,"share_65":58.68,"women_20_34_m":22.52,"e0":90.1},{"year":2094,"pop_m":634.73,"cbr":2.5,"cdr":24.08,"tfr":1.08,"births_m":1.6,"deaths_m":15.45,"share_65":58.56,"women_20_34_m":22.17,"e0":90.1},{"year":2095,"pop_m":620.96,"cbr":2.47,"cdr":24.27,"tfr":1.08,"births_m":1.55,"deaths_m":15.24,"share_65":58.42,"women_20_34_m":21.91,"e0":90.2},{"year":2096,"pop_m":607.37,"cbr":2.45,"cdr":24.46,"tfr":1.08,"births_m":1.51,"deaths_m":15.02,"share_65":58.28,"women_20_34_m":21.7,"e0":90.3},{"year":2097,"pop_m":593.97,"cbr":2.44,"cdr":24.64,"tfr":1.08,"births_m":1.47,"deaths_m":14.8,"share_65":58.15,"women_20_34_m":21.53,"e0":90.3},{"year":2098,"pop_m":580.75,"cbr":2.44,"cdr":24.82,"tfr":1.08,"births_m":1.44,"deaths_m":14.58,"share_65":58.02,"women_20_34_m":21.39,"e0":90.4},{"year":2099,"pop_m":567.73,"cbr":2.45,"cdr":25.0,"tfr":1.08,"births_m":1.41,"deaths_m":14.36,"share_65":57.91,"women_20_34_m":21.26,"e0":90.5},{"year":2100,"pop_m":554.91,"cbr":2.47,"cdr":25.19,"tfr":1.08,"births_m":1.39,"deaths_m":14.14,"share_65":57.82,"women_20_34_m":21.13,"e0":90.5}],"CHN_high":[{"year":1970,"pop_m":818.32,"cbr":33.43,"cdr":6.85,"tfr":5.81,"births_m":27.36,"deaths_m":5.61,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1971,"pop_m":841.11,"cbr":30.65,"cdr":6.88,"tfr":5.52,"births_m":25.78,"deaths_m":5.79,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1972,"pop_m":862.03,"cbr":29.77,"cdr":6.91,"tfr":5.11,"births_m":25.66,"deaths_m":5.96,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1973,"pop_m":881.94,"cbr":27.93,"cdr":6.94,"tfr":4.73,"births_m":24.63,"deaths_m":6.12,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1974,"pop_m":900.35,"cbr":24.82,"cdr":6.97,"tfr":4.17,"births_m":22.35,"deaths_m":6.28,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1975,"pop_m":916.4,"cbr":23.01,"cdr":7.0,"tfr":3.57,"births_m":21.09,"deaths_m":6.41,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1976,"pop_m":930.69,"cbr":19.91,"cdr":7.03,"tfr":3.24,"births_m":18.53,"deaths_m":6.54,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1977,"pop_m":943.46,"cbr":18.93,"cdr":7.06,"tfr":2.84,"births_m":17.86,"deaths_m":6.66,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1978,"pop_m":956.17,"cbr":18.25,"cdr":7.09,"tfr":2.72,"births_m":17.45,"deaths_m":6.78,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1979,"pop_m":969.01,"cbr":17.82,"cdr":7.12,"tfr":2.75,"births_m":17.27,"deaths_m":6.9,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1980,"pop_m":981.24,"cbr":18.21,"cdr":7.15,"tfr":2.61,"births_m":17.87,"deaths_m":7.02,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1981,"pop_m":993.89,"cbr":20.91,"cdr":7.18,"tfr":2.71,"births_m":20.78,"deaths_m":7.14,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1982,"pop_m":1008.63,"cbr":22.28,"cdr":7.21,"tfr":2.86,"births_m":22.47,"deaths_m":7.27,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1983,"pop_m":1023.31,"cbr":20.19,"cdr":7.24,"tfr":2.42,"births_m":20.66,"deaths_m":7.41,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1984,"pop_m":1036.83,"cbr":19.9,"cdr":7.27,"tfr":2.35,"births_m":20.63,"deaths_m":7.54,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1985,"pop_m":1051.04,"cbr":21.04,"cdr":7.3,"tfr":2.38,"births_m":22.11,"deaths_m":7.67,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1986,"pop_m":1066.79,"cbr":22.43,"cdr":7.33,"tfr":2.52,"births_m":23.93,"deaths_m":7.82,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1987,"pop_m":1084.04,"cbr":23.33,"cdr":7.36,"tfr":2.59,"births_m":25.29,"deaths_m":7.98,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1988,"pop_m":1101.63,"cbr":22.37,"cdr":7.39,"tfr":2.42,"births_m":24.64,"deaths_m":8.14,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1989,"pop_m":1118.65,"cbr":21.58,"cdr":7.42,"tfr":2.35,"births_m":24.14,"deaths_m":8.3,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1990,"pop_m":1143.33,"cbr":21.06,"cdr":7.45,"tfr":2.31,"births_m":24.08,"deaths_m":8.52,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1991,"pop_m":1158.23,"cbr":19.68,"cdr":7.48,"tfr":1.93,"births_m":22.79,"deaths_m":8.66,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1992,"pop_m":1171.71,"cbr":18.27,"cdr":7.51,"tfr":1.78,"births_m":21.41,"deaths_m":8.8,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1993,"pop_m":1185.17,"cbr":18.09,"cdr":7.54,"tfr":1.69,"births_m":21.44,"deaths_m":8.94,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1994,"pop_m":1198.5,"cbr":17.7,"cdr":7.57,"tfr":1.63,"births_m":21.21,"deaths_m":9.07,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1995,"pop_m":1211.21,"cbr":17.12,"cdr":7.6,"tfr":1.59,"births_m":20.74,"deaths_m":9.21,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1996,"pop_m":1223.89,"cbr":16.98,"cdr":7.57,"tfr":1.55,"births_m":20.78,"deaths_m":9.26,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1997,"pop_m":1236.26,"cbr":16.57,"cdr":7.54,"tfr":1.53,"births_m":20.48,"deaths_m":9.32,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1998,"pop_m":1247.61,"cbr":15.64,"cdr":7.51,"tfr":1.52,"births_m":19.51,"deaths_m":9.37,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1999,"pop_m":1257.86,"cbr":14.64,"cdr":7.48,"tfr":1.53,"births_m":18.42,"deaths_m":9.41,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2000,"pop_m":1267.43,"cbr":14.03,"cdr":7.45,"tfr":1.55,"births_m":17.78,"deaths_m":9.44,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2001,"pop_m":1276.27,"cbr":13.38,"cdr":7.42,"tfr":1.56,"births_m":17.08,"deaths_m":9.47,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2002,"pop_m":1284.53,"cbr":12.86,"cdr":7.39,"tfr":1.57,"births_m":16.52,"deaths_m":9.49,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2003,"pop_m":1292.27,"cbr":12.41,"cdr":7.36,"tfr":1.57,"births_m":16.04,"deaths_m":9.51,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2004,"pop_m":1299.88,"cbr":12.29,"cdr":7.33,"tfr":1.6,"births_m":15.98,"deaths_m":9.53,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2005,"pop_m":1307.56,"cbr":12.4,"cdr":7.3,"tfr":1.62,"births_m":16.21,"deaths_m":9.55,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2006,"pop_m":1314.48,"cbr":12.09,"cdr":7.27,"tfr":1.64,"births_m":15.89,"deaths_m":9.56,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2007,"pop_m":1321.29,"cbr":12.1,"cdr":7.24,"tfr":1.67,"births_m":15.99,"deaths_m":9.57,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2008,"pop_m":1328.02,"cbr":12.14,"cdr":7.21,"tfr":1.7,"births_m":16.12,"deaths_m":9.58,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2009,"pop_m":1334.5,"cbr":11.95,"cdr":7.18,"tfr":1.71,"births_m":15.95,"deaths_m":9.58,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2010,"pop_m":1340.91,"cbr":11.9,"cdr":7.15,"tfr":1.65,"births_m":15.96,"deaths_m":9.59,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2011,"pop_m":1349.16,"cbr":13.27,"cdr":7.12,"tfr":1.67,"births_m":17.9,"deaths_m":9.61,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2012,"pop_m":1359.22,"cbr":14.57,"cdr":7.09,"tfr":1.78,"births_m":19.8,"deaths_m":9.64,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2013,"pop_m":1367.26,"cbr":13.03,"cdr":7.06,"tfr":1.71,"births_m":17.82,"deaths_m":9.65,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2014,"pop_m":1376.46,"cbr":13.83,"cdr":7.03,"tfr":1.77,"births_m":19.04,"deaths_m":9.68,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2015,"pop_m":1383.26,"cbr":11.99,"cdr":7.0,"tfr":1.62,"births_m":16.59,"deaths_m":9.68,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2016,"pop_m":1392.32,"cbr":13.57,"cdr":6.97,"tfr":1.77,"births_m":18.89,"deaths_m":9.7,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2017,"pop_m":1400.11,"cbr":12.64,"cdr":6.94,"tfr":1.79,"births_m":17.7,"deaths_m":9.72,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2018,"pop_m":1405.41,"cbr":10.86,"cdr":6.91,"tfr":1.52,"births_m":15.26,"deaths_m":9.71,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2019,"pop_m":1410.08,"cbr":10.41,"cdr":6.88,"tfr":1.47,"births_m":14.68,"deaths_m":9.7,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2020,"pop_m":1412.12,"cbr":8.52,"cdr":7.07,"tfr":1.3,"births_m":12.03,"deaths_m":9.98,"share_65":13.5,"women_20_34_m":null,"e0":null},{"year":2021,"pop_m":1412.6,"cbr":7.52,"cdr":7.18,"tfr":1.15,"births_m":10.62,"deaths_m":10.14,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2022,"pop_m":1411.75,"cbr":6.77,"cdr":7.37,"tfr":1.05,"births_m":9.56,"deaths_m":10.4,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2023,"pop_m":1409.67,"cbr":6.39,"cdr":7.87,"tfr":1.0,"births_m":9.02,"deaths_m":11.09,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2024,"pop_m":1408.28,"cbr":6.77,"cdr":7.76,"tfr":1.09,"births_m":9.54,"deaths_m":10.93,"share_65":15.4,"women_20_34_m":null,"e0":null},{"year":2025,"pop_m":1404.89,"cbr":5.63,"cdr":8.04,"tfr":0.98,"births_m":7.92,"deaths_m":11.31,"share_65":15.9,"women_20_34_m":128.69,"e0":82.7},{"year":2026,"pop_m":1401.56,"cbr":5.6,"cdr":7.97,"tfr":0.98,"births_m":7.85,"deaths_m":11.18,"share_65":16.4,"women_20_34_m":125.3,"e0":82.9},{"year":2027,"pop_m":1398.14,"cbr":5.62,"cdr":8.07,"tfr":1.003,"births_m":7.87,"deaths_m":11.3,"share_65":17.05,"women_20_34_m":122.65,"e0":83.0},{"year":2028,"pop_m":1394.61,"cbr":5.64,"cdr":8.17,"tfr":1.025,"births_m":7.87,"deaths_m":11.4,"share_65":17.99,"women_20_34_m":120.07,"e0":83.2},{"year":2029,"pop_m":1390.97,"cbr":5.64,"cdr":8.26,"tfr":1.046,"births_m":7.85,"deaths_m":11.5,"share_65":18.86,"women_20_34_m":117.51,"e0":83.3},{"year":2030,"pop_m":1387.21,"cbr":5.63,"cdr":8.34,"tfr":1.065,"births_m":7.82,"deaths_m":11.59,"share_65":19.75,"women_20_34_m":115.24,"e0":83.5},{"year":2031,"pop_m":1383.32,"cbr":5.62,"cdr":8.43,"tfr":1.083,"births_m":7.78,"deaths_m":11.68,"share_65":20.59,"women_20_34_m":113.87,"e0":83.6},{"year":2032,"pop_m":1379.31,"cbr":5.61,"cdr":8.53,"tfr":1.099,"births_m":7.75,"deaths_m":11.78,"share_65":21.44,"women_20_34_m":113.51,"e0":83.7},{"year":2033,"pop_m":1375.16,"cbr":5.6,"cdr":8.62,"tfr":1.115,"births_m":7.72,"deaths_m":11.88,"share_65":22.41,"women_20_34_m":112.76,"e0":83.9},{"year":2034,"pop_m":1370.88,"cbr":5.6,"cdr":8.73,"tfr":1.13,"births_m":7.69,"deaths_m":11.98,"share_65":23.36,"women_20_34_m":113.1,"e0":84.0},{"year":2035,"pop_m":1366.49,"cbr":5.62,"cdr":8.84,"tfr":1.144,"births_m":7.69,"deaths_m":12.1,"share_65":24.33,"women_20_34_m":112.77,"e0":84.2},{"year":2036,"pop_m":1361.99,"cbr":5.64,"cdr":8.96,"tfr":1.157,"births_m":7.7,"deaths_m":12.22,"share_65":25.21,"women_20_34_m":113.84,"e0":84.3},{"year":2037,"pop_m":1357.38,"cbr":5.69,"cdr":9.08,"tfr":1.169,"births_m":7.73,"deaths_m":12.35,"share_65":26.08,"women_20_34_m":114.65,"e0":84.4},{"year":2038,"pop_m":1352.69,"cbr":5.74,"cdr":9.22,"tfr":1.18,"births_m":7.78,"deaths_m":12.49,"share_65":26.88,"women_20_34_m":114.61,"e0":84.6},{"year":2039,"pop_m":1347.9,"cbr":5.8,"cdr":9.36,"tfr":1.191,"births_m":7.84,"deaths_m":12.64,"share_65":27.55,"women_20_34_m":114.4,"e0":84.7},{"year":2040,"pop_m":1343.03,"cbr":5.88,"cdr":9.52,"tfr":1.201,"births_m":7.91,"deaths_m":12.81,"share_65":28.13,"women_20_34_m":112.84,"e0":84.8},{"year":2041,"pop_m":1338.05,"cbr":5.95,"cdr":9.68,"tfr":1.21,"births_m":7.98,"deaths_m":12.98,"share_65":28.55,"women_20_34_m":110.83,"e0":84.9},{"year":2042,"pop_m":1332.95,"cbr":6.02,"cdr":9.86,"tfr":1.219,"births_m":8.04,"deaths_m":13.16,"share_65":28.93,"women_20_34_m":108.3,"e0":85.1},{"year":2043,"pop_m":1327.71,"cbr":6.08,"cdr":10.04,"tfr":1.227,"births_m":8.09,"deaths_m":13.35,"share_65":29.28,"women_20_34_m":105.44,"e0":85.2},{"year":2044,"pop_m":1322.3,"cbr":6.12,"cdr":10.23,"tfr":1.235,"births_m":8.11,"deaths_m":13.55,"share_65":29.61,"women_20_34_m":102.93,"e0":85.3},{"year":2045,"pop_m":1316.66,"cbr":6.14,"cdr":10.43,"tfr":1.242,"births_m":8.1,"deaths_m":13.76,"share_65":29.97,"women_20_34_m":99.62,"e0":85.4},{"year":2046,"pop_m":1310.75,"cbr":6.12,"cdr":10.64,"tfr":1.249,"births_m":8.05,"deaths_m":13.98,"share_65":30.53,"women_20_34_m":95.38,"e0":85.6},{"year":2047,"pop_m":1304.52,"cbr":6.07,"cdr":10.86,"tfr":1.256,"births_m":7.94,"deaths_m":14.21,"share_65":31.2,"women_20_34_m":90.3,"e0":85.7},{"year":2048,"pop_m":1297.91,"cbr":5.99,"cdr":11.09,"tfr":1.261,"births_m":7.79,"deaths_m":14.44,"share_65":31.75,"women_20_34_m":86.08,"e0":85.8},{"year":2049,"pop_m":1290.85,"cbr":5.86,"cdr":11.33,"tfr":1.267,"births_m":7.59,"deaths_m":14.67,"share_65":32.3,"women_20_34_m":81.27,"e0":85.9},{"year":2050,"pop_m":1283.32,"cbr":5.7,"cdr":11.58,"tfr":1.272,"births_m":7.34,"deaths_m":14.91,"share_65":32.96,"women_20_34_m":77.45,"e0":86.0},{"year":2051,"pop_m":1275.27,"cbr":5.52,"cdr":11.84,"tfr":1.277,"births_m":7.06,"deaths_m":15.14,"share_65":33.75,"women_20_34_m":72.56,"e0":86.2},{"year":2052,"pop_m":1266.67,"cbr":5.31,"cdr":12.1,"tfr":1.282,"births_m":6.75,"deaths_m":15.38,"share_65":34.64,"women_20_34_m":68.15,"e0":86.3},{"year":2053,"pop_m":1257.51,"cbr":5.1,"cdr":12.38,"tfr":1.286,"births_m":6.43,"deaths_m":15.63,"share_65":35.49,"women_20_34_m":64.82,"e0":86.4},{"year":2054,"pop_m":1247.8,"cbr":4.88,"cdr":12.66,"tfr":1.29,"births_m":6.12,"deaths_m":15.86,"share_65":36.31,"women_20_34_m":61.71,"e0":86.5},{"year":2055,"pop_m":1237.55,"cbr":4.68,"cdr":12.95,"tfr":1.294,"births_m":5.81,"deaths_m":16.1,"share_65":37.15,"women_20_34_m":59.81,"e0":86.6},{"year":2056,"pop_m":1226.79,"cbr":4.49,"cdr":13.25,"tfr":1.297,"births_m":5.53,"deaths_m":16.32,"share_65":37.9,"women_20_34_m":58.53,"e0":86.7},{"year":2057,"pop_m":1215.56,"cbr":4.32,"cdr":13.55,"tfr":1.301,"births_m":5.28,"deaths_m":16.55,"share_65":38.55,"women_20_34_m":57.75,"e0":86.8},{"year":2058,"pop_m":1203.9,"cbr":4.18,"cdr":13.85,"tfr":1.304,"births_m":5.06,"deaths_m":16.76,"share_65":39.22,"women_20_34_m":57.23,"e0":87.0},{"year":2059,"pop_m":1191.85,"cbr":4.07,"cdr":14.16,"tfr":1.307,"births_m":4.88,"deaths_m":16.96,"share_65":39.88,"women_20_34_m":56.47,"e0":87.1},{"year":2060,"pop_m":1179.48,"cbr":3.99,"cdr":14.46,"tfr":1.309,"births_m":4.73,"deaths_m":17.15,"share_65":40.51,"women_20_34_m":56.51,"e0":87.2},{"year":2061,"pop_m":1166.81,"cbr":3.94,"cdr":14.77,"tfr":1.312,"births_m":4.62,"deaths_m":17.32,"share_65":41.16,"women_20_34_m":56.59,"e0":87.3},{"year":2062,"pop_m":1153.9,"cbr":3.91,"cdr":15.07,"tfr":1.314,"births_m":4.53,"deaths_m":17.48,"share_65":41.8,"women_20_34_m":56.68,"e0":87.4},{"year":2063,"pop_m":1140.78,"cbr":3.9,"cdr":15.36,"tfr":1.317,"births_m":4.47,"deaths_m":17.63,"share_65":42.36,"women_20_34_m":56.81,"e0":87.5},{"year":2064,"pop_m":1127.52,"cbr":3.91,"cdr":15.64,"tfr":1.319,"births_m":4.43,"deaths_m":17.73,"share_65":42.85,"women_20_34_m":56.95,"e0":87.6},{"year":2065,"pop_m":1114.16,"cbr":3.93,"cdr":15.88,"tfr":1.321,"births_m":4.41,"deaths_m":17.8,"share_65":43.29,"women_20_34_m":57.1,"e0":87.7},{"year":2066,"pop_m":1100.76,"cbr":3.97,"cdr":16.1,"tfr":1.323,"births_m":4.39,"deaths_m":17.83,"share_65":43.68,"women_20_34_m":57.24,"e0":87.8},{"year":2067,"pop_m":1087.35,"cbr":4.02,"cdr":16.31,"tfr":1.324,"births_m":4.39,"deaths_m":17.84,"share_65":44.04,"women_20_34_m":57.35,"e0":87.9},{"year":2068,"pop_m":1073.96,"cbr":4.07,"cdr":16.5,"tfr":1.326,"births_m":4.4,"deaths_m":17.83,"share_65":44.36,"women_20_34_m":57.4,"e0":88.0},{"year":2069,"pop_m":1060.6,"cbr":4.13,"cdr":16.68,"tfr":1.327,"births_m":4.4,"deaths_m":17.81,"share_65":44.69,"women_20_34_m":57.36,"e0":88.1},{"year":2070,"pop_m":1047.29,"cbr":4.19,"cdr":16.86,"tfr":1.329,"births_m":4.42,"deaths_m":17.77,"share_65":45.06,"women_20_34_m":57.2,"e0":88.2},{"year":2071,"pop_m":1034.04,"cbr":4.25,"cdr":17.02,"tfr":1.33,"births_m":4.43,"deaths_m":17.72,"share_65":45.4,"women_20_34_m":56.9,"e0":88.3},{"year":2072,"pop_m":1020.86,"cbr":4.32,"cdr":17.19,"tfr":1.331,"births_m":4.44,"deaths_m":17.66,"share_65":45.76,"women_20_34_m":56.44,"e0":88.4},{"year":2073,"pop_m":1007.75,"cbr":4.38,"cdr":17.35,"tfr":1.333,"births_m":4.44,"deaths_m":17.6,"share_65":46.15,"women_20_34_m":55.8,"e0":88.4},{"year":2074,"pop_m":994.69,"cbr":4.44,"cdr":17.52,"tfr":1.334,"births_m":4.44,"deaths_m":17.54,"share_65":46.54,"women_20_34_m":54.97,"e0":88.5},{"year":2075,"pop_m":981.69,"cbr":4.49,"cdr":17.69,"tfr":1.335,"births_m":4.43,"deaths_m":17.48,"share_65":46.95,"women_20_34_m":53.97,"e0":88.6},{"year":2076,"pop_m":968.71,"cbr":4.53,"cdr":17.88,"tfr":1.336,"births_m":4.42,"deaths_m":17.44,"share_65":47.55,"women_20_34_m":52.79,"e0":88.7},{"year":2077,"pop_m":955.74,"cbr":4.56,"cdr":18.08,"tfr":1.337,"births_m":4.39,"deaths_m":17.4,"share_65":48.35,"women_20_34_m":51.46,"e0":88.8},{"year":2078,"pop_m":942.76,"cbr":4.58,"cdr":18.3,"tfr":1.337,"births_m":4.34,"deaths_m":17.37,"share_65":48.98,"women_20_34_m":50.0,"e0":88.9},{"year":2079,"pop_m":929.75,"cbr":4.58,"cdr":18.53,"tfr":1.338,"births_m":4.29,"deaths_m":17.35,"share_65":49.74,"women_20_34_m":48.44,"e0":89.0},{"year":2080,"pop_m":916.69,"cbr":4.57,"cdr":18.77,"tfr":1.339,"births_m":4.22,"deaths_m":17.33,"share_65":50.3,"women_20_34_m":46.82,"e0":89.1},{"year":2081,"pop_m":903.57,"cbr":4.55,"cdr":19.01,"tfr":1.34,"births_m":4.14,"deaths_m":17.31,"share_65":51.11,"women_20_34_m":45.16,"e0":89.1},{"year":2082,"pop_m":890.38,"cbr":4.51,"cdr":19.26,"tfr":1.34,"births_m":4.04,"deaths_m":17.28,"share_65":51.82,"women_20_34_m":43.51,"e0":89.2},{"year":2083,"pop_m":877.13,"cbr":4.46,"cdr":19.5,"tfr":1.341,"births_m":3.94,"deaths_m":17.24,"share_65":52.31,"women_20_34_m":41.91,"e0":89.3},{"year":2084,"pop_m":863.83,"cbr":4.4,"cdr":19.73,"tfr":1.341,"births_m":3.83,"deaths_m":17.17,"share_65":52.75,"women_20_34_m":40.39,"e0":89.4},{"year":2085,"pop_m":850.48,"cbr":4.32,"cdr":19.95,"tfr":1.342,"births_m":3.71,"deaths_m":17.1,"share_65":52.93,"women_20_34_m":38.97,"e0":89.5},{"year":2086,"pop_m":837.1,"cbr":4.25,"cdr":20.16,"tfr":1.343,"births_m":3.58,"deaths_m":17.01,"share_65":52.98,"women_20_34_m":37.68,"e0":89.5},{"year":2087,"pop_m":823.71,"cbr":4.17,"cdr":20.35,"tfr":1.343,"births_m":3.46,"deaths_m":16.9,"share_65":52.92,"women_20_34_m":36.54,"e0":89.6},{"year":2088,"pop_m":810.33,"cbr":4.09,"cdr":20.52,"tfr":1.343,"births_m":3.34,"deaths_m":16.76,"share_65":52.81,"women_20_34_m":35.56,"e0":89.7},{"year":2089,"pop_m":796.99,"cbr":4.01,"cdr":20.67,"tfr":1.344,"births_m":3.22,"deaths_m":16.61,"share_65":52.77,"women_20_34_m":34.74,"e0":89.8},{"year":2090,"pop_m":783.72,"cbr":3.94,"cdr":20.8,"tfr":1.344,"births_m":3.12,"deaths_m":16.44,"share_65":52.55,"women_20_34_m":34.06,"e0":89.8},{"year":2091,"pop_m":770.53,"cbr":3.88,"cdr":20.92,"tfr":1.345,"births_m":3.02,"deaths_m":16.25,"share_65":52.35,"women_20_34_m":33.53,"e0":89.9},{"year":2092,"pop_m":757.44,"cbr":3.83,"cdr":21.02,"tfr":1.345,"births_m":2.93,"deaths_m":16.06,"share_65":52.16,"women_20_34_m":33.12,"e0":90.0},{"year":2093,"pop_m":744.48,"cbr":3.79,"cdr":21.11,"tfr":1.345,"births_m":2.85,"deaths_m":15.86,"share_65":51.98,"women_20_34_m":32.83,"e0":90.1},{"year":2094,"pop_m":731.66,"cbr":3.77,"cdr":21.21,"tfr":1.346,"births_m":2.78,"deaths_m":15.65,"share_65":51.82,"women_20_34_m":32.62,"e0":90.1},{"year":2095,"pop_m":718.98,"cbr":3.76,"cdr":21.29,"tfr":1.346,"births_m":2.72,"deaths_m":15.45,"share_65":51.66,"women_20_34_m":32.47,"e0":90.2},{"year":2096,"pop_m":706.47,"cbr":3.76,"cdr":21.38,"tfr":1.346,"births_m":2.68,"deaths_m":15.24,"share_65":51.5,"women_20_34_m":32.38,"e0":90.3},{"year":2097,"pop_m":694.13,"cbr":3.77,"cdr":21.46,"tfr":1.346,"births_m":2.64,"deaths_m":15.03,"share_65":51.36,"women_20_34_m":32.31,"e0":90.3},{"year":2098,"pop_m":681.97,"cbr":3.79,"cdr":21.54,"tfr":1.347,"births_m":2.61,"deaths_m":14.82,"share_65":51.22,"women_20_34_m":32.25,"e0":90.4},{"year":2099,"pop_m":670.0,"cbr":3.83,"cdr":21.61,"tfr":1.347,"births_m":2.59,"deaths_m":14.61,"share_65":51.09,"women_20_34_m":32.19,"e0":90.5},{"year":2100,"pop_m":658.22,"cbr":3.87,"cdr":21.68,"tfr":1.347,"births_m":2.57,"deaths_m":14.4,"share_65":50.97,"women_20_34_m":32.1,"e0":90.5}],"CHN_low":[{"year":1970,"pop_m":818.32,"cbr":33.43,"cdr":6.85,"tfr":5.81,"births_m":27.36,"deaths_m":5.61,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1971,"pop_m":841.11,"cbr":30.65,"cdr":6.88,"tfr":5.52,"births_m":25.78,"deaths_m":5.79,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1972,"pop_m":862.03,"cbr":29.77,"cdr":6.91,"tfr":5.11,"births_m":25.66,"deaths_m":5.96,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1973,"pop_m":881.94,"cbr":27.93,"cdr":6.94,"tfr":4.73,"births_m":24.63,"deaths_m":6.12,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1974,"pop_m":900.35,"cbr":24.82,"cdr":6.97,"tfr":4.17,"births_m":22.35,"deaths_m":6.28,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1975,"pop_m":916.4,"cbr":23.01,"cdr":7.0,"tfr":3.57,"births_m":21.09,"deaths_m":6.41,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1976,"pop_m":930.69,"cbr":19.91,"cdr":7.03,"tfr":3.24,"births_m":18.53,"deaths_m":6.54,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1977,"pop_m":943.46,"cbr":18.93,"cdr":7.06,"tfr":2.84,"births_m":17.86,"deaths_m":6.66,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1978,"pop_m":956.17,"cbr":18.25,"cdr":7.09,"tfr":2.72,"births_m":17.45,"deaths_m":6.78,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1979,"pop_m":969.01,"cbr":17.82,"cdr":7.12,"tfr":2.75,"births_m":17.27,"deaths_m":6.9,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1980,"pop_m":981.24,"cbr":18.21,"cdr":7.15,"tfr":2.61,"births_m":17.87,"deaths_m":7.02,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1981,"pop_m":993.89,"cbr":20.91,"cdr":7.18,"tfr":2.71,"births_m":20.78,"deaths_m":7.14,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1982,"pop_m":1008.63,"cbr":22.28,"cdr":7.21,"tfr":2.86,"births_m":22.47,"deaths_m":7.27,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1983,"pop_m":1023.31,"cbr":20.19,"cdr":7.24,"tfr":2.42,"births_m":20.66,"deaths_m":7.41,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1984,"pop_m":1036.83,"cbr":19.9,"cdr":7.27,"tfr":2.35,"births_m":20.63,"deaths_m":7.54,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1985,"pop_m":1051.04,"cbr":21.04,"cdr":7.3,"tfr":2.38,"births_m":22.11,"deaths_m":7.67,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1986,"pop_m":1066.79,"cbr":22.43,"cdr":7.33,"tfr":2.52,"births_m":23.93,"deaths_m":7.82,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1987,"pop_m":1084.04,"cbr":23.33,"cdr":7.36,"tfr":2.59,"births_m":25.29,"deaths_m":7.98,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1988,"pop_m":1101.63,"cbr":22.37,"cdr":7.39,"tfr":2.42,"births_m":24.64,"deaths_m":8.14,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1989,"pop_m":1118.65,"cbr":21.58,"cdr":7.42,"tfr":2.35,"births_m":24.14,"deaths_m":8.3,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1990,"pop_m":1143.33,"cbr":21.06,"cdr":7.45,"tfr":2.31,"births_m":24.08,"deaths_m":8.52,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1991,"pop_m":1158.23,"cbr":19.68,"cdr":7.48,"tfr":1.93,"births_m":22.79,"deaths_m":8.66,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1992,"pop_m":1171.71,"cbr":18.27,"cdr":7.51,"tfr":1.78,"births_m":21.41,"deaths_m":8.8,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1993,"pop_m":1185.17,"cbr":18.09,"cdr":7.54,"tfr":1.69,"births_m":21.44,"deaths_m":8.94,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1994,"pop_m":1198.5,"cbr":17.7,"cdr":7.57,"tfr":1.63,"births_m":21.21,"deaths_m":9.07,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1995,"pop_m":1211.21,"cbr":17.12,"cdr":7.6,"tfr":1.59,"births_m":20.74,"deaths_m":9.21,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1996,"pop_m":1223.89,"cbr":16.98,"cdr":7.57,"tfr":1.55,"births_m":20.78,"deaths_m":9.26,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1997,"pop_m":1236.26,"cbr":16.57,"cdr":7.54,"tfr":1.53,"births_m":20.48,"deaths_m":9.32,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1998,"pop_m":1247.61,"cbr":15.64,"cdr":7.51,"tfr":1.52,"births_m":19.51,"deaths_m":9.37,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1999,"pop_m":1257.86,"cbr":14.64,"cdr":7.48,"tfr":1.53,"births_m":18.42,"deaths_m":9.41,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2000,"pop_m":1267.43,"cbr":14.03,"cdr":7.45,"tfr":1.55,"births_m":17.78,"deaths_m":9.44,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2001,"pop_m":1276.27,"cbr":13.38,"cdr":7.42,"tfr":1.56,"births_m":17.08,"deaths_m":9.47,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2002,"pop_m":1284.53,"cbr":12.86,"cdr":7.39,"tfr":1.57,"births_m":16.52,"deaths_m":9.49,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2003,"pop_m":1292.27,"cbr":12.41,"cdr":7.36,"tfr":1.57,"births_m":16.04,"deaths_m":9.51,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2004,"pop_m":1299.88,"cbr":12.29,"cdr":7.33,"tfr":1.6,"births_m":15.98,"deaths_m":9.53,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2005,"pop_m":1307.56,"cbr":12.4,"cdr":7.3,"tfr":1.62,"births_m":16.21,"deaths_m":9.55,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2006,"pop_m":1314.48,"cbr":12.09,"cdr":7.27,"tfr":1.64,"births_m":15.89,"deaths_m":9.56,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2007,"pop_m":1321.29,"cbr":12.1,"cdr":7.24,"tfr":1.67,"births_m":15.99,"deaths_m":9.57,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2008,"pop_m":1328.02,"cbr":12.14,"cdr":7.21,"tfr":1.7,"births_m":16.12,"deaths_m":9.58,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2009,"pop_m":1334.5,"cbr":11.95,"cdr":7.18,"tfr":1.71,"births_m":15.95,"deaths_m":9.58,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2010,"pop_m":1340.91,"cbr":11.9,"cdr":7.15,"tfr":1.65,"births_m":15.96,"deaths_m":9.59,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2011,"pop_m":1349.16,"cbr":13.27,"cdr":7.12,"tfr":1.67,"births_m":17.9,"deaths_m":9.61,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2012,"pop_m":1359.22,"cbr":14.57,"cdr":7.09,"tfr":1.78,"births_m":19.8,"deaths_m":9.64,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2013,"pop_m":1367.26,"cbr":13.03,"cdr":7.06,"tfr":1.71,"births_m":17.82,"deaths_m":9.65,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2014,"pop_m":1376.46,"cbr":13.83,"cdr":7.03,"tfr":1.77,"births_m":19.04,"deaths_m":9.68,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2015,"pop_m":1383.26,"cbr":11.99,"cdr":7.0,"tfr":1.62,"births_m":16.59,"deaths_m":9.68,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2016,"pop_m":1392.32,"cbr":13.57,"cdr":6.97,"tfr":1.77,"births_m":18.89,"deaths_m":9.7,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2017,"pop_m":1400.11,"cbr":12.64,"cdr":6.94,"tfr":1.79,"births_m":17.7,"deaths_m":9.72,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2018,"pop_m":1405.41,"cbr":10.86,"cdr":6.91,"tfr":1.52,"births_m":15.26,"deaths_m":9.71,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2019,"pop_m":1410.08,"cbr":10.41,"cdr":6.88,"tfr":1.47,"births_m":14.68,"deaths_m":9.7,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2020,"pop_m":1412.12,"cbr":8.52,"cdr":7.07,"tfr":1.3,"births_m":12.03,"deaths_m":9.98,"share_65":13.5,"women_20_34_m":null,"e0":null},{"year":2021,"pop_m":1412.6,"cbr":7.52,"cdr":7.18,"tfr":1.15,"births_m":10.62,"deaths_m":10.14,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2022,"pop_m":1411.75,"cbr":6.77,"cdr":7.37,"tfr":1.05,"births_m":9.56,"deaths_m":10.4,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2023,"pop_m":1409.67,"cbr":6.39,"cdr":7.87,"tfr":1.0,"births_m":9.02,"deaths_m":11.09,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2024,"pop_m":1408.28,"cbr":6.77,"cdr":7.76,"tfr":1.09,"births_m":9.54,"deaths_m":10.93,"share_65":15.4,"women_20_34_m":null,"e0":null},{"year":2025,"pop_m":1404.89,"cbr":5.63,"cdr":8.04,"tfr":0.98,"births_m":7.92,"deaths_m":11.31,"share_65":15.9,"women_20_34_m":128.69,"e0":82.7},{"year":2026,"pop_m":1400.98,"cbr":5.4,"cdr":7.97,"tfr":0.945,"births_m":7.57,"deaths_m":11.18,"share_65":16.4,"women_20_34_m":125.18,"e0":82.9},{"year":2027,"pop_m":1396.58,"cbr":5.14,"cdr":8.08,"tfr":0.916,"births_m":7.19,"deaths_m":11.3,"share_65":17.07,"women_20_34_m":122.43,"e0":83.0},{"year":2028,"pop_m":1391.72,"cbr":4.9,"cdr":8.18,"tfr":0.891,"births_m":6.83,"deaths_m":11.4,"share_65":18.03,"women_20_34_m":119.76,"e0":83.2},{"year":2029,"pop_m":1386.45,"cbr":4.68,"cdr":8.27,"tfr":0.869,"births_m":6.5,"deaths_m":11.49,"share_65":18.92,"women_20_34_m":117.11,"e0":83.3},{"year":2030,"pop_m":1380.8,"cbr":4.49,"cdr":8.37,"tfr":0.849,"births_m":6.21,"deaths_m":11.58,"share_65":19.84,"women_20_34_m":114.76,"e0":83.5},{"year":2031,"pop_m":1374.81,"cbr":4.32,"cdr":8.47,"tfr":0.831,"births_m":5.95,"deaths_m":11.67,"share_65":20.72,"women_20_34_m":113.32,"e0":83.6},{"year":2032,"pop_m":1368.5,"cbr":4.17,"cdr":8.58,"tfr":0.817,"births_m":5.73,"deaths_m":11.76,"share_65":21.61,"women_20_34_m":112.9,"e0":83.7},{"year":2033,"pop_m":1361.9,"cbr":4.06,"cdr":8.69,"tfr":0.805,"births_m":5.54,"deaths_m":11.86,"share_65":22.63,"women_20_34_m":112.09,"e0":83.9},{"year":2034,"pop_m":1355.04,"cbr":3.96,"cdr":8.81,"tfr":0.796,"births_m":5.38,"deaths_m":11.97,"share_65":23.64,"women_20_34_m":112.38,"e0":84.0},{"year":2035,"pop_m":1347.96,"cbr":3.89,"cdr":8.94,"tfr":0.789,"births_m":5.26,"deaths_m":12.08,"share_65":24.67,"women_20_34_m":112.01,"e0":84.2},{"year":2036,"pop_m":1340.67,"cbr":3.85,"cdr":9.08,"tfr":0.784,"births_m":5.17,"deaths_m":12.2,"share_65":25.61,"women_20_34_m":113.05,"e0":84.3},{"year":2037,"pop_m":1333.19,"cbr":3.82,"cdr":9.22,"tfr":0.78,"births_m":5.11,"deaths_m":12.33,"share_65":26.55,"women_20_34_m":113.83,"e0":84.4},{"year":2038,"pop_m":1325.54,"cbr":3.82,"cdr":9.38,"tfr":0.777,"births_m":5.07,"deaths_m":12.47,"share_65":27.44,"women_20_34_m":113.78,"e0":84.6},{"year":2039,"pop_m":1317.72,"cbr":3.82,"cdr":9.55,"tfr":0.775,"births_m":5.05,"deaths_m":12.62,"share_65":28.18,"women_20_34_m":113.56,"e0":84.7},{"year":2040,"pop_m":1309.72,"cbr":3.84,"cdr":9.73,"tfr":0.773,"births_m":5.04,"deaths_m":12.78,"share_65":28.85,"women_20_34_m":112.0,"e0":84.8},{"year":2041,"pop_m":1301.55,"cbr":3.85,"cdr":9.92,"tfr":0.771,"births_m":5.03,"deaths_m":12.95,"share_65":29.35,"women_20_34_m":109.99,"e0":84.9},{"year":2042,"pop_m":1293.19,"cbr":3.87,"cdr":10.12,"tfr":0.769,"births_m":5.02,"deaths_m":13.14,"share_65":29.82,"women_20_34_m":107.47,"e0":85.1},{"year":2043,"pop_m":1284.63,"cbr":3.88,"cdr":10.34,"tfr":0.767,"births_m":5.0,"deaths_m":13.33,"share_65":30.26,"women_20_34_m":104.61,"e0":85.2},{"year":2044,"pop_m":1275.83,"cbr":3.88,"cdr":10.57,"tfr":0.765,"births_m":4.97,"deaths_m":13.53,"share_65":30.69,"women_20_34_m":102.11,"e0":85.3},{"year":2045,"pop_m":1266.79,"cbr":3.87,"cdr":10.8,"tfr":0.764,"births_m":4.92,"deaths_m":13.73,"share_65":31.15,"women_20_34_m":98.8,"e0":85.4},{"year":2046,"pop_m":1257.46,"cbr":3.84,"cdr":11.05,"tfr":0.762,"births_m":4.85,"deaths_m":13.95,"share_65":31.83,"women_20_34_m":94.43,"e0":85.6},{"year":2047,"pop_m":1247.81,"cbr":3.8,"cdr":11.31,"tfr":0.76,"births_m":4.75,"deaths_m":14.17,"share_65":32.62,"women_20_34_m":89.02,"e0":85.7},{"year":2048,"pop_m":1237.81,"cbr":3.72,"cdr":11.59,"tfr":0.759,"births_m":4.63,"deaths_m":14.4,"share_65":33.29,"women_20_34_m":84.31,"e0":85.8},{"year":2049,"pop_m":1227.42,"cbr":3.63,"cdr":11.87,"tfr":0.758,"births_m":4.47,"deaths_m":14.63,"share_65":33.97,"women_20_34_m":78.85,"e0":85.9},{"year":2050,"pop_m":1216.63,"cbr":3.52,"cdr":12.17,"tfr":0.757,"births_m":4.3,"deaths_m":14.87,"share_65":34.77,"women_20_34_m":74.26,"e0":86.0},{"year":2051,"pop_m":1205.4,"cbr":3.38,"cdr":12.48,"tfr":0.756,"births_m":4.1,"deaths_m":15.11,"share_65":35.7,"women_20_34_m":68.49,"e0":86.2},{"year":2052,"pop_m":1193.72,"cbr":3.24,"cdr":12.79,"tfr":0.755,"births_m":3.88,"deaths_m":15.35,"share_65":36.75,"women_20_34_m":63.12,"e0":86.3},{"year":2053,"pop_m":1181.58,"cbr":3.09,"cdr":13.12,"tfr":0.755,"births_m":3.66,"deaths_m":15.59,"share_65":37.77,"women_20_34_m":58.74,"e0":86.4},{"year":2054,"pop_m":1168.99,"cbr":2.93,"cdr":13.46,"tfr":0.754,"births_m":3.44,"deaths_m":15.82,"share_65":38.75,"women_20_34_m":54.52,"e0":86.5},{"year":2055,"pop_m":1155.95,"cbr":2.77,"cdr":13.81,"tfr":0.753,"births_m":3.23,"deaths_m":16.06,"share_65":39.76,"women_20_34_m":51.45,"e0":86.6},{"year":2056,"pop_m":1142.48,"cbr":2.63,"cdr":14.17,"tfr":0.753,"births_m":3.02,"deaths_m":16.28,"share_65":40.68,"women_20_34_m":48.96,"e0":86.7},{"year":2057,"pop_m":1128.59,"cbr":2.49,"cdr":14.53,"tfr":0.753,"births_m":2.82,"deaths_m":16.5,"share_65":41.5,"women_20_34_m":46.92,"e0":86.8},{"year":2058,"pop_m":1114.32,"cbr":2.36,"cdr":14.91,"tfr":0.752,"births_m":2.65,"deaths_m":16.72,"share_65":42.34,"women_20_34_m":45.1,"e0":87.0},{"year":2059,"pop_m":1099.69,"cbr":2.24,"cdr":15.28,"tfr":0.752,"births_m":2.49,"deaths_m":16.91,"share_65":43.18,"women_20_34_m":43.0,"e0":87.1},{"year":2060,"pop_m":1084.74,"cbr":2.14,"cdr":15.66,"tfr":0.752,"births_m":2.34,"deaths_m":17.1,"share_65":43.99,"women_20_34_m":41.66,"e0":87.2},{"year":2061,"pop_m":1069.49,"cbr":2.06,"cdr":16.03,"tfr":0.751,"births_m":2.22,"deaths_m":17.27,"share_65":44.84,"women_20_34_m":40.45,"e0":87.3},{"year":2062,"pop_m":1053.97,"cbr":1.98,"cdr":16.42,"tfr":0.751,"births_m":2.1,"deaths_m":17.43,"share_65":45.68,"women_20_34_m":39.42,"e0":87.4},{"year":2063,"pop_m":1038.21,"cbr":1.92,"cdr":16.8,"tfr":0.751,"births_m":2.01,"deaths_m":17.57,"share_65":46.45,"women_20_34_m":38.56,"e0":87.5},{"year":2064,"pop_m":1022.27,"cbr":1.87,"cdr":17.16,"tfr":0.751,"births_m":1.92,"deaths_m":17.68,"share_65":47.14,"women_20_34_m":37.84,"e0":87.6},{"year":2065,"pop_m":1006.2,"cbr":1.83,"cdr":17.49,"tfr":0.751,"births_m":1.85,"deaths_m":17.74,"share_65":47.8,"women_20_34_m":37.23,"e0":87.7},{"year":2066,"pop_m":990.04,"cbr":1.8,"cdr":17.8,"tfr":0.751,"births_m":1.79,"deaths_m":17.77,"share_65":48.41,"women_20_34_m":36.72,"e0":87.8},{"year":2067,"pop_m":973.83,"cbr":1.78,"cdr":18.1,"tfr":0.751,"births_m":1.74,"deaths_m":17.77,"share_65":48.99,"women_20_34_m":36.26,"e0":87.9},{"year":2068,"pop_m":957.59,"cbr":1.76,"cdr":18.39,"tfr":0.751,"births_m":1.7,"deaths_m":17.76,"share_65":49.55,"women_20_34_m":35.84,"e0":88.0},{"year":2069,"pop_m":941.35,"cbr":1.75,"cdr":18.68,"tfr":0.75,"births_m":1.66,"deaths_m":17.73,"share_65":50.12,"women_20_34_m":35.41,"e0":88.1},{"year":2070,"pop_m":925.12,"cbr":1.75,"cdr":18.95,"tfr":0.75,"births_m":1.63,"deaths_m":17.69,"share_65":50.74,"women_20_34_m":34.96,"e0":88.2},{"year":2071,"pop_m":908.92,"cbr":1.75,"cdr":19.23,"tfr":0.75,"births_m":1.61,"deaths_m":17.63,"share_65":51.35,"women_20_34_m":34.45,"e0":88.3},{"year":2072,"pop_m":892.77,"cbr":1.76,"cdr":19.5,"tfr":0.75,"births_m":1.58,"deaths_m":17.57,"share_65":52.0,"women_20_34_m":33.87,"e0":88.4},{"year":2073,"pop_m":876.66,"cbr":1.77,"cdr":19.78,"tfr":0.75,"births_m":1.56,"deaths_m":17.5,"share_65":52.7,"women_20_34_m":33.2,"e0":88.4},{"year":2074,"pop_m":860.59,"cbr":1.77,"cdr":20.08,"tfr":0.75,"births_m":1.54,"deaths_m":17.44,"share_65":53.41,"women_20_34_m":32.43,"e0":88.5},{"year":2075,"pop_m":844.57,"cbr":1.78,"cdr":20.38,"tfr":0.75,"births_m":1.52,"deaths_m":17.38,"share_65":54.14,"women_20_34_m":31.57,"e0":88.6},{"year":2076,"pop_m":828.58,"cbr":1.79,"cdr":20.71,"tfr":0.75,"births_m":1.5,"deaths_m":17.32,"share_65":55.14,"women_20_34_m":30.6,"e0":88.7},{"year":2077,"pop_m":812.61,"cbr":1.79,"cdr":21.06,"tfr":0.75,"births_m":1.47,"deaths_m":17.28,"share_65":56.38,"women_20_34_m":29.55,"e0":88.8},{"year":2078,"pop_m":796.65,"cbr":1.79,"cdr":21.43,"tfr":0.75,"births_m":1.44,"deaths_m":17.24,"share_65":57.43,"women_20_34_m":28.42,"e0":88.9},{"year":2079,"pop_m":780.69,"cbr":1.79,"cdr":21.83,"tfr":0.75,"births_m":1.41,"deaths_m":17.21,"share_65":58.68,"women_20_34_m":27.22,"e0":89.0},{"year":2080,"pop_m":764.72,"cbr":1.78,"cdr":22.24,"tfr":0.75,"births_m":1.37,"deaths_m":17.19,"share_65":59.7,"women_20_34_m":25.98,"e0":89.1},{"year":2081,"pop_m":748.75,"cbr":1.76,"cdr":22.67,"tfr":0.75,"births_m":1.33,"deaths_m":17.16,"share_65":61.05,"women_20_34_m":24.71,"e0":89.1},{"year":2082,"pop_m":732.76,"cbr":1.74,"cdr":23.11,"tfr":0.75,"births_m":1.29,"deaths_m":17.12,"share_65":62.3,"women_20_34_m":23.43,"e0":89.2},{"year":2083,"pop_m":716.79,"cbr":1.72,"cdr":23.55,"tfr":0.75,"births_m":1.24,"deaths_m":17.07,"share_65":63.3,"women_20_34_m":22.17,"e0":89.3},{"year":2084,"pop_m":700.83,"cbr":1.68,"cdr":23.98,"tfr":0.75,"births_m":1.19,"deaths_m":17.0,"share_65":64.27,"women_20_34_m":20.94,"e0":89.4},{"year":2085,"pop_m":684.92,"cbr":1.65,"cdr":24.41,"tfr":0.75,"births_m":1.14,"deaths_m":16.91,"share_65":64.94,"women_20_34_m":19.77,"e0":89.5},{"year":2086,"pop_m":669.05,"cbr":1.61,"cdr":24.83,"tfr":0.75,"births_m":1.09,"deaths_m":16.81,"share_65":65.46,"women_20_34_m":18.66,"e0":89.5},{"year":2087,"pop_m":653.25,"cbr":1.56,"cdr":25.24,"tfr":0.75,"births_m":1.03,"deaths_m":16.69,"share_65":65.86,"women_20_34_m":17.63,"e0":89.6},{"year":2088,"pop_m":637.55,"cbr":1.52,"cdr":25.64,"tfr":0.75,"births_m":0.98,"deaths_m":16.54,"share_65":66.21,"women_20_34_m":16.68,"e0":89.7},{"year":2089,"pop_m":621.96,"cbr":1.47,"cdr":26.01,"tfr":0.75,"births_m":0.93,"deaths_m":16.38,"share_65":66.67,"women_20_34_m":15.82,"e0":89.8},{"year":2090,"pop_m":606.5,"cbr":1.43,"cdr":26.36,"tfr":0.75,"births_m":0.88,"deaths_m":16.19,"share_65":66.92,"women_20_34_m":15.06,"e0":89.8},{"year":2091,"pop_m":591.2,"cbr":1.38,"cdr":26.71,"tfr":0.75,"births_m":0.83,"deaths_m":16.0,"share_65":67.15,"women_20_34_m":14.38,"e0":89.9},{"year":2092,"pop_m":576.07,"cbr":1.34,"cdr":27.05,"tfr":0.75,"births_m":0.78,"deaths_m":15.79,"share_65":67.35,"women_20_34_m":13.79,"e0":90.0},{"year":2093,"pop_m":561.11,"cbr":1.31,"cdr":27.38,"tfr":0.75,"births_m":0.74,"deaths_m":15.57,"share_65":67.52,"women_20_34_m":13.27,"e0":90.1},{"year":2094,"pop_m":546.33,"cbr":1.27,"cdr":27.72,"tfr":0.75,"births_m":0.7,"deaths_m":15.35,"share_65":67.66,"women_20_34_m":12.81,"e0":90.1},{"year":2095,"pop_m":531.74,"cbr":1.24,"cdr":28.06,"tfr":0.75,"births_m":0.67,"deaths_m":15.13,"share_65":67.78,"women_20_34_m":12.42,"e0":90.2},{"year":2096,"pop_m":517.35,"cbr":1.22,"cdr":28.41,"tfr":0.75,"births_m":0.64,"deaths_m":14.9,"share_65":67.86,"women_20_34_m":12.08,"e0":90.3},{"year":2097,"pop_m":503.16,"cbr":1.2,"cdr":28.76,"tfr":0.75,"births_m":0.61,"deaths_m":14.68,"share_65":67.93,"women_20_34_m":11.78,"e0":90.3},{"year":2098,"pop_m":489.18,"cbr":1.18,"cdr":29.12,"tfr":0.75,"births_m":0.59,"deaths_m":14.45,"share_65":67.99,"women_20_34_m":11.51,"e0":90.4},{"year":2099,"pop_m":475.4,"cbr":1.17,"cdr":29.48,"tfr":0.75,"births_m":0.57,"deaths_m":14.22,"share_65":68.04,"women_20_34_m":11.27,"e0":90.5},{"year":2100,"pop_m":461.83,"cbr":1.17,"cdr":29.86,"tfr":0.75,"births_m":0.55,"deaths_m":13.99,"share_65":68.08,"women_20_34_m":11.04,"e0":90.5}],"CHN_un_wpp":[{"year":1970,"pop_m":818.32,"cbr":33.43,"cdr":6.85,"tfr":5.81,"births_m":27.36,"deaths_m":5.61,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1971,"pop_m":841.11,"cbr":30.65,"cdr":6.88,"tfr":5.52,"births_m":25.78,"deaths_m":5.79,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1972,"pop_m":862.03,"cbr":29.77,"cdr":6.91,"tfr":5.11,"births_m":25.66,"deaths_m":5.96,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1973,"pop_m":881.94,"cbr":27.93,"cdr":6.94,"tfr":4.73,"births_m":24.63,"deaths_m":6.12,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1974,"pop_m":900.35,"cbr":24.82,"cdr":6.97,"tfr":4.17,"births_m":22.35,"deaths_m":6.28,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1975,"pop_m":916.4,"cbr":23.01,"cdr":7.0,"tfr":3.57,"births_m":21.09,"deaths_m":6.41,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1976,"pop_m":930.69,"cbr":19.91,"cdr":7.03,"tfr":3.24,"births_m":18.53,"deaths_m":6.54,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1977,"pop_m":943.46,"cbr":18.93,"cdr":7.06,"tfr":2.84,"births_m":17.86,"deaths_m":6.66,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1978,"pop_m":956.17,"cbr":18.25,"cdr":7.09,"tfr":2.72,"births_m":17.45,"deaths_m":6.78,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1979,"pop_m":969.01,"cbr":17.82,"cdr":7.12,"tfr":2.75,"births_m":17.27,"deaths_m":6.9,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1980,"pop_m":981.24,"cbr":18.21,"cdr":7.15,"tfr":2.61,"births_m":17.87,"deaths_m":7.02,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1981,"pop_m":993.89,"cbr":20.91,"cdr":7.18,"tfr":2.71,"births_m":20.78,"deaths_m":7.14,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1982,"pop_m":1008.63,"cbr":22.28,"cdr":7.21,"tfr":2.86,"births_m":22.47,"deaths_m":7.27,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1983,"pop_m":1023.31,"cbr":20.19,"cdr":7.24,"tfr":2.42,"births_m":20.66,"deaths_m":7.41,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1984,"pop_m":1036.83,"cbr":19.9,"cdr":7.27,"tfr":2.35,"births_m":20.63,"deaths_m":7.54,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1985,"pop_m":1051.04,"cbr":21.04,"cdr":7.3,"tfr":2.38,"births_m":22.11,"deaths_m":7.67,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1986,"pop_m":1066.79,"cbr":22.43,"cdr":7.33,"tfr":2.52,"births_m":23.93,"deaths_m":7.82,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1987,"pop_m":1084.04,"cbr":23.33,"cdr":7.36,"tfr":2.59,"births_m":25.29,"deaths_m":7.98,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1988,"pop_m":1101.63,"cbr":22.37,"cdr":7.39,"tfr":2.42,"births_m":24.64,"deaths_m":8.14,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1989,"pop_m":1118.65,"cbr":21.58,"cdr":7.42,"tfr":2.35,"births_m":24.14,"deaths_m":8.3,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1990,"pop_m":1143.33,"cbr":21.06,"cdr":7.45,"tfr":2.31,"births_m":24.08,"deaths_m":8.52,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1991,"pop_m":1158.23,"cbr":19.68,"cdr":7.48,"tfr":1.93,"births_m":22.79,"deaths_m":8.66,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1992,"pop_m":1171.71,"cbr":18.27,"cdr":7.51,"tfr":1.78,"births_m":21.41,"deaths_m":8.8,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1993,"pop_m":1185.17,"cbr":18.09,"cdr":7.54,"tfr":1.69,"births_m":21.44,"deaths_m":8.94,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1994,"pop_m":1198.5,"cbr":17.7,"cdr":7.57,"tfr":1.63,"births_m":21.21,"deaths_m":9.07,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1995,"pop_m":1211.21,"cbr":17.12,"cdr":7.6,"tfr":1.59,"births_m":20.74,"deaths_m":9.21,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1996,"pop_m":1223.89,"cbr":16.98,"cdr":7.57,"tfr":1.55,"births_m":20.78,"deaths_m":9.26,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1997,"pop_m":1236.26,"cbr":16.57,"cdr":7.54,"tfr":1.53,"births_m":20.48,"deaths_m":9.32,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1998,"pop_m":1247.61,"cbr":15.64,"cdr":7.51,"tfr":1.52,"births_m":19.51,"deaths_m":9.37,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":1999,"pop_m":1257.86,"cbr":14.64,"cdr":7.48,"tfr":1.53,"births_m":18.42,"deaths_m":9.41,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2000,"pop_m":1267.43,"cbr":14.03,"cdr":7.45,"tfr":1.55,"births_m":17.78,"deaths_m":9.44,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2001,"pop_m":1276.27,"cbr":13.38,"cdr":7.42,"tfr":1.56,"births_m":17.08,"deaths_m":9.47,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2002,"pop_m":1284.53,"cbr":12.86,"cdr":7.39,"tfr":1.57,"births_m":16.52,"deaths_m":9.49,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2003,"pop_m":1292.27,"cbr":12.41,"cdr":7.36,"tfr":1.57,"births_m":16.04,"deaths_m":9.51,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2004,"pop_m":1299.88,"cbr":12.29,"cdr":7.33,"tfr":1.6,"births_m":15.98,"deaths_m":9.53,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2005,"pop_m":1307.56,"cbr":12.4,"cdr":7.3,"tfr":1.62,"births_m":16.21,"deaths_m":9.55,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2006,"pop_m":1314.48,"cbr":12.09,"cdr":7.27,"tfr":1.64,"births_m":15.89,"deaths_m":9.56,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2007,"pop_m":1321.29,"cbr":12.1,"cdr":7.24,"tfr":1.67,"births_m":15.99,"deaths_m":9.57,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2008,"pop_m":1328.02,"cbr":12.14,"cdr":7.21,"tfr":1.7,"births_m":16.12,"deaths_m":9.58,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2009,"pop_m":1334.5,"cbr":11.95,"cdr":7.18,"tfr":1.71,"births_m":15.95,"deaths_m":9.58,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2010,"pop_m":1340.91,"cbr":11.9,"cdr":7.15,"tfr":1.65,"births_m":15.96,"deaths_m":9.59,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2011,"pop_m":1349.16,"cbr":13.27,"cdr":7.12,"tfr":1.67,"births_m":17.9,"deaths_m":9.61,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2012,"pop_m":1359.22,"cbr":14.57,"cdr":7.09,"tfr":1.78,"births_m":19.8,"deaths_m":9.64,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2013,"pop_m":1367.26,"cbr":13.03,"cdr":7.06,"tfr":1.71,"births_m":17.82,"deaths_m":9.65,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2014,"pop_m":1376.46,"cbr":13.83,"cdr":7.03,"tfr":1.77,"births_m":19.04,"deaths_m":9.68,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2015,"pop_m":1383.26,"cbr":11.99,"cdr":7.0,"tfr":1.62,"births_m":16.59,"deaths_m":9.68,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2016,"pop_m":1392.32,"cbr":13.57,"cdr":6.97,"tfr":1.77,"births_m":18.89,"deaths_m":9.7,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2017,"pop_m":1400.11,"cbr":12.64,"cdr":6.94,"tfr":1.79,"births_m":17.7,"deaths_m":9.72,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2018,"pop_m":1405.41,"cbr":10.86,"cdr":6.91,"tfr":1.52,"births_m":15.26,"deaths_m":9.71,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2019,"pop_m":1410.08,"cbr":10.41,"cdr":6.88,"tfr":1.47,"births_m":14.68,"deaths_m":9.7,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2020,"pop_m":1412.12,"cbr":8.52,"cdr":7.07,"tfr":1.3,"births_m":12.03,"deaths_m":9.98,"share_65":13.5,"women_20_34_m":null,"e0":null},{"year":2021,"pop_m":1412.6,"cbr":7.52,"cdr":7.18,"tfr":1.15,"births_m":10.62,"deaths_m":10.14,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2022,"pop_m":1411.75,"cbr":6.77,"cdr":7.37,"tfr":1.05,"births_m":9.56,"deaths_m":10.4,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2023,"pop_m":1409.67,"cbr":6.39,"cdr":7.87,"tfr":1.0,"births_m":9.02,"deaths_m":11.09,"share_65":8.9,"women_20_34_m":null,"e0":null},{"year":2024,"pop_m":1408.28,"cbr":6.77,"cdr":7.76,"tfr":1.09,"births_m":9.54,"deaths_m":10.93,"share_65":15.4,"women_20_34_m":null,"e0":null},{"year":2025,"pop_m":1404.89,"cbr":5.63,"cdr":8.04,"tfr":0.98,"births_m":7.92,"deaths_m":11.31,"share_65":15.9,"women_20_34_m":128.69,"e0":82.7},{"year":2026,"pop_m":1401.22,"cbr":5.88,"cdr":8.28,"tfr":1.03,"births_m":8.26,"deaths_m":11.61,"share_65":16.37,"women_20_34_m":125.18,"e0":82.5},{"year":2027,"pop_m":1397.37,"cbr":5.83,"cdr":8.37,"tfr":1.04,"births_m":8.16,"deaths_m":11.71,"share_65":17.01,"women_20_34_m":122.42,"e0":82.6},{"year":2028,"pop_m":1393.33,"cbr":5.77,"cdr":8.44,"tfr":1.05,"births_m":8.05,"deaths_m":11.78,"share_65":17.94,"women_20_34_m":119.74,"e0":82.7},{"year":2029,"pop_m":1389.11,"cbr":5.7,"cdr":8.52,"tfr":1.059,"births_m":7.93,"deaths_m":11.85,"share_65":18.79,"women_20_34_m":117.09,"e0":82.9},{"year":2030,"pop_m":1384.7,"cbr":5.64,"cdr":8.6,"tfr":1.068,"births_m":7.82,"deaths_m":11.92,"share_65":19.67,"women_20_34_m":114.73,"e0":83.0},{"year":2031,"pop_m":1380.12,"cbr":5.58,"cdr":8.68,"tfr":1.077,"births_m":7.71,"deaths_m":11.99,"share_65":20.51,"women_20_34_m":113.29,"e0":83.2},{"year":2032,"pop_m":1375.37,"cbr":5.52,"cdr":8.76,"tfr":1.086,"births_m":7.61,"deaths_m":12.07,"share_65":21.35,"women_20_34_m":112.86,"e0":83.3},{"year":2033,"pop_m":1370.45,"cbr":5.48,"cdr":8.85,"tfr":1.094,"births_m":7.52,"deaths_m":12.15,"share_65":22.32,"women_20_34_m":112.04,"e0":83.5},{"year":2034,"pop_m":1365.37,"cbr":5.45,"cdr":8.95,"tfr":1.102,"births_m":7.45,"deaths_m":12.25,"share_65":23.27,"women_20_34_m":112.33,"e0":83.6},{"year":2035,"pop_m":1360.13,"cbr":5.43,"cdr":9.06,"tfr":1.11,"births_m":7.4,"deaths_m":12.35,"share_65":24.24,"women_20_34_m":111.96,"e0":83.7},{"year":2036,"pop_m":1354.77,"cbr":5.43,"cdr":9.18,"tfr":1.118,"births_m":7.38,"deaths_m":12.46,"share_65":25.12,"women_20_34_m":112.99,"e0":83.9},{"year":2037,"pop_m":1349.28,"cbr":5.45,"cdr":9.3,"tfr":1.126,"births_m":7.37,"deaths_m":12.58,"share_65":26.0,"women_20_34_m":113.76,"e0":84.0},{"year":2038,"pop_m":1343.68,"cbr":5.49,"cdr":9.44,"tfr":1.133,"births_m":7.39,"deaths_m":12.71,"share_65":26.81,"women_20_34_m":113.71,"e0":84.1},{"year":2039,"pop_m":1337.97,"cbr":5.54,"cdr":9.59,"tfr":1.14,"births_m":7.42,"deaths_m":12.86,"share_65":27.48,"women_20_34_m":113.48,"e0":84.3},{"year":2040,"pop_m":1332.15,"cbr":5.59,"cdr":9.75,"tfr":1.147,"births_m":7.47,"deaths_m":13.01,"share_65":28.07,"women_20_34_m":111.92,"e0":84.4},{"year":2041,"pop_m":1326.22,"cbr":5.66,"cdr":9.91,"tfr":1.154,"births_m":7.52,"deaths_m":13.18,"share_65":28.5,"women_20_34_m":109.91,"e0":84.5},{"year":2042,"pop_m":1320.16,"cbr":5.72,"cdr":10.09,"tfr":1.16,"births_m":7.56,"deaths_m":13.36,"share_65":28.89,"women_20_34_m":107.38,"e0":84.7},{"year":2043,"pop_m":1313.95,"cbr":5.77,"cdr":10.28,"tfr":1.166,"births_m":7.6,"deaths_m":13.54,"share_65":29.25,"women_20_34_m":104.52,"e0":84.8},{"year":2044,"pop_m":1307.55,"cbr":5.81,"cdr":10.48,"tfr":1.173,"births_m":7.61,"deaths_m":13.74,"share_65":29.6,"women_20_34_m":102.02,"e0":84.9},{"year":2045,"pop_m":1300.94,"cbr":5.82,"cdr":10.69,"tfr":1.179,"births_m":7.59,"deaths_m":13.95,"share_65":29.97,"women_20_34_m":98.7,"e0":85.0},{"year":2046,"pop_m":1294.06,"cbr":5.81,"cdr":10.91,"tfr":1.184,"births_m":7.54,"deaths_m":14.16,"share_65":30.55,"women_20_34_m":94.66,"e0":85.2},{"year":2047,"pop_m":1286.86,"cbr":5.76,"cdr":11.14,"tfr":1.19,"births_m":7.44,"deaths_m":14.38,"share_65":31.24,"women_20_34_m":89.72,"e0":85.3},{"year":2048,"pop_m":1279.29,"cbr":5.68,"cdr":11.38,"tfr":1.196,"births_m":7.29,"deaths_m":14.61,"share_65":31.8,"women_20_34_m":85.59,"e0":85.4},{"year":2049,"pop_m":1271.3,"cbr":5.57,"cdr":11.63,"tfr":1.201,"births_m":7.1,"deaths_m":14.84,"share_65":32.37,"women_20_34_m":80.82,"e0":85.5},{"year":2050,"pop_m":1262.85,"cbr":5.42,"cdr":11.89,"tfr":1.206,"births_m":6.87,"deaths_m":15.07,"share_65":33.05,"women_20_34_m":77.01,"e0":85.6},{"year":2051,"pop_m":1253.91,"cbr":5.25,"cdr":12.16,"tfr":1.211,"births_m":6.61,"deaths_m":15.3,"share_65":33.86,"women_20_34_m":72.08,"e0":85.8},{"year":2052,"pop_m":1244.44,"cbr":5.06,"cdr":12.44,"tfr":1.216,"births_m":6.33,"deaths_m":15.54,"share_65":34.78,"women_20_34_m":67.62,"e0":85.9},{"year":2053,"pop_m":1234.45,"cbr":4.87,"cdr":12.73,"tfr":1.221,"births_m":6.03,"deaths_m":15.77,"share_65":35.65,"women_20_34_m":64.19,"e0":86.0},{"year":2054,"pop_m":1223.93,"cbr":4.67,"cdr":13.02,"tfr":1.226,"births_m":5.74,"deaths_m":16.01,"share_65":36.5,"women_20_34_m":60.97,"e0":86.1},{"year":2055,"pop_m":1212.91,"cbr":4.48,"cdr":13.32,"tfr":1.23,"births_m":5.45,"deaths_m":16.23,"share_65":37.36,"women_20_34_m":58.93,"e0":86.2},{"year":2056,"pop_m":1201.41,"cbr":4.3,"cdr":13.63,"tfr":1.235,"births_m":5.19,"deaths_m":16.45,"share_65":38.13,"women_20_34_m":57.51,"e0":86.3},{"year":2057,"pop_m":1189.45,"cbr":4.14,"cdr":13.94,"tfr":1.239,"births_m":4.96,"deaths_m":16.67,"share_65":38.8,"women_20_34_m":56.56,"e0":86.4},{"year":2058,"pop_m":1177.09,"cbr":4.01,"cdr":14.26,"tfr":1.243,"births_m":4.75,"deaths_m":16.87,"share_65":39.49,"women_20_34_m":55.85,"e0":86.5},{"year":2059,"pop_m":1164.36,"cbr":3.91,"cdr":14.58,"tfr":1.247,"births_m":4.58,"deaths_m":17.06,"share_65":40.17,"women_20_34_m":54.89,"e0":86.7},{"year":2060,"pop_m":1151.32,"cbr":3.83,"cdr":14.89,"tfr":1.251,"births_m":4.43,"deaths_m":17.24,"share_65":40.83,"women_20_34_m":54.73,"e0":86.8},{"year":2061,"pop_m":1138.0,"cbr":3.77,"cdr":15.2,"tfr":1.255,"births_m":4.32,"deaths_m":17.4,"share_65":41.5,"women_20_34_m":54.39,"e0":86.9},{"year":2062,"pop_m":1124.44,"cbr":3.73,"cdr":15.52,"tfr":1.259,"births_m":4.22,"deaths_m":17.55,"share_65":42.15,"women_20_34_m":54.13,"e0":87.0},{"year":2063,"pop_m":1110.68,"cbr":3.72,"cdr":15.82,"tfr":1.262,"births_m":4.15,"deaths_m":17.68,"share_65":42.74,"women_20_34_m":53.93,"e0":87.1},{"year":2064,"pop_m":1096.78,"cbr":3.71,"cdr":16.11,"tfr":1.266,"births_m":4.1,"deaths_m":17.78,"share_65":43.25,"women_20_34_m":53.79,"e0":87.2},{"year":2065,"pop_m":1082.78,"cbr":3.73,"cdr":16.36,"tfr":1.269,"births_m":4.06,"deaths_m":17.83,"share_65":43.7,"women_20_34_m":53.71,"e0":87.3},{"year":2066,"pop_m":1068.74,"cbr":3.75,"cdr":16.59,"tfr":1.273,"births_m":4.03,"deaths_m":17.85,"share_65":44.11,"women_20_34_m":53.64,"e0":87.4},{"year":2067,"pop_m":1054.69,"cbr":3.78,"cdr":16.81,"tfr":1.276,"births_m":4.02,"deaths_m":17.85,"share_65":44.49,"women_20_34_m":53.58,"e0":87.5},{"year":2068,"pop_m":1040.65,"cbr":3.82,"cdr":17.02,"tfr":1.279,"births_m":4.01,"deaths_m":17.83,"share_65":44.84,"women_20_34_m":53.48,"e0":87.6},{"year":2069,"pop_m":1026.64,"cbr":3.87,"cdr":17.21,"tfr":1.282,"births_m":4.0,"deaths_m":17.79,"share_65":45.18,"women_20_34_m":53.33,"e0":87.7},{"year":2070,"pop_m":1012.67,"cbr":3.92,"cdr":17.4,"tfr":1.285,"births_m":4.0,"deaths_m":17.74,"share_65":45.57,"women_20_34_m":53.09,"e0":87.8},{"year":2071,"pop_m":998.77,"cbr":3.97,"cdr":17.59,"tfr":1.288,"births_m":4.0,"deaths_m":17.69,"share_65":45.93,"women_20_34_m":52.74,"e0":87.9},{"year":2072,"pop_m":984.93,"cbr":4.03,"cdr":17.77,"tfr":1.291,"births_m":4.0,"deaths_m":17.62,"share_65":46.32,"women_20_34_m":52.24,"e0":88.0},{"year":2073,"pop_m":971.16,"cbr":4.08,"cdr":17.95,"tfr":1.294,"births_m":3.99,"deaths_m":17.56,"share_65":46.74,"women_20_34_m":51.6,"e0":88.1},{"year":2074,"pop_m":957.45,"cbr":4.14,"cdr":18.14,"tfr":1.296,"births_m":3.99,"deaths_m":17.49,"share_65":47.15,"women_20_34_m":50.8,"e0":88.1},{"year":2075,"pop_m":943.79,"cbr":4.19,"cdr":18.34,"tfr":1.299,"births_m":3.98,"deaths_m":17.43,"share_65":47.58,"women_20_34_m":49.83,"e0":88.2},{"year":2076,"pop_m":930.17,"cbr":4.23,"cdr":18.55,"tfr":1.301,"births_m":3.96,"deaths_m":17.38,"share_65":48.23,"women_20_34_m":48.72,"e0":88.3},{"year":2077,"pop_m":916.57,"cbr":4.26,"cdr":18.77,"tfr":1.304,"births_m":3.93,"deaths_m":17.33,"share_65":49.08,"women_20_34_m":47.47,"e0":88.4},{"year":2078,"pop_m":902.97,"cbr":4.28,"cdr":19.01,"tfr":1.306,"births_m":3.9,"deaths_m":17.29,"share_65":49.75,"women_20_34_m":46.1,"e0":88.5},{"year":2079,"pop_m":889.35,"cbr":4.29,"cdr":19.26,"tfr":1.308,"births_m":3.85,"deaths_m":17.26,"share_65":50.57,"women_20_34_m":44.64,"e0":88.6},{"year":2080,"pop_m":875.71,"cbr":4.29,"cdr":19.53,"tfr":1.311,"births_m":3.79,"deaths_m":17.24,"share_65":51.18,"women_20_34_m":43.12,"e0":88.7},{"year":2081,"pop_m":862.02,"cbr":4.28,"cdr":19.8,"tfr":1.313,"births_m":3.72,"deaths_m":17.21,"share_65":52.05,"women_20_34_m":41.57,"e0":88.8},{"year":2082,"pop_m":848.29,"cbr":4.25,"cdr":20.08,"tfr":1.315,"births_m":3.63,"deaths_m":17.17,"share_65":52.82,"women_20_34_m":40.02,"e0":88.8},{"year":2083,"pop_m":834.52,"cbr":4.21,"cdr":20.34,"tfr":1.317,"births_m":3.54,"deaths_m":17.11,"share_65":53.35,"women_20_34_m":38.51,"e0":88.9},{"year":2084,"pop_m":820.72,"cbr":4.15,"cdr":20.59,"tfr":1.319,"births_m":3.44,"deaths_m":17.04,"share_65":53.85,"women_20_34_m":37.06,"e0":89.0},{"year":2085,"pop_m":806.92,"cbr":4.09,"cdr":20.83,"tfr":1.321,"births_m":3.33,"deaths_m":16.95,"share_65":54.07,"women_20_34_m":35.71,"e0":89.1},{"year":2086,"pop_m":793.1,"cbr":4.03,"cdr":21.05,"tfr":1.323,"births_m":3.22,"deaths_m":16.84,"share_65":54.15,"women_20_34_m":34.47,"e0":89.2},{"year":2087,"pop_m":779.31,"cbr":3.96,"cdr":21.27,"tfr":1.325,"births_m":3.11,"deaths_m":16.72,"share_65":54.11,"women_20_34_m":33.36,"e0":89.2},{"year":2088,"pop_m":765.55,"cbr":3.89,"cdr":21.46,"tfr":1.327,"births_m":3.0,"deaths_m":16.57,"share_65":54.03,"women_20_34_m":32.38,"e0":89.3},{"year":2089,"pop_m":751.85,"cbr":3.82,"cdr":21.62,"tfr":1.328,"births_m":2.9,"deaths_m":16.41,"share_65":54.03,"women_20_34_m":31.55,"e0":89.4},{"year":2090,"pop_m":738.24,"cbr":3.75,"cdr":21.77,"tfr":1.33,"births_m":2.8,"deaths_m":16.22,"share_65":53.84,"women_20_34_m":30.85,"e0":89.5},{"year":2091,"pop_m":724.74,"cbr":3.7,"cdr":21.9,"tfr":1.332,"births_m":2.7,"deaths_m":16.02,"share_65":53.71,"women_20_34_m":30.28,"e0":89.5},{"year":2092,"pop_m":711.37,"cbr":3.65,"cdr":22.03,"tfr":1.333,"births_m":2.62,"deaths_m":15.82,"share_65":53.59,"women_20_34_m":29.82,"e0":89.6},{"year":2093,"pop_m":698.13,"cbr":3.61,"cdr":22.14,"tfr":1.335,"births_m":2.55,"deaths_m":15.6,"share_65":53.46,"women_20_34_m":29.46,"e0":89.7},{"year":2094,"pop_m":685.05,"cbr":3.59,"cdr":22.25,"tfr":1.336,"births_m":2.48,"deaths_m":15.39,"share_65":53.34,"women_20_34_m":29.19,"e0":89.8},{"year":2095,"pop_m":672.13,"cbr":3.58,"cdr":22.36,"tfr":1.338,"births_m":2.43,"deaths_m":15.17,"share_65":53.21,"women_20_34_m":28.97,"e0":89.8},{"year":2096,"pop_m":659.38,"cbr":3.58,"cdr":22.46,"tfr":1.339,"births_m":2.38,"deaths_m":14.95,"share_65":53.09,"women_20_34_m":28.81,"e0":89.9},{"year":2097,"pop_m":646.81,"cbr":3.59,"cdr":22.56,"tfr":1.341,"births_m":2.34,"deaths_m":14.74,"share_65":52.96,"women_20_34_m":28.67,"e0":90.0},{"year":2098,"pop_m":634.43,"cbr":3.61,"cdr":22.66,"tfr":1.342,"births_m":2.31,"deaths_m":14.52,"share_65":52.83,"women_20_34_m":28.56,"e0":90.0},{"year":2099,"pop_m":622.25,"cbr":3.64,"cdr":22.76,"tfr":1.343,"births_m":2.29,"deaths_m":14.3,"share_65":52.71,"women_20_34_m":28.44,"e0":90.1},{"year":2100,"pop_m":610.26,"cbr":3.68,"cdr":22.85,"tfr":1.345,"births_m":2.27,"deaths_m":14.08,"share_65":52.59,"women_20_34_m":28.31,"e0":90.2}],"JPN":[{"year":1970,"pop_m":103.4,"cbr":18.8,"tfr":2.13,"births_m":1.944},{"year":1971,"pop_m":105.7,"cbr":19.2,"tfr":2.16,"births_m":2.029},{"year":1972,"pop_m":107.19,"cbr":19.3,"tfr":2.14,"births_m":2.069},{"year":1973,"pop_m":108.71,"cbr":19.4,"tfr":2.14,"births_m":2.109},{"year":1974,"pop_m":110.16,"cbr":18.6,"tfr":2.05,"births_m":2.049},{"year":1975,"pop_m":111.57,"cbr":17.1,"tfr":1.91,"births_m":1.908},{"year":1976,"pop_m":112.78,"cbr":16.3,"tfr":1.85,"births_m":1.838},{"year":1977,"pop_m":113.87,"cbr":15.5,"tfr":1.8,"births_m":1.765},{"year":1978,"pop_m":114.91,"cbr":14.9,"tfr":1.79,"births_m":1.712},{"year":1979,"pop_m":115.89,"cbr":14.2,"tfr":1.77,"births_m":1.646},{"year":1980,"pop_m":116.81,"cbr":13.6,"tfr":1.75,"births_m":1.589},{"year":1981,"pop_m":117.66,"cbr":13.0,"tfr":1.74,"births_m":1.53},{"year":1982,"pop_m":118.48,"cbr":12.8,"tfr":1.77,"births_m":1.517},{"year":1983,"pop_m":119.31,"cbr":12.7,"tfr":1.8,"births_m":1.515},{"year":1984,"pop_m":120.08,"cbr":12.5,"tfr":1.81,"births_m":1.501},{"year":1985,"pop_m":120.84,"cbr":11.9,"tfr":1.76,"births_m":1.438},{"year":1986,"pop_m":121.48,"cbr":11.4,"tfr":1.72,"births_m":1.385},{"year":1987,"pop_m":122.07,"cbr":11.1,"tfr":1.69,"births_m":1.355},{"year":1988,"pop_m":122.58,"cbr":10.8,"tfr":1.66,"births_m":1.324},{"year":1989,"pop_m":123.07,"cbr":10.2,"tfr":1.57,"births_m":1.255},{"year":1990,"pop_m":123.48,"cbr":10.0,"tfr":1.54,"births_m":1.235},{"year":1991,"pop_m":123.96,"cbr":9.9,"tfr":1.53,"births_m":1.227},{"year":1992,"pop_m":124.43,"cbr":9.8,"tfr":1.5,"births_m":1.219},{"year":1993,"pop_m":124.83,"cbr":9.6,"tfr":1.46,"births_m":1.198},{"year":1994,"pop_m":125.18,"cbr":10.0,"tfr":1.5,"births_m":1.252},{"year":1995,"pop_m":125.47,"cbr":9.6,"tfr":1.42,"births_m":1.205},{"year":1996,"pop_m":125.76,"cbr":9.7,"tfr":1.43,"births_m":1.22},{"year":1997,"pop_m":126.06,"cbr":9.5,"tfr":1.39,"births_m":1.198},{"year":1998,"pop_m":126.4,"cbr":9.6,"tfr":1.38,"births_m":1.213},{"year":1999,"pop_m":126.63,"cbr":9.4,"tfr":1.34,"births_m":1.19},{"year":2000,"pop_m":126.84,"cbr":9.5,"tfr":1.36,"births_m":1.205},{"year":2001,"pop_m":127.15,"cbr":9.3,"tfr":1.33,"births_m":1.182},{"year":2002,"pop_m":127.45,"cbr":9.2,"tfr":1.32,"births_m":1.173},{"year":2003,"pop_m":127.72,"cbr":8.9,"tfr":1.29,"births_m":1.137},{"year":2004,"pop_m":127.76,"cbr":8.8,"tfr":1.29,"births_m":1.124},{"year":2005,"pop_m":127.77,"cbr":8.4,"tfr":1.26,"births_m":1.073},{"year":2006,"pop_m":127.85,"cbr":8.7,"tfr":1.32,"births_m":1.112},{"year":2007,"pop_m":128.0,"cbr":8.6,"tfr":1.34,"births_m":1.101},{"year":2008,"pop_m":128.06,"cbr":8.7,"tfr":1.37,"births_m":1.114},{"year":2009,"pop_m":128.05,"cbr":8.5,"tfr":1.37,"births_m":1.088},{"year":2010,"pop_m":128.07,"cbr":8.5,"tfr":1.39,"births_m":1.089},{"year":2011,"pop_m":127.83,"cbr":8.3,"tfr":1.39,"births_m":1.061},{"year":2012,"pop_m":127.63,"cbr":8.2,"tfr":1.41,"births_m":1.047},{"year":2013,"pop_m":127.45,"cbr":8.2,"tfr":1.43,"births_m":1.045},{"year":2014,"pop_m":127.28,"cbr":8.0,"tfr":1.42,"births_m":1.018},{"year":2015,"pop_m":127.14,"cbr":8.0,"tfr":1.45,"births_m":1.017},{"year":2016,"pop_m":127.08,"cbr":7.8,"tfr":1.44,"births_m":0.991},{"year":2017,"pop_m":126.97,"cbr":7.6,"tfr":1.43,"births_m":0.965},{"year":2018,"pop_m":126.81,"cbr":7.4,"tfr":1.42,"births_m":0.938},{"year":2019,"pop_m":126.63,"cbr":7.0,"tfr":1.36,"births_m":0.886},{"year":2020,"pop_m":126.26,"cbr":6.8,"tfr":1.33,"births_m":0.859},{"year":2021,"pop_m":125.68,"cbr":6.6,"tfr":1.3,"births_m":0.829},{"year":2022,"pop_m":125.12,"cbr":6.3,"tfr":1.26,"births_m":0.788},{"year":2023,"pop_m":124.52,"cbr":6.0,"tfr":1.2,"births_m":0.747},{"year":2024,"pop_m":123.98,"cbr":5.7,"tfr":1.15,"births_m":0.707},{"year":2025,"pop_m":123.37,"cbr":5.5,"tfr":1.14,"births_m":0.679},{"year":2026,"pop_m":122.728,"cbr":5.47,"tfr":1.144,"births_m":0.671},{"year":2027,"pop_m":122.095,"cbr":5.43,"tfr":1.148,"births_m":0.663},{"year":2028,"pop_m":121.457,"cbr":5.4,"tfr":1.152,"births_m":0.656},{"year":2029,"pop_m":120.803,"cbr":5.37,"tfr":1.156,"births_m":0.649},{"year":2030,"pop_m":120.12,"cbr":5.35,"tfr":1.16,"births_m":0.643},{"year":2031,"pop_m":119.417,"cbr":5.33,"tfr":1.165,"births_m":0.637},{"year":2032,"pop_m":118.711,"cbr":5.32,"tfr":1.17,"births_m":0.632},{"year":2033,"pop_m":118.002,"cbr":5.31,"tfr":1.175,"births_m":0.627},{"year":2034,"pop_m":117.287,"cbr":5.3,"tfr":1.18,"births_m":0.622},{"year":2035,"pop_m":116.567,"cbr":5.29,"tfr":1.185,"births_m":0.617},{"year":2036,"pop_m":115.84,"cbr":5.28,"tfr":1.19,"births_m":0.612},{"year":2037,"pop_m":115.104,"cbr":5.28,"tfr":1.196,"births_m":0.607},{"year":2038,"pop_m":114.36,"cbr":5.27,"tfr":1.201,"births_m":0.602},{"year":2039,"pop_m":113.606,"cbr":5.26,"tfr":1.205,"births_m":0.597},{"year":2040,"pop_m":112.84,"cbr":5.25,"tfr":1.21,"births_m":0.592},{"year":2041,"pop_m":112.062,"cbr":5.24,"tfr":1.215,"births_m":0.587},{"year":2042,"pop_m":111.272,"cbr":5.23,"tfr":1.219,"births_m":0.582},{"year":2043,"pop_m":110.471,"cbr":5.22,"tfr":1.224,"births_m":0.576},{"year":2044,"pop_m":109.661,"cbr":5.21,"tfr":1.228,"births_m":0.571},{"year":2045,"pop_m":108.844,"cbr":5.2,"tfr":1.233,"births_m":0.566},{"year":2046,"pop_m":108.02,"cbr":5.19,"tfr":1.237,"births_m":0.56},{"year":2047,"pop_m":107.191,"cbr":5.18,"tfr":1.241,"births_m":0.555},{"year":2048,"pop_m":106.359,"cbr":5.17,"tfr":1.244,"births_m":0.55},{"year":2049,"pop_m":105.525,"cbr":5.16,"tfr":1.247,"births_m":0.544},{"year":2050,"pop_m":104.69,"cbr":5.15,"tfr":1.25,"births_m":0.539},{"year":2051,"pop_m":103.855,"cbr":5.14,"tfr":1.252,"births_m":0.534},{"year":2052,"pop_m":103.017,"cbr":5.14,"tfr":1.254,"births_m":0.529},{"year":2053,"pop_m":102.176,"cbr":5.13,"tfr":1.256,"births_m":0.524},{"year":2054,"pop_m":101.331,"cbr":5.12,"tfr":1.258,"births_m":0.519},{"year":2055,"pop_m":100.483,"cbr":5.12,"tfr":1.26,"births_m":0.514},{"year":2056,"pop_m":99.629,"cbr":5.11,"tfr":1.262,"births_m":0.509},{"year":2057,"pop_m":98.769,"cbr":5.11,"tfr":1.264,"births_m":0.504},{"year":2058,"pop_m":97.903,"cbr":5.1,"tfr":1.265,"births_m":0.5},{"year":2059,"pop_m":97.03,"cbr":5.1,"tfr":1.267,"births_m":0.495},{"year":2060,"pop_m":96.15,"cbr":5.1,"tfr":1.268,"births_m":0.49},{"year":2061,"pop_m":95.254,"cbr":5.1,"tfr":1.27,"births_m":0.486},{"year":2062,"pop_m":94.34,"cbr":5.1,"tfr":1.271,"births_m":0.481},{"year":2063,"pop_m":93.411,"cbr":5.11,"tfr":1.272,"births_m":0.477},{"year":2064,"pop_m":92.475,"cbr":5.11,"tfr":1.274,"births_m":0.473},{"year":2065,"pop_m":91.537,"cbr":5.12,"tfr":1.275,"births_m":0.468},{"year":2066,"pop_m":90.601,"cbr":5.12,"tfr":1.276,"births_m":0.464},{"year":2067,"pop_m":89.675,"cbr":5.13,"tfr":1.277,"births_m":0.46},{"year":2068,"pop_m":88.762,"cbr":5.13,"tfr":1.278,"births_m":0.456},{"year":2069,"pop_m":87.868,"cbr":5.14,"tfr":1.279,"births_m":0.452},{"year":2070,"pop_m":87.0,"cbr":5.15,"tfr":1.28,"births_m":0.448},{"year":2071,"pop_m":86.146,"cbr":5.16,"tfr":1.281,"births_m":0.444},{"year":2072,"pop_m":85.292,"cbr":5.17,"tfr":1.282,"births_m":0.441},{"year":2073,"pop_m":84.44,"cbr":5.18,"tfr":1.283,"births_m":0.437},{"year":2074,"pop_m":83.591,"cbr":5.19,"tfr":1.284,"births_m":0.433},{"year":2075,"pop_m":82.747,"cbr":5.2,"tfr":1.284,"births_m":0.43},{"year":2076,"pop_m":81.907,"cbr":5.21,"tfr":1.285,"births_m":0.426},{"year":2077,"pop_m":81.075,"cbr":5.22,"tfr":1.286,"births_m":0.423},{"year":2078,"pop_m":80.25,"cbr":5.23,"tfr":1.287,"births_m":0.419},{"year":2079,"pop_m":79.434,"cbr":5.24,"tfr":1.287,"births_m":0.416},{"year":2080,"pop_m":78.629,"cbr":5.25,"tfr":1.288,"births_m":0.413},{"year":2081,"pop_m":77.835,"cbr":5.26,"tfr":1.289,"births_m":0.409},{"year":2082,"pop_m":77.054,"cbr":5.27,"tfr":1.289,"births_m":0.406},{"year":2083,"pop_m":76.287,"cbr":5.28,"tfr":1.29,"births_m":0.403},{"year":2084,"pop_m":75.535,"cbr":5.29,"tfr":1.291,"births_m":0.4},{"year":2085,"pop_m":74.8,"cbr":5.3,"tfr":1.291,"births_m":0.396},{"year":2086,"pop_m":74.085,"cbr":5.31,"tfr":1.292,"births_m":0.393},{"year":2087,"pop_m":73.39,"cbr":5.32,"tfr":1.292,"births_m":0.39},{"year":2088,"pop_m":72.714,"cbr":5.33,"tfr":1.293,"births_m":0.388},{"year":2089,"pop_m":72.054,"cbr":5.34,"tfr":1.294,"births_m":0.385},{"year":2090,"pop_m":71.407,"cbr":5.35,"tfr":1.294,"births_m":0.382},{"year":2091,"pop_m":70.773,"cbr":5.36,"tfr":1.295,"births_m":0.379},{"year":2092,"pop_m":70.147,"cbr":5.37,"tfr":1.295,"births_m":0.377},{"year":2093,"pop_m":69.529,"cbr":5.38,"tfr":1.296,"births_m":0.374},{"year":2094,"pop_m":68.915,"cbr":5.39,"tfr":1.296,"births_m":0.371},{"year":2095,"pop_m":68.304,"cbr":5.4,"tfr":1.297,"births_m":0.369},{"year":2096,"pop_m":67.692,"cbr":5.41,"tfr":1.297,"births_m":0.366},{"year":2097,"pop_m":67.078,"cbr":5.42,"tfr":1.298,"births_m":0.364},{"year":2098,"pop_m":66.46,"cbr":5.43,"tfr":1.299,"births_m":0.361},{"year":2099,"pop_m":65.835,"cbr":5.44,"tfr":1.299,"births_m":0.358},{"year":2100,"pop_m":65.2,"cbr":5.45,"tfr":1.3,"births_m":0.355}],"KOR":[{"year":1970,"pop_m":32.24,"cbr":31.2,"tfr":4.53,"births_m":1.006},{"year":1971,"pop_m":32.88,"cbr":31.2,"tfr":4.54,"births_m":1.026},{"year":1972,"pop_m":33.51,"cbr":28.4,"tfr":4.12,"births_m":0.952},{"year":1973,"pop_m":34.1,"cbr":28.3,"tfr":4.07,"births_m":0.965},{"year":1974,"pop_m":34.69,"cbr":26.6,"tfr":3.77,"births_m":0.923},{"year":1975,"pop_m":35.28,"cbr":24.8,"tfr":3.43,"births_m":0.875},{"year":1976,"pop_m":35.85,"cbr":22.2,"tfr":3.0,"births_m":0.796},{"year":1977,"pop_m":36.41,"cbr":22.7,"tfr":2.99,"births_m":0.827},{"year":1978,"pop_m":36.97,"cbr":20.3,"tfr":2.64,"births_m":0.75},{"year":1979,"pop_m":37.53,"cbr":23.0,"tfr":2.9,"births_m":0.863},{"year":1980,"pop_m":38.12,"cbr":22.6,"tfr":2.82,"births_m":0.862},{"year":1981,"pop_m":38.72,"cbr":22.4,"tfr":2.57,"births_m":0.867},{"year":1982,"pop_m":39.33,"cbr":21.6,"tfr":2.39,"births_m":0.85},{"year":1983,"pop_m":39.91,"cbr":19.3,"tfr":2.06,"births_m":0.77},{"year":1984,"pop_m":40.41,"cbr":16.7,"tfr":1.74,"births_m":0.675},{"year":1985,"pop_m":40.81,"cbr":16.1,"tfr":1.66,"births_m":0.657},{"year":1986,"pop_m":41.21,"cbr":15.4,"tfr":1.58,"births_m":0.635},{"year":1987,"pop_m":41.62,"cbr":15.0,"tfr":1.53,"births_m":0.624},{"year":1988,"pop_m":42.03,"cbr":15.1,"tfr":1.55,"births_m":0.635},{"year":1989,"pop_m":42.45,"cbr":15.1,"tfr":1.56,"births_m":0.641},{"year":1990,"pop_m":42.87,"cbr":15.2,"tfr":1.57,"births_m":0.652},{"year":1991,"pop_m":43.3,"cbr":16.4,"tfr":1.71,"births_m":0.71},{"year":1992,"pop_m":43.75,"cbr":16.7,"tfr":1.76,"births_m":0.731},{"year":1993,"pop_m":44.19,"cbr":16.0,"tfr":1.65,"births_m":0.707},{"year":1994,"pop_m":44.64,"cbr":16.0,"tfr":1.66,"births_m":0.714},{"year":1995,"pop_m":45.09,"cbr":15.7,"tfr":1.63,"births_m":0.708},{"year":1996,"pop_m":45.52,"cbr":15.0,"tfr":1.57,"births_m":0.683},{"year":1997,"pop_m":45.95,"cbr":14.5,"tfr":1.54,"births_m":0.666},{"year":1998,"pop_m":46.29,"cbr":13.7,"tfr":1.46,"births_m":0.634},{"year":1999,"pop_m":46.62,"cbr":13.2,"tfr":1.43,"births_m":0.615},{"year":2000,"pop_m":47.01,"cbr":13.5,"tfr":1.48,"births_m":0.635},{"year":2001,"pop_m":47.37,"cbr":11.7,"tfr":1.31,"births_m":0.554},{"year":2002,"pop_m":47.64,"cbr":10.3,"tfr":1.18,"births_m":0.491},{"year":2003,"pop_m":47.89,"cbr":10.2,"tfr":1.19,"births_m":0.488},{"year":2004,"pop_m":48.08,"cbr":9.8,"tfr":1.16,"births_m":0.471},{"year":2005,"pop_m":48.18,"cbr":9.0,"tfr":1.09,"births_m":0.434},{"year":2006,"pop_m":48.44,"cbr":9.2,"tfr":1.13,"births_m":0.446},{"year":2007,"pop_m":48.68,"cbr":10.1,"tfr":1.26,"births_m":0.492},{"year":2008,"pop_m":49.05,"cbr":9.4,"tfr":1.19,"births_m":0.461},{"year":2009,"pop_m":49.31,"cbr":9.0,"tfr":1.15,"births_m":0.444},{"year":2010,"pop_m":49.55,"cbr":9.4,"tfr":1.23,"births_m":0.466},{"year":2011,"pop_m":49.94,"cbr":9.4,"tfr":1.24,"births_m":0.469},{"year":2012,"pop_m":50.2,"cbr":9.6,"tfr":1.3,"births_m":0.482},{"year":2013,"pop_m":50.43,"cbr":8.6,"tfr":1.19,"births_m":0.434},{"year":2014,"pop_m":50.75,"cbr":8.6,"tfr":1.21,"births_m":0.436},{"year":2015,"pop_m":51.01,"cbr":8.6,"tfr":1.24,"births_m":0.439},{"year":2016,"pop_m":51.22,"cbr":7.9,"tfr":1.17,"births_m":0.405},{"year":2017,"pop_m":51.36,"cbr":7.0,"tfr":1.05,"births_m":0.36},{"year":2018,"pop_m":51.59,"cbr":6.4,"tfr":0.98,"births_m":0.33},{"year":2019,"pop_m":51.76,"cbr":5.9,"tfr":0.92,"births_m":0.305},{"year":2020,"pop_m":51.84,"cbr":5.3,"tfr":0.84,"births_m":0.275},{"year":2021,"pop_m":51.77,"cbr":5.1,"tfr":0.81,"births_m":0.264},{"year":2022,"pop_m":51.67,"cbr":4.9,"tfr":0.78,"births_m":0.253},{"year":2023,"pop_m":51.71,"cbr":4.5,"tfr":0.72,"births_m":0.233},{"year":2024,"pop_m":51.75,"cbr":4.7,"tfr":0.75,"births_m":0.243},{"year":2025,"pop_m":51.68,"cbr":4.9,"tfr":0.8,"births_m":0.253},{"year":2026,"pop_m":51.611,"cbr":4.87,"tfr":0.806,"births_m":0.251},{"year":2027,"pop_m":51.548,"cbr":4.84,"tfr":0.811,"births_m":0.249},{"year":2028,"pop_m":51.482,"cbr":4.81,"tfr":0.817,"births_m":0.248},{"year":2029,"pop_m":51.406,"cbr":4.78,"tfr":0.823,"births_m":0.246},{"year":2030,"pop_m":51.31,"cbr":4.75,"tfr":0.83,"births_m":0.244},{"year":2031,"pop_m":51.206,"cbr":4.72,"tfr":0.838,"births_m":0.242},{"year":2032,"pop_m":51.109,"cbr":4.69,"tfr":0.847,"births_m":0.24},{"year":2033,"pop_m":51.014,"cbr":4.67,"tfr":0.856,"births_m":0.238},{"year":2034,"pop_m":50.916,"cbr":4.64,"tfr":0.866,"births_m":0.236},{"year":2035,"pop_m":50.813,"cbr":4.61,"tfr":0.876,"births_m":0.234},{"year":2036,"pop_m":50.699,"cbr":4.58,"tfr":0.885,"births_m":0.232},{"year":2037,"pop_m":50.571,"cbr":4.55,"tfr":0.895,"births_m":0.23},{"year":2038,"pop_m":50.424,"cbr":4.52,"tfr":0.904,"births_m":0.228},{"year":2039,"pop_m":50.255,"cbr":4.49,"tfr":0.912,"births_m":0.226},{"year":2040,"pop_m":50.06,"cbr":4.45,"tfr":0.92,"births_m":0.223},{"year":2041,"pop_m":49.842,"cbr":4.41,"tfr":0.927,"births_m":0.22},{"year":2042,"pop_m":49.609,"cbr":4.36,"tfr":0.935,"births_m":0.216},{"year":2043,"pop_m":49.359,"cbr":4.31,"tfr":0.942,"births_m":0.213},{"year":2044,"pop_m":49.092,"cbr":4.25,"tfr":0.948,"births_m":0.209},{"year":2045,"pop_m":48.808,"cbr":4.2,"tfr":0.955,"births_m":0.205},{"year":2046,"pop_m":48.506,"cbr":4.14,"tfr":0.961,"births_m":0.201},{"year":2047,"pop_m":48.185,"cbr":4.09,"tfr":0.966,"births_m":0.197},{"year":2048,"pop_m":47.846,"cbr":4.04,"tfr":0.971,"births_m":0.193},{"year":2049,"pop_m":47.488,"cbr":3.99,"tfr":0.976,"births_m":0.19},{"year":2050,"pop_m":47.11,"cbr":3.95,"tfr":0.98,"births_m":0.186},{"year":2051,"pop_m":46.706,"cbr":3.91,"tfr":0.984,"births_m":0.183},{"year":2052,"pop_m":46.272,"cbr":3.88,"tfr":0.987,"births_m":0.18},{"year":2053,"pop_m":45.813,"cbr":3.85,"tfr":0.991,"births_m":0.176},{"year":2054,"pop_m":45.333,"cbr":3.82,"tfr":0.994,"births_m":0.173},{"year":2055,"pop_m":44.839,"cbr":3.8,"tfr":0.997,"births_m":0.17},{"year":2056,"pop_m":44.333,"cbr":3.77,"tfr":1.0,"births_m":0.167},{"year":2057,"pop_m":43.822,"cbr":3.75,"tfr":1.004,"births_m":0.164},{"year":2058,"pop_m":43.31,"cbr":3.73,"tfr":1.006,"births_m":0.162},{"year":2059,"pop_m":42.801,"cbr":3.71,"tfr":1.009,"births_m":0.159},{"year":2060,"pop_m":42.3,"cbr":3.7,"tfr":1.012,"births_m":0.157},{"year":2061,"pop_m":41.804,"cbr":3.69,"tfr":1.015,"births_m":0.154},{"year":2062,"pop_m":41.305,"cbr":3.68,"tfr":1.017,"births_m":0.152},{"year":2063,"pop_m":40.805,"cbr":3.67,"tfr":1.02,"births_m":0.15},{"year":2064,"pop_m":40.302,"cbr":3.66,"tfr":1.022,"births_m":0.148},{"year":2065,"pop_m":39.798,"cbr":3.66,"tfr":1.025,"births_m":0.145},{"year":2066,"pop_m":39.291,"cbr":3.65,"tfr":1.027,"births_m":0.143},{"year":2067,"pop_m":38.783,"cbr":3.65,"tfr":1.029,"births_m":0.142},{"year":2068,"pop_m":38.274,"cbr":3.65,"tfr":1.032,"births_m":0.14},{"year":2069,"pop_m":37.762,"cbr":3.65,"tfr":1.034,"births_m":0.138},{"year":2070,"pop_m":37.25,"cbr":3.65,"tfr":1.036,"births_m":0.136},{"year":2071,"pop_m":36.735,"cbr":3.65,"tfr":1.038,"births_m":0.134},{"year":2072,"pop_m":36.22,"cbr":3.65,"tfr":1.04,"births_m":0.132},{"year":2073,"pop_m":35.7,"cbr":3.65,"tfr":1.042,"births_m":0.13},{"year":2074,"pop_m":35.171,"cbr":3.66,"tfr":1.044,"births_m":0.129},{"year":2075,"pop_m":34.637,"cbr":3.66,"tfr":1.046,"births_m":0.127},{"year":2076,"pop_m":34.099,"cbr":3.67,"tfr":1.047,"births_m":0.125},{"year":2077,"pop_m":33.56,"cbr":3.68,"tfr":1.049,"births_m":0.123},{"year":2078,"pop_m":33.02,"cbr":3.68,"tfr":1.051,"births_m":0.122},{"year":2079,"pop_m":32.482,"cbr":3.69,"tfr":1.052,"births_m":0.12},{"year":2080,"pop_m":31.947,"cbr":3.7,"tfr":1.054,"births_m":0.118},{"year":2081,"pop_m":31.419,"cbr":3.71,"tfr":1.055,"births_m":0.117},{"year":2082,"pop_m":30.898,"cbr":3.72,"tfr":1.057,"births_m":0.115},{"year":2083,"pop_m":30.387,"cbr":3.73,"tfr":1.058,"births_m":0.113},{"year":2084,"pop_m":29.887,"cbr":3.74,"tfr":1.059,"births_m":0.112},{"year":2085,"pop_m":29.4,"cbr":3.75,"tfr":1.061,"births_m":0.11},{"year":2086,"pop_m":28.926,"cbr":3.76,"tfr":1.062,"births_m":0.109},{"year":2087,"pop_m":28.461,"cbr":3.77,"tfr":1.063,"births_m":0.107},{"year":2088,"pop_m":28.005,"cbr":3.78,"tfr":1.065,"births_m":0.106},{"year":2089,"pop_m":27.555,"cbr":3.79,"tfr":1.066,"births_m":0.104},{"year":2090,"pop_m":27.113,"cbr":3.8,"tfr":1.067,"births_m":0.103},{"year":2091,"pop_m":26.675,"cbr":3.81,"tfr":1.068,"births_m":0.102},{"year":2092,"pop_m":26.242,"cbr":3.82,"tfr":1.07,"births_m":0.1},{"year":2093,"pop_m":25.812,"cbr":3.83,"tfr":1.071,"births_m":0.099},{"year":2094,"pop_m":25.383,"cbr":3.84,"tfr":1.072,"births_m":0.097},{"year":2095,"pop_m":24.956,"cbr":3.85,"tfr":1.073,"births_m":0.096},{"year":2096,"pop_m":24.529,"cbr":3.86,"tfr":1.075,"births_m":0.095},{"year":2097,"pop_m":24.101,"cbr":3.87,"tfr":1.076,"births_m":0.093},{"year":2098,"pop_m":23.671,"cbr":3.88,"tfr":1.077,"births_m":0.092},{"year":2099,"pop_m":23.238,"cbr":3.89,"tfr":1.079,"births_m":0.09},{"year":2100,"pop_m":22.8,"cbr":3.9,"tfr":1.08,"births_m":0.089}],"TWN":[{"year":1970,"pop_m":14.68,"cbr":27.16,"tfr":4.0,"births_m":0.399},{"year":1971,"pop_m":14.985,"cbr":25.66,"tfr":3.68,"births_m":0.384},{"year":1972,"pop_m":15.29,"cbr":24.15,"tfr":3.36,"births_m":0.369},{"year":1973,"pop_m":15.577,"cbr":23.76,"tfr":3.183,"births_m":0.37},{"year":1974,"pop_m":15.863,"cbr":23.37,"tfr":3.007,"births_m":0.371},{"year":1975,"pop_m":16.15,"cbr":22.98,"tfr":2.83,"births_m":0.371},{"year":1976,"pop_m":16.51,"cbr":25.93,"tfr":3.08,"births_m":0.428},{"year":1977,"pop_m":16.825,"cbr":25.02,"tfr":2.895,"births_m":0.421},{"year":1978,"pop_m":17.14,"cbr":24.11,"tfr":2.71,"births_m":0.413},{"year":1979,"pop_m":17.475,"cbr":23.75,"tfr":2.615,"births_m":0.415},{"year":1980,"pop_m":17.81,"cbr":23.38,"tfr":2.52,"births_m":0.416},{"year":1981,"pop_m":18.135,"cbr":22.73,"tfr":2.42,"births_m":0.412},{"year":1982,"pop_m":18.46,"cbr":22.08,"tfr":2.32,"births_m":0.408},{"year":1983,"pop_m":18.735,"cbr":20.84,"tfr":2.185,"births_m":0.39},{"year":1984,"pop_m":19.01,"cbr":19.6,"tfr":2.05,"births_m":0.373},{"year":1985,"pop_m":19.26,"cbr":18.04,"tfr":1.88,"births_m":0.347},{"year":1986,"pop_m":19.45,"cbr":15.93,"tfr":1.68,"births_m":0.31},{"year":1987,"pop_m":19.675,"cbr":16.59,"tfr":1.77,"births_m":0.326},{"year":1988,"pop_m":19.9,"cbr":17.24,"tfr":1.86,"births_m":0.343},{"year":1989,"pop_m":20.15,"cbr":16.89,"tfr":1.835,"births_m":0.34},{"year":1990,"pop_m":20.4,"cbr":16.55,"tfr":1.81,"births_m":0.338},{"year":1991,"pop_m":20.6,"cbr":16.04,"tfr":1.77,"births_m":0.33},{"year":1992,"pop_m":20.8,"cbr":15.53,"tfr":1.73,"births_m":0.323},{"year":1993,"pop_m":20.99,"cbr":15.43,"tfr":1.745,"births_m":0.324},{"year":1994,"pop_m":21.18,"cbr":15.32,"tfr":1.76,"births_m":0.324},{"year":1995,"pop_m":21.36,"cbr":15.5,"tfr":1.78,"births_m":0.331},{"year":1996,"pop_m":21.55,"cbr":15.29,"tfr":1.775,"births_m":0.329},{"year":1997,"pop_m":21.74,"cbr":15.07,"tfr":1.77,"births_m":0.328},{"year":1998,"pop_m":21.93,"cbr":12.43,"tfr":1.47,"births_m":0.273},{"year":1999,"pop_m":22.09,"cbr":12.89,"tfr":1.56,"births_m":0.285},{"year":2000,"pop_m":22.28,"cbr":13.76,"tfr":1.68,"births_m":0.307},{"year":2001,"pop_m":22.41,"cbr":11.65,"tfr":1.4,"births_m":0.261},{"year":2002,"pop_m":22.52,"cbr":11.02,"tfr":1.34,"births_m":0.248},{"year":2003,"pop_m":22.6,"cbr":10.06,"tfr":1.24,"births_m":0.227},{"year":2004,"pop_m":22.69,"cbr":9.56,"tfr":1.18,"births_m":0.217},{"year":2005,"pop_m":22.77,"cbr":9.06,"tfr":1.12,"births_m":0.206},{"year":2006,"pop_m":22.88,"cbr":8.96,"tfr":1.12,"births_m":0.205},{"year":2007,"pop_m":22.96,"cbr":8.92,"tfr":1.1,"births_m":0.205},{"year":2008,"pop_m":23.04,"cbr":8.64,"tfr":1.05,"births_m":0.199},{"year":2009,"pop_m":23.12,"cbr":8.29,"tfr":1.03,"births_m":0.192},{"year":2010,"pop_m":23.16,"cbr":7.21,"tfr":0.9,"births_m":0.167},{"year":2011,"pop_m":23.22,"cbr":8.48,"tfr":1.07,"births_m":0.197},{"year":2012,"pop_m":23.32,"cbr":9.86,"tfr":1.27,"births_m":0.23},{"year":2013,"pop_m":23.37,"cbr":8.53,"tfr":1.07,"births_m":0.199},{"year":2014,"pop_m":23.43,"cbr":8.99,"tfr":1.17,"births_m":0.211},{"year":2015,"pop_m":23.49,"cbr":9.1,"tfr":1.18,"births_m":0.214},{"year":2016,"pop_m":23.54,"cbr":8.86,"tfr":1.17,"births_m":0.209},{"year":2017,"pop_m":23.57,"cbr":8.23,"tfr":1.13,"births_m":0.194},{"year":2018,"pop_m":23.59,"cbr":7.7,"tfr":1.06,"births_m":0.182},{"year":2019,"pop_m":23.6,"cbr":7.53,"tfr":1.05,"births_m":0.178},{"year":2020,"pop_m":23.56,"cbr":7.01,"tfr":0.99,"births_m":0.165},{"year":2021,"pop_m":23.38,"cbr":6.55,"tfr":0.98,"births_m":0.153},{"year":2022,"pop_m":23.26,"cbr":5.96,"tfr":0.87,"births_m":0.139},{"year":2023,"pop_m":23.42,"cbr":5.82,"tfr":0.87,"births_m":0.136},{"year":2024,"pop_m":23.4,"cbr":5.76,"tfr":0.89,"births_m":0.135},{"year":2025,"pop_m":23.3,"cbr":4.62,"tfr":0.7,"births_m":0.108},{"year":2026,"pop_m":23.19,"cbr":4.05,"tfr":0.66,"births_m":0.094},{"year":2027,"pop_m":23.06,"cbr":3.98,"tfr":0.668,"births_m":0.092},{"year":2028,"pop_m":22.934,"cbr":3.98,"tfr":0.682,"births_m":0.091},{"year":2029,"pop_m":22.809,"cbr":4.0,"tfr":0.699,"births_m":0.091},{"year":2030,"pop_m":22.684,"cbr":4.0,"tfr":0.71,"births_m":0.091},{"year":2031,"pop_m":22.556,"cbr":3.97,"tfr":0.717,"births_m":0.09},{"year":2032,"pop_m":22.423,"cbr":3.94,"tfr":0.723,"births_m":0.088},{"year":2033,"pop_m":22.282,"cbr":3.91,"tfr":0.729,"births_m":0.087},{"year":2034,"pop_m":22.132,"cbr":3.87,"tfr":0.735,"births_m":0.086},{"year":2035,"pop_m":21.97,"cbr":3.84,"tfr":0.74,"births_m":0.084},{"year":2036,"pop_m":21.798,"cbr":3.8,"tfr":0.745,"births_m":0.083},{"year":2037,"pop_m":21.618,"cbr":3.76,"tfr":0.749,"births_m":0.081},{"year":2038,"pop_m":21.432,"cbr":3.73,"tfr":0.753,"births_m":0.08},{"year":2039,"pop_m":21.24,"cbr":3.69,"tfr":0.757,"births_m":0.078},{"year":2040,"pop_m":21.043,"cbr":3.65,"tfr":0.76,"births_m":0.077},{"year":2041,"pop_m":20.839,"cbr":3.61,"tfr":0.763,"births_m":0.075},{"year":2042,"pop_m":20.631,"cbr":3.57,"tfr":0.766,"births_m":0.074},{"year":2043,"pop_m":20.418,"cbr":3.53,"tfr":0.769,"births_m":0.072},{"year":2044,"pop_m":20.201,"cbr":3.49,"tfr":0.771,"births_m":0.07},{"year":2045,"pop_m":19.98,"cbr":3.45,"tfr":0.774,"births_m":0.069},{"year":2046,"pop_m":19.753,"cbr":3.41,"tfr":0.776,"births_m":0.067},{"year":2047,"pop_m":19.52,"cbr":3.36,"tfr":0.778,"births_m":0.066},{"year":2048,"pop_m":19.28,"cbr":3.32,"tfr":0.78,"births_m":0.064},{"year":2049,"pop_m":19.036,"cbr":3.29,"tfr":0.782,"births_m":0.063},{"year":2050,"pop_m":18.787,"cbr":3.25,"tfr":0.783,"births_m":0.061},{"year":2051,"pop_m":18.535,"cbr":3.21,"tfr":0.785,"births_m":0.06},{"year":2052,"pop_m":18.28,"cbr":3.18,"tfr":0.786,"births_m":0.058},{"year":2053,"pop_m":18.024,"cbr":3.15,"tfr":0.788,"births_m":0.057},{"year":2054,"pop_m":17.767,"cbr":3.11,"tfr":0.789,"births_m":0.055},{"year":2055,"pop_m":17.51,"cbr":3.08,"tfr":0.79,"births_m":0.054},{"year":2056,"pop_m":17.252,"cbr":3.05,"tfr":0.791,"births_m":0.053},{"year":2057,"pop_m":16.991,"cbr":3.02,"tfr":0.792,"births_m":0.051},{"year":2058,"pop_m":16.727,"cbr":2.99,"tfr":0.793,"births_m":0.05},{"year":2059,"pop_m":16.462,"cbr":2.97,"tfr":0.793,"births_m":0.049},{"year":2060,"pop_m":16.194,"cbr":2.95,"tfr":0.794,"births_m":0.048},{"year":2061,"pop_m":15.926,"cbr":2.93,"tfr":0.794,"births_m":0.047},{"year":2062,"pop_m":15.657,"cbr":2.92,"tfr":0.794,"births_m":0.046},{"year":2063,"pop_m":15.388,"cbr":2.9,"tfr":0.794,"births_m":0.045},{"year":2064,"pop_m":15.118,"cbr":2.89,"tfr":0.794,"births_m":0.044},{"year":2065,"pop_m":14.85,"cbr":2.87,"tfr":0.795,"births_m":0.043},{"year":2066,"pop_m":14.579,"cbr":2.86,"tfr":0.795,"births_m":0.042},{"year":2067,"pop_m":14.302,"cbr":2.85,"tfr":0.795,"births_m":0.041},{"year":2068,"pop_m":14.022,"cbr":2.84,"tfr":0.795,"births_m":0.04},{"year":2069,"pop_m":13.74,"cbr":2.83,"tfr":0.795,"births_m":0.039},{"year":2070,"pop_m":13.46,"cbr":2.83,"tfr":0.796,"births_m":0.038},{"year":2071,"pop_m":13.183,"cbr":2.82,"tfr":0.796,"births_m":0.037},{"year":2072,"pop_m":12.911,"cbr":2.81,"tfr":0.797,"births_m":0.036},{"year":2073,"pop_m":12.647,"cbr":2.81,"tfr":0.798,"births_m":0.036},{"year":2074,"pop_m":12.393,"cbr":2.8,"tfr":0.799,"births_m":0.035},{"year":2075,"pop_m":12.15,"cbr":2.8,"tfr":0.8,"births_m":0.034},{"year":2076,"pop_m":11.916,"cbr":2.8,"tfr":0.801,"births_m":0.033},{"year":2077,"pop_m":11.684,"cbr":2.8,"tfr":0.803,"births_m":0.033},{"year":2078,"pop_m":11.456,"cbr":2.8,"tfr":0.804,"births_m":0.032},{"year":2079,"pop_m":11.231,"cbr":2.8,"tfr":0.806,"births_m":0.031},{"year":2080,"pop_m":11.009,"cbr":2.8,"tfr":0.808,"births_m":0.031},{"year":2081,"pop_m":10.79,"cbr":2.8,"tfr":0.81,"births_m":0.03},{"year":2082,"pop_m":10.574,"cbr":2.81,"tfr":0.812,"births_m":0.03},{"year":2083,"pop_m":10.361,"cbr":2.81,"tfr":0.814,"births_m":0.029},{"year":2084,"pop_m":10.151,"cbr":2.81,"tfr":0.816,"births_m":0.029},{"year":2085,"pop_m":9.944,"cbr":2.82,"tfr":0.818,"births_m":0.028},{"year":2086,"pop_m":9.74,"cbr":2.83,"tfr":0.82,"births_m":0.028},{"year":2087,"pop_m":9.538,"cbr":2.83,"tfr":0.822,"births_m":0.027},{"year":2088,"pop_m":9.339,"cbr":2.84,"tfr":0.824,"births_m":0.027},{"year":2089,"pop_m":9.143,"cbr":2.84,"tfr":0.826,"births_m":0.026},{"year":2090,"pop_m":8.95,"cbr":2.85,"tfr":0.828,"births_m":0.026},{"year":2091,"pop_m":8.764,"cbr":2.86,"tfr":0.831,"births_m":0.025},{"year":2092,"pop_m":8.589,"cbr":2.86,"tfr":0.833,"births_m":0.025},{"year":2093,"pop_m":8.423,"cbr":2.87,"tfr":0.835,"births_m":0.024},{"year":2094,"pop_m":8.264,"cbr":2.88,"tfr":0.837,"births_m":0.024},{"year":2095,"pop_m":8.11,"cbr":2.9,"tfr":0.839,"births_m":0.023},{"year":2096,"pop_m":7.959,"cbr":2.91,"tfr":0.842,"births_m":0.023},{"year":2097,"pop_m":7.81,"cbr":2.92,"tfr":0.844,"births_m":0.023},{"year":2098,"pop_m":7.66,"cbr":2.93,"tfr":0.846,"births_m":0.022},{"year":2099,"pop_m":7.507,"cbr":2.94,"tfr":0.848,"births_m":0.022},{"year":2100,"pop_m":7.35,"cbr":2.95,"tfr":0.85,"births_m":0.022}]},"pyramid_2025":{"male":[3.9806,4.81714,4.57548,4.87134,5.43561,6.16896,7.56394,7.89705,9.18978,9.84285,8.7099,9.95257,9.35318,10.44524,9.52214,8.48559,8.50824,8.60576,8.48981,8.42793,8.63329,8.44002,8.45713,8.68478,8.90997,9.23704,9.56068,10.08776,10.55796,10.66426,10.56461,10.76979,10.82043,10.71863,11.41801,12.00974,11.95063,12.13743,12.41904,11.67068,10.73427,9.92681,9.84714,10.66742,9.80715,8.34518,8.06355,8.10781,8.24173,8.46335,9.58859,10.06389,11.02201,11.42844,11.38288,11.98939,11.75572,11.86379,10.86324,10.7375,10.99652,10.74354,11.20597,8.98259,4.11123,4.58207,5.11622,5.6417,6.15885,5.34798,5.10038,5.52195,5.09636,5.22813,4.53484,4.34162,4.35127,4.08173,3.81299,3.54574,3.28077,3.1169,2.9455,2.76724,2.58297,2.3938,2.21228,2.02664,1.83867,1.6504,1.46405,1.26338,1.07475,0.89998,0.74062,0.59786,0.47011,0.36106,0.27019,0.19648,0.13842],"female":[3.82068,4.57979,4.30919,4.54516,5.0249,5.65075,6.86586,7.10393,8.19335,8.69829,7.62985,8.64295,8.05271,8.91639,8.05982,7.12234,7.08379,7.16676,7.072,7.0223,7.19537,7.05827,7.12048,7.36198,7.60465,7.93819,8.27337,8.78265,9.24634,9.39508,9.3632,9.60286,9.70697,9.67493,10.37035,10.97633,10.98985,11.23137,11.56454,10.93708,10.12453,9.42418,9.41047,10.26282,9.44367,8.04364,7.78024,7.83167,7.97058,8.19551,9.29812,9.77377,10.72177,11.13683,11.11374,11.73032,11.52775,11.66238,10.70744,10.61438,10.90501,10.69108,11.19344,9.0096,4.14219,4.63934,5.20808,5.77684,6.34705,5.5503,5.33423,5.82401,5.42497,5.62178,4.93059,4.77813,4.85286,4.61908,4.38446,4.14921,3.91359,3.79726,3.6723,3.53856,3.39599,3.24466,3.10055,2.94644,2.78286,2.61058,2.43064,2.21183,1.99441,1.78024,1.57133,1.36978,1.1718,0.98714,0.81754,0.66442,0.52879],"base_mult":1.135152,"fert_cal":0.875806}};
+const S = RAW.series;
+const PEAKS = RAW.meta.peaks;
+const PYR = RAW.pyramid_2025;
+
+// Index series by year for O(1) lookup
+const BY_YEAR = {};
+for (const k of Object.keys(S)) {
+  BY_YEAR[k] = {};
+  for (const r of S[k]) BY_YEAR[k][r.year] = r;
+}
+
+// Visibility toggles
+const VIS = {
+  CHN_baseline: true,
+  CHN_high: true,
+  CHN_low: true,
+  CHN_un_wpp: true,
+  CHN_custom: true,
+  JPN: true,
+  KOR: true,
+  TWN: true,
+  CHN_cdr: true,
+};
+
+let cbrMode = 'cbr_full';
+let popMode = 'peak_idx';
+let customSeries = [];
+let customByYear = {};
+
+// ============================================================================
+// JS Live Single-Year Cohort-Component Engine (exact match to Python model)
+// ============================================================================
+function getHistSrb(byear) {
+  if (byear <= 1982) return 106.5;
+  if (byear <= 1990) return 106.5 + (byear - 1982) * 5.0 / 8.0;
+  if (byear <= 2004) return 111.5 + (byear - 1990) * 9.0 / 14.0;
+  if (byear <= 2009) return 120.5;
+  if (byear <= 2025) return 120.5 - (byear - 2009) * 16.0 / 16.0;
+  return Math.max(104.5, 105.0 - 0.02 * (byear - 2025));
+}
+
+function gompertzQx(age, sex, mortMult) {
+  if (age === 0) return Math.min(0.99, (sex === 'M' ? 0.0045 : 0.0038) * mortMult);
+  if (age < 15) return Math.min(0.99, (sex === 'M' ? 0.00024 : 0.00018) * mortMult);
+  const A = sex === 'M' ? 0.00045 : 0.00025;
+  const B = sex === 'M' ? 0.000068 : 0.000031;
+  const c = sex === 'M' ? 0.0995 : 0.1035;
+  const mx = (A + B * Math.exp(c * (age - 15))) * mortMult;
+  return 1.0 - Math.exp(-mx);
+}
+
+function fertilitySchedule(meanAge) {
+  const w = new Float64Array(101);
+  let tot = 0;
+  for (let a = 15; a < 50; a++) {
+    const z = (a - (meanAge - 0.6)) / 5.1;
+    let v = Math.exp(-0.5 * z * z) * (1.0 + 0.15 * Math.tanh(z));
+    if (a < 19 || a > 44) v *= 0.25;
+    w[a] = Math.max(0, v);
+    tot += w[a];
+  }
+  for (let a = 15; a < 50; a++) w[a] /= tot;
+  return w;
+}
+
+function runCustomSimulation(tfrTarget, inflYear, macShift, netMigWan) {
+  let male = Float64Array.from(PYR.male);
+  let female = Float64Array.from(PYR.female);
+  const baseMult = PYR.base_mult;
+  const fertCal = PYR.fert_cal;
+  const netMigM = netMigWan / 100.0;
+
+  const out = [];
+  for (let y = 1970; y <= 2025; y++) {
+    out.push({...BY_YEAR.CHN_baseline[y]});
+  }
+
+  for (let y = 2026; y <= 2100; y++) {
+    const t = y - 2025;
+    const mortMult = baseMult * Math.exp(-0.0135 * t + 0.000045 * t * t);
+    const meanMac = 29.6 + macShift * (1.0 - Math.exp(-0.075 * t));
+
+    // Smooth transition from 2025 TFR (0.98) toward tfrTarget centered around inflYear
+    const sCurve = 1.0 / (1.0 + Math.exp(-(y - inflYear) / 4.8));
+    const s0 = 1.0 / (1.0 + Math.exp(-(2025 - inflYear) / 4.8));
+    const normS = (sCurve - s0) / (1.0 - s0);
+    // Short-term marriage-postponement drag if tfrTarget >= 0.9
+    const drag = tfrTarget >= 0.90 ? -0.06 * Math.exp(-Math.pow((y - 2029) / 4.2, 2)) : 0;
+    const tfr = Math.max(0.45, 0.98 + (tfrTarget - 0.98) * normS + drag);
+
+    const wSched = fertilitySchedule(meanMac);
+    const srb = getHistSrb(y);
+    const fShare = 100.0 / (100.0 + srb);
+    const mShare = srb / (100.0 + srb);
+
+    const newMale = new Float64Array(101);
+    const newFemale = new Float64Array(101);
+    let deaths = 0;
+    for (let a = 0; a < 100; a++) {
+      const dm = male[a] * gompertzQx(a, 'M', mortMult);
+      const df = female[a] * gompertzQx(a, 'F', mortMult);
+      deaths += dm + df;
+      newMale[a + 1] = male[a] - dm;
+      newFemale[a + 1] = female[a] - df;
+    }
+    const qm100 = gompertzQx(100, 'M', mortMult);
+    const qf100 = gompertzQx(100, 'F', mortMult);
+    deaths += male[100] * qm100 + female[100] * qf100;
+    newMale[100] += male[100] * (1.0 - qm100);
+    newFemale[100] += female[100] * (1.0 - qf100);
+
+    let births = 0;
+    for (let a = 15; a < 50; a++) {
+      births += fertCal * tfr * wSched[a] * 0.5 * (female[a] + newFemale[a]);
+    }
+    const q0m = 0.5 * gompertzQx(0, 'M', mortMult);
+    const q0f = 0.5 * gompertzQx(0, 'F', mortMult);
+    const bm = births * mShare, bf = births * fShare;
+    deaths += bm * q0m + bf * q0f;
+    newMale[0] = bm * (1.0 - q0m);
+    newFemale[0] = bf * (1.0 - q0f);
+
+    const rampMig = netMigM * (1.0 - Math.exp(-0.08 * t));
+    for (let a = 20; a < 40; a++) {
+      newMale[a] = Math.max(0, newMale[a] + rampMig * 0.5 / 20.0);
+      newFemale[a] = Math.max(0, newFemale[a] + rampMig * 0.5 / 20.0);
+    }
+
+    let prevPop = 0, curPop = 0, pop65 = 0;
+    for (let a = 0; a <= 100; a++) {
+      prevPop += male[a] + female[a];
+      curPop += newMale[a] + newFemale[a];
+      if (a >= 65) pop65 += newMale[a] + newFemale[a];
+    }
+    male = newMale;
+    female = newFemale;
+    const midPop = 0.5 * (prevPop + curPop);
+    out.push({
+      year: y,
+      pop_m: curPop,
+      cbr: (births / midPop) * 1000.0,
+      cdr: (deaths / midPop) * 1000.0,
+      tfr: tfr,
+      births_m: births,
+      deaths_m: deaths,
+      share_65: (pop65 / curPop) * 100.0
+    });
+  }
+  return out;
+}
+
+// ============================================================================
+// High-DPI Canvas Plotting Engine
+// ============================================================================
+const SERIES_META = [
+  { key: 'CHN_baseline', label: '中国大陆基准 (TFR→1.08)', color: '#C81D25', width: 2.8, style: 'solid' },
+  { key: 'CHN_high',     label: '中国乐观 (TFR→1.35)',     color: '#E06D53', width: 1.8, style: 'dash' },
+  { key: 'CHN_low',      label: '中国悲观 (TFR→0.75)',     color: '#7A1C24', width: 1.8, style: 'dot' },
+  { key: 'CHN_un_wpp',   label: '联合国 WPP 2024',         color: '#8B6B3E', width: 1.6, style: 'dash' },
+  { key: 'CHN_custom',   label: '自定义沙盘推演',          color: '#7C3AED', width: 2.6, style: 'solid' },
+  { key: 'JPN',          label: '日本 (MHLW/IPSS)',        color: '#1D5B9B', width: 2.2, style: 'peer' },
+  { key: 'KOR',          label: '韩国 (KOSTAT)',           color: '#008B74', width: 2.2, style: 'peer' },
+  { key: 'TWN',          label: '中国台湾 (MOI/国发会)',   color: '#D97706', width: 2.2, style: 'peer' },
+];
+
+function buildLegends() {
+  for (const [barId, includeCdr] of [['legendBar1', true], ['legendBar2', false]]) {
+    const el = document.getElementById(barId);
+    el.innerHTML = '';
+    const list = includeCdr
+      ? [...SERIES_META, { key: 'CHN_cdr', label: '中国粗死亡率 CDR', color: '#64748B', style: 'dot' }]
+      : SERIES_META;
+    for (const item of list) {
+      if (item.key === 'CHN_custom' && !document.getElementById('toggleCustom').checked) continue;
+      const div = document.createElement('div');
+      div.className = 'leg-item' + (VIS[item.key] ? '' : ' off');
+      const swCls = item.style === 'dash' ? 'swatch dash' : (item.style === 'dot' ? 'swatch dot' : 'swatch');
+      div.innerHTML = `<span class="${swCls}" style="color:${item.color};background-color:${item.style==='solid'||item.style==='peer'?item.color:'transparent'}"></span><span>${item.label}</span>`;
+      div.onclick = () => {
+        VIS[item.key] = !VIS[item.key];
+        buildLegends();
+        drawCBR();
+        drawPop();
+      };
+      el.appendChild(div);
+    }
+  }
+}
+
+function setupCanvas(canvas) {
+  const dpr = window.devicePixelRatio || 1;
+  const rect = canvas.parentElement.getBoundingClientRect();
+  canvas.width = rect.width * dpr;
+  canvas.height = rect.height * dpr;
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { ctx, w: rect.width, h: rect.height };
+}
+
+function setDash(ctx, style, isProjected) {
+  if (style === 'dash') ctx.setLineDash([7, 4]);
+  else if (style === 'dot') ctx.setLineDash([2.5, 3.5]);
+  else if (style === 'peer' && isProjected) ctx.setLineDash([6, 4]);
+  else ctx.setLineDash([]);
+}
+
+// Chart 1 State for hover
+let cbrState = null;
+function drawCBR(hoverYear = null) {
+  const canvas = document.getElementById('chartCBR');
+  const { ctx, w, h } = setupCanvas(canvas);
+  const pad = { l: 64, r: 128, t: 26, b: 44 };
+  const pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
+
+  let x0 = 1970, x1 = 2100, y0 = 0, y1 = 36, field = 'cbr', unit = '‰';
+  let yStep = 5;
+  if (cbrMode === 'cbr_zoom') {
+    x0 = 2005; x1 = 2100; y0 = 0; y1 = 15; yStep = 3;
+  } else if (cbrMode === 'tfr_comp') {
+    x0 = 1980; x1 = 2100; y0 = 0; y1 = 2.8; field = 'tfr'; unit = ''; yStep = 0.5;
+  } else if (cbrMode === 'chn_scissors') {
+    x0 = 1990; x1 = 2100; y0 = 0; y1 = 26; field = 'cbr'; unit = '‰'; yStep = 5;
+  }
+
+  const px = xv => pad.l + (xv - x0) / (x1 - x0) * pw;
+  const py = yv => pad.t + ph - (yv - y0) / (y1 - y0) * ph;
+
+  ctx.fillStyle = '#FFFFFF';
+  ctx.fillRect(0, 0, w, h);
+
+  // Shaded forecast zone
+  if (2025 > x0 && 2025 < x1) {
+    const fx = px(2025);
+    ctx.fillStyle = '#F1F5F9';
+    ctx.fillRect(fx, pad.t, pad.l + pw - fx, ph);
+  }
+
+  // Gridlines & ticks
+  ctx.font = '12px PingFang SC, sans-serif';
+  ctx.textAlign = 'right';
+  ctx.textBaseline = 'middle';
+  for (let v = y0; v <= y1 + 1e-6; v += yStep) {
+    const yy = py(v);
+    ctx.strokeStyle = '#E2E8F0';
+    ctx.lineWidth = 1;
+    ctx.setLineDash([]);
+    ctx.beginPath(); ctx.moveTo(pad.l, yy); ctx.lineTo(pad.l + pw, yy); ctx.stroke();
+    ctx.fillStyle = '#475569';
+    ctx.fillText(field === 'tfr' ? v.toFixed(1) : `${Math.round(v)}‰`, pad.l - 8, yy);
+  }
+
+  const xTickStep = (x1 - x0) > 100 ? 15 : 10;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'top';
+  for (let yr = x0; yr <= x1; yr += xTickStep) {
+    const xx = px(yr);
+    ctx.strokeStyle = '#EDF2F7';
+    ctx.setLineDash([2, 3]);
+    ctx.beginPath(); ctx.moveTo(xx, pad.t); ctx.lineTo(xx, pad.t + ph); ctx.stroke();
+    ctx.fillStyle = '#475569';
+    ctx.fillText(String(yr), xx, pad.t + ph + 8);
+  }
+  if ((x1 - x0) % xTickStep !== 0) {
+    ctx.fillText('2100', px(2100), pad.t + ph + 8);
+  }
+
+  // Reference bands
+  ctx.setLineDash([]);
+  if (field === 'cbr' && y1 >= 13) {
+    const ry1 = py(12.6), ry2 = py(11.8);
+    ctx.fillStyle = 'rgba(34, 197, 94, 0.14)';
+    ctx.fillRect(pad.l, ry1, pw, ry2 - ry1);
+    ctx.fillStyle = '#15803D';
+    ctx.textAlign = 'left';
+    ctx.font = '600 11.5px PingFang SC, sans-serif';
+    ctx.fillText('稳态人口更替隐含出生率平衡带 (~12.2‰)', pad.l + 8, ry1 - 8);
+  } else if (field === 'tfr') {
+    const ry = py(2.1);
+    ctx.strokeStyle = '#16A34A'; ctx.lineWidth = 1.3; ctx.setLineDash([6, 4]);
+    ctx.beginPath(); ctx.moveTo(pad.l, ry); ctx.lineTo(pad.l + pw, ry); ctx.stroke();
+    ctx.fillStyle = '#15803D'; ctx.textAlign = 'left'; ctx.font = '600 11.5px PingFang SC, sans-serif';
+    ctx.fillText('世代更替水平 TFR = 2.10', pad.l + 8, ry - 10);
+  }
+
+  // Forecast divider
+  if (2025 > x0) {
+    const fx = px(2025);
+    ctx.strokeStyle = '#64748B'; ctx.lineWidth = 1.2; ctx.setLineDash([5, 4]);
+    ctx.beginPath(); ctx.moveTo(fx, pad.t); ctx.lineTo(fx, pad.t + ph); ctx.stroke();
+    ctx.fillStyle = '#475569'; ctx.textAlign = 'left'; ctx.font = '600 11.5px PingFang SC, sans-serif';
+    ctx.fillText('2025 实测截止 → 预估', fx + 6, pad.t + 10);
+  }
+
+  // China fan (Low..High)
+  if (VIS.CHN_low && VIS.CHN_high) {
+    ctx.fillStyle = 'rgba(200, 29, 37, 0.11)';
+    ctx.beginPath();
+    for (let y = Math.max(2025, x0); y <= x1; y++) {
+      const xx = px(y), yy = py(BY_YEAR.CHN_high[y][field]);
+      if (y === Math.max(2025, x0)) ctx.moveTo(xx, yy); else ctx.lineTo(xx, yy);
+    }
+    for (let y = x1; y >= Math.max(2025, x0); y--) {
+      ctx.lineTo(px(y), py(BY_YEAR.CHN_low[y][field]));
+    }
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  // Scissors shading if chn_scissors mode
+  if (cbrMode === 'chn_scissors') {
+    ctx.fillStyle = 'rgba(100, 116, 139, 0.13)';
+    ctx.beginPath();
+    for (let y = 2022; y <= x1; y++) {
+      const xx = px(y), yy = py(BY_YEAR.CHN_baseline[y].cdr);
+      if (y === 2022) ctx.moveTo(xx, yy); else ctx.lineTo(xx, yy);
+    }
+    for (let y = x1; y >= 2022; y--) {
+      ctx.lineTo(px(y), py(BY_YEAR.CHN_baseline[y].cbr));
+    }
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  // CDR line
+  if (field === 'cbr' && (VIS.CHN_cdr || cbrMode === 'chn_scissors')) {
+    ctx.strokeStyle = '#64748B';
+    ctx.lineWidth = cbrMode === 'chn_scissors' ? 2.5 : 1.5;
+    ctx.setLineDash([3, 3]);
+    ctx.beginPath();
+    let started = false;
+    for (let y = Math.max(x0, 2000); y <= x1; y++) {
+      const v = BY_YEAR.CHN_baseline[y].cdr;
+      if (v == null) continue;
+      const xx = px(y), yy = py(v);
+      if (!started) { ctx.moveTo(xx, yy); started = true; } else ctx.lineTo(xx, yy);
+    }
+    ctx.stroke();
+  }
+
+  const showCustom = document.getElementById('toggleCustom').checked && VIS.CHN_custom;
+  const endLabels = [];
+
+  for (const m of SERIES_META) {
+    if (m.key === 'CHN_custom' && !showCustom) continue;
+    if (m.key !== 'CHN_custom' && !VIS[m.key]) continue;
+    if (cbrMode === 'chn_scissors' && ['JPN','KOR','TWN'].includes(m.key)) continue;
+
+    const map = m.key === 'CHN_custom' ? customByYear : BY_YEAR[m.key];
+
+    // Historical segment (<=2025)
+    if (['CHN_baseline', 'JPN', 'KOR', 'TWN'].includes(m.key) && x0 <= 2025) {
+      ctx.strokeStyle = m.color;
+      ctx.lineWidth = m.width;
+      setDash(ctx, m.style, false);
+      ctx.beginPath();
+      for (let y = x0; y <= Math.min(2025, x1); y++) {
+        const xx = px(y), yy = py(map[y][field]);
+        if (y === x0) ctx.moveTo(xx, yy); else ctx.lineTo(xx, yy);
+      }
+      ctx.stroke();
+    }
+
+    // Projected segment (>=2025)
+    ctx.strokeStyle = m.color;
+    ctx.lineWidth = m.width;
+    setDash(ctx, m.style, true);
+    ctx.beginPath();
+    const ys = Math.max(2025, x0);
+    for (let y = ys; y <= x1; y++) {
+      const xx = px(y), yy = py(map[y][field]);
+      if (y === ys) ctx.moveTo(xx, yy); else ctx.lineTo(xx, yy);
+    }
+    ctx.stroke();
+
+    const endVal = map[x1][field];
+    endLabels.push({ yPx: py(endVal), color: m.color, text: `${m.label.split(' ')[0]} ${endVal.toFixed(field==='tfr'?2:1)}${unit}` });
+  }
+
+  // Anti-collision right margin labels
+  ctx.setLineDash([]);
+  endLabels.sort((a, b) => a.yPx - b.yPx);
+  for (let i = 1; i < endLabels.length; i++) {
+    if (endLabels[i].yPx - endLabels[i - 1].yPx < 14) {
+      endLabels[i].yPx = endLabels[i - 1].yPx + 14;
+    }
+  }
+  ctx.font = '700 11px PingFang SC, sans-serif';
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'middle';
+  for (const lb of endLabels) {
+    ctx.fillStyle = lb.color;
+    ctx.fillText(lb.text, pad.l + pw + 6, Math.min(pad.t + ph, Math.max(pad.t, lb.yPx)));
+  }
+
+  // Axes border
+  ctx.strokeStyle = '#94A3B8'; ctx.lineWidth = 1.2;
+  ctx.beginPath();
+  ctx.moveTo(pad.l, pad.t); ctx.lineTo(pad.l, pad.t + ph); ctx.lineTo(pad.l + pw, pad.t + ph);
+  ctx.stroke();
+
+  // Hover crosshair
+  if (hoverYear !== null && hoverYear >= x0 && hoverYear <= x1) {
+    const hx = px(hoverYear);
+    ctx.strokeStyle = '#0F172A'; ctx.lineWidth = 1; ctx.setLineDash([3, 3]);
+    ctx.beginPath(); ctx.moveTo(hx, pad.t); ctx.lineTo(hx, pad.t + ph); ctx.stroke();
+    ctx.setLineDash([]);
+  }
+
+  cbrState = { pad, pw, ph, x0, x1, field, unit };
+}
+
+// Coordinate notes for Chart 2
+const POP_NOTES = {
+  peak_idx: {
+    warn: false,
+    html: '<strong>当前坐标：【峰值人口 = 100 归一化零基线坐标】</strong> —— 将中国(2021峰值14.13亿)、日本(2010峰值1.28亿)、韩国(2020峰值5,184万)、台湾(2019峰值2,360万)统一映射为 <code>Index = P(t) / P_peak × 100</code>，且<strong>纵轴严格从 0 起步</strong>（刻度 50 即代表真实人口腰斩）。这是跨 60 倍体量同图比较“相对存量留存率”最直观、无失真的科学坐标。'
+  },
+  peak_align: {
+    warn: false,
+    html: '<strong>当前坐标：【人口达峰年相位对齐坐标 (t - t_peak)】</strong> —— 横轴不再按日历年排列，而是以各自总人口达峰年为原点 <code>t = 0</code>（图中实心圆点代表 2025 年各经济体所处位置：日本已走到 +15 年，台湾 +6 年，韩国 +5 年，中国 +4 年）。消除人口转型早晚的时间差后，日本已发生的轨迹直接成为中韩台未来十余年的实证路标。'
+  },
+  log_abs: {
+    warn: false,
+    html: '<strong>当前坐标：【Log10 对数绝对规模同图坐标（500万 – 20亿）】</strong> —— 若既想在一张图上读取真实人数（亿/万），又想比较衰减快慢，对数纵轴是唯一严谨解法：由微积分性质 <code>d(ln P)/dt = r(t)</code>，<strong>对数图上任意两点的曲线斜率严格等于年复合人口增长/萎缩率</strong>，台湾与韩国最陡的尾部斜率直观对应其最剧烈的年化人口收缩。'
+  },
+  chn_abs: {
+    warn: false,
+    html: '<strong>当前坐标：【中国大陆总人口独立绝对坐标（0–16 亿零基线）】</strong> —— 聚焦本国绝对体量规划时，采用 0–16 亿等距线性纵轴，完整呈现乐观(2100: 6.58亿)、UN中方案(6.10亿)、基准(5.55亿)、悲观(4.62亿)与紫色自定义沙盘曲线的整数关口跨越时点。'
+  },
+  naive_linear: {
+    warn: true,
+    html: '<strong>⚠️ 坐标误区反例：【未经归一化的线性绝对人数直接共轴（0–15 亿）】</strong> —— 请看下方效果：由于中国大陆体量（14.1亿）是日本的 11 倍、韩国的 27 倍、台湾的 60 倍，直接线性共轴会导致日本被压缩在底部 8.5% 高度，韩国（3.5%）与台湾（1.6%）退化成紧贴 X 轴的水平死线，完全丧失趋势可读性！这正是为什么跨国总人口同图必须使用 ①峰值归一化 或 ③对数坐标。'
+  }
+};
+
+let popState = null;
+function drawPop(hoverX = null) {
+  const noteObj = POP_NOTES[popMode];
+  const noteEl = document.getElementById('popCoordNote');
+  noteEl.className = 'coord-callout' + (noteObj.warn ? ' warn' : '');
+  noteEl.innerHTML = noteObj.html;
+
+  const canvas = document.getElementById('chartPop');
+  const { ctx, w, h } = setupCanvas(canvas);
+  const pad = { l: 72, r: 138, t: 26, b: 44 };
+  const pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
+
+  let x0 = 1970, x1 = 2100, y0 = 0, y1 = 112, isLog = false;
+  if (popMode === 'peak_align') { x0 = -35; x1 = 80; y0 = 0; y1 = 112; }
+  else if (popMode === 'log_abs') { y0 = 5.0; y1 = 2000.0; isLog = true; }
+  else if (popMode === 'chn_abs') { y0 = 0; y1 = 16.0; }
+  else if (popMode === 'naive_linear') { y0 = 0; y1 = 15.5; }
+
+  const px = xv => pad.l + (xv - x0) / (x1 - x0) * pw;
+  const py = yv => {
+    if (isLog) {
+      const lv = Math.log10(Math.max(yv, 0.1));
+      return pad.t + ph - (lv - Math.log10(y0)) / (Math.log10(y1) - Math.log10(y0)) * ph;
+    }
+    return pad.t + ph - (yv - y0) / (y1 - y0) * ph;
+  };
+
+  ctx.fillStyle = '#FFFFFF';
+  ctx.fillRect(0, 0, w, h);
+
+  if (popMode !== 'peak_align') {
+    const fx = px(2025);
+    ctx.fillStyle = '#F1F5F9';
+    ctx.fillRect(fx, pad.t, pad.l + pw - fx, ph);
+  }
+
+  // Y grid & labels
+  ctx.font = '12px PingFang SC, sans-serif';
+  ctx.textAlign = 'right';
+  ctx.textBaseline = 'middle';
+  let yTicks = [];
+  if (popMode === 'peak_idx' || popMode === 'peak_align') {
+    yTicks = [0, 25, 50, 75, 100].map(v => [v, String(v)]);
+  } else if (popMode === 'log_abs') {
+    yTicks = [[5,'500万'],[10,'1,000万'],[25,'2,500万'],[50,'5,000万'],[100,'1亿'],[250,'2.5亿'],[500,'5亿'],[1000,'10亿'],[1500,'15亿']];
+  } else {
+    yTicks = [0, 3, 6, 9, 12, 15].map(v => [v, `${v}亿`]);
+  }
+  for (const [yv, lbl] of yTicks) {
+    const yy = py(yv);
+    ctx.strokeStyle = '#E2E8F0'; ctx.lineWidth = 1; ctx.setLineDash([]);
+    ctx.beginPath(); ctx.moveTo(pad.l, yy); ctx.lineTo(pad.l + pw, yy); ctx.stroke();
+    ctx.fillStyle = '#475569';
+    ctx.fillText(lbl, pad.l - 8, yy);
+  }
+
+  // X grid & labels
+  ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+  if (popMode === 'peak_align') {
+    for (let t = -30; t <= 75; t += 15) {
+      const xx = px(t);
+      ctx.strokeStyle = '#EDF2F7'; ctx.setLineDash([2, 3]);
+      ctx.beginPath(); ctx.moveTo(xx, pad.t); ctx.lineTo(xx, pad.t + ph); ctx.stroke();
+      ctx.fillStyle = '#475569';
+      ctx.fillText(t === 0 ? '达峰年(0)' : (t > 0 ? `+${t}年` : `${t}年`), xx, pad.t + ph + 8);
+    }
+    const z0 = px(0);
+    ctx.strokeStyle = '#64748B'; ctx.lineWidth = 1.2; ctx.setLineDash([5, 4]);
+    ctx.beginPath(); ctx.moveTo(z0, pad.t); ctx.lineTo(z0, pad.t + ph); ctx.stroke();
+  } else {
+    for (let yr = 1970; yr <= 2100; yr += 15) {
+      const xx = px(yr);
+      ctx.strokeStyle = '#EDF2F7'; ctx.setLineDash([2, 3]);
+      ctx.beginPath(); ctx.moveTo(xx, pad.t); ctx.lineTo(xx, pad.t + ph); ctx.stroke();
+      ctx.fillStyle = '#475569';
+      ctx.fillText(String(yr), xx, pad.t + ph + 8);
+    }
+    ctx.fillText('2100', px(2100), pad.t + ph + 8);
+    const fx = px(2025);
+    ctx.strokeStyle = '#64748B'; ctx.lineWidth = 1.2; ctx.setLineDash([5, 4]);
+    ctx.beginPath(); ctx.moveTo(fx, pad.t); ctx.lineTo(fx, pad.t + ph); ctx.stroke();
+  }
+
+  // Half-population line on index views
+  if (popMode === 'peak_idx' || popMode === 'peak_align') {
+    const y50 = py(50);
+    ctx.strokeStyle = '#EF4444'; ctx.lineWidth = 1.1; ctx.setLineDash([5, 4]);
+    ctx.beginPath(); ctx.moveTo(pad.l, y50); ctx.lineTo(pad.l + pw, y50); ctx.stroke();
+    ctx.fillStyle = '#B91C1C'; ctx.textAlign = 'left'; ctx.font = '600 11.5px PingFang SC, sans-serif';
+    ctx.fillText('50 = 历史峰值规模腰斩线', pad.l + 8, y50 - 14);
+  }
+
+  const getPeak = key => {
+    if (key.startsWith('CHN')) return PEAKS.CHN;
+    return PEAKS[key];
+  };
+
+  const transformVal = (key, popM) => {
+    if (popMode === 'peak_idx' || popMode === 'peak_align') {
+      return popM / getPeak(key)[1] * 100.0;
+    } else if (popMode === 'log_abs') {
+      return popM;
+    } else {
+      return popM / 100.0; // 亿人
+    }
+  };
+
+  // Uncertainty fan for China
+  if (VIS.CHN_low && VIS.CHN_high) {
+    ctx.fillStyle = 'rgba(200, 29, 37, 0.11)';
+    ctx.beginPath();
+    for (let y = 2025; y <= 2100; y++) {
+      const xv = popMode === 'peak_align' ? (y - 2021) : y;
+      const yy = py(transformVal('CHN_high', BY_YEAR.CHN_high[y].pop_m));
+      if (y === 2025) ctx.moveTo(px(xv), yy); else ctx.lineTo(px(xv), yy);
+    }
+    for (let y = 2100; y >= 2025; y--) {
+      const xv = popMode === 'peak_align' ? (y - 2021) : y;
+      ctx.lineTo(px(xv), py(transformVal('CHN_low', BY_YEAR.CHN_low[y].pop_m)));
+    }
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  const showCustom = document.getElementById('toggleCustom').checked && VIS.CHN_custom;
+  const endLabels = [];
+
+  for (const m of SERIES_META) {
+    if (m.key === 'CHN_custom' && !showCustom) continue;
+    if (m.key !== 'CHN_custom' && !VIS[m.key]) continue;
+    if (popMode === 'chn_abs' && ['JPN', 'KOR', 'TWN'].includes(m.key)) continue;
+
+    const map = m.key === 'CHN_custom' ? customByYear : BY_YEAR[m.key];
+    const [pkYr] = getPeak(m.key);
+
+    // Historical
+    if (['CHN_baseline', 'JPN', 'KOR', 'TWN'].includes(m.key)) {
+      ctx.strokeStyle = m.color; ctx.lineWidth = m.width;
+      setDash(ctx, m.style, false);
+      ctx.beginPath();
+      let started = false;
+      for (let y = 1970; y <= 2025; y++) {
+        const xv = popMode === 'peak_align' ? (y - pkYr) : y;
+        if (xv < x0 || xv > x1) continue;
+        const yy = py(transformVal(m.key, map[y].pop_m));
+        if (!started) { ctx.moveTo(px(xv), yy); started = true; } else ctx.lineTo(px(xv), yy);
+      }
+      ctx.stroke();
+
+      // Current 2025 dot on peak_align
+      if (popMode === 'peak_align') {
+        const cx = px(2025 - pkYr), cy = py(transformVal(m.key, map[2025].pop_m));
+        ctx.fillStyle = m.color;
+        ctx.beginPath(); ctx.arc(cx, cy, 4.5, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#FFF'; ctx.lineWidth = 1.4; ctx.setLineDash([]); ctx.stroke();
+      }
+    }
+
+    // Projected
+    ctx.strokeStyle = m.color; ctx.lineWidth = m.width;
+    setDash(ctx, m.style, true);
+    ctx.beginPath();
+    let startedP = false, lastX = 0, lastVal = 0, lastRaw = 0;
+    for (let y = 2025; y <= 2100; y++) {
+      const xv = popMode === 'peak_align' ? (y - pkYr) : y;
+      if (xv < x0 || xv > x1) continue;
+      const tv = transformVal(m.key, map[y].pop_m);
+      const yy = py(tv);
+      if (!startedP) { ctx.moveTo(px(xv), yy); startedP = true; } else ctx.lineTo(px(xv), yy);
+      lastX = xv; lastVal = tv; lastRaw = map[y].pop_m;
+    }
+    ctx.stroke();
+
+    let fmtVal = '';
+    if (popMode === 'peak_idx' || popMode === 'peak_align') fmtVal = `${lastVal.toFixed(1)}`;
+    else fmtVal = lastRaw >= 100 ? `${(lastRaw/100).toFixed(2)}亿` : `${Math.round(lastRaw*100)}万`;
+    endLabels.push({ yPx: py(lastVal), color: m.color, text: `${m.label.split(' ')[0]} ${fmtVal}` });
+  }
+
+  // Right margin labels
+  ctx.setLineDash([]);
+  endLabels.sort((a, b) => a.yPx - b.yPx);
+  for (let i = 1; i < endLabels.length; i++) {
+    if (endLabels[i].yPx - endLabels[i - 1].yPx < 14) endLabels[i].yPx = endLabels[i - 1].yPx + 14;
+  }
+  ctx.font = '700 11px PingFang SC, sans-serif';
+  ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  for (const lb of endLabels) {
+    ctx.fillStyle = lb.color;
+    ctx.fillText(lb.text, pad.l + pw + 6, Math.min(pad.t + ph, Math.max(pad.t, lb.yPx)));
+  }
+
+  // Border
+  ctx.strokeStyle = '#94A3B8'; ctx.lineWidth = 1.2;
+  ctx.beginPath();
+  ctx.moveTo(pad.l, pad.t); ctx.lineTo(pad.l, pad.t + ph); ctx.lineTo(pad.l + pw, pad.t + ph);
+  ctx.stroke();
+
+  if (hoverX !== null && hoverX >= x0 && hoverX <= x1) {
+    const hx = px(hoverX);
+    ctx.strokeStyle = '#0F172A'; ctx.lineWidth = 1; ctx.setLineDash([3, 3]);
+    ctx.beginPath(); ctx.moveTo(hx, pad.t); ctx.lineTo(hx, pad.t + ph); ctx.stroke();
+    ctx.setLineDash([]);
+  }
+
+  popState = { pad, pw, ph, x0, x1 };
+}
+
+// ============================================================================
+// Hover Tooltips
+// ============================================================================
+function attachHover(canvasId, ttId, isPop) {
+  const canvas = document.getElementById(canvasId);
+  const tt = document.getElementById(ttId);
+
+  canvas.addEventListener('mousemove', e => {
+    const rect = canvas.getBoundingClientRect();
+    const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+    const st = isPop ? popState : cbrState;
+    if (!st || mx < st.pad.l || mx > st.pad.l + st.pw || my < st.pad.t || my > st.pad.t + st.ph) {
+      tt.style.display = 'none';
+      isPop ? drawPop(null) : drawCBR(null);
+      return;
+    }
+    const xVal = Math.round(st.x0 + (mx - st.pad.l) / st.pw * (st.x1 - st.x0));
+    if (isPop) drawPop(xVal); else drawCBR(xVal);
+
+    const showCustom = document.getElementById('toggleCustom').checked && VIS.CHN_custom;
+    let rowsHtml = '';
+
+    if (!isPop) {
+      const f = st.field;
+      for (const m of SERIES_META) {
+        if (m.key === 'CHN_custom' && !showCustom) continue;
+        if (m.key !== 'CHN_custom' && !VIS[m.key]) continue;
+        if (xVal < 2025 && ['CHN_high','CHN_low','CHN_un_wpp','CHN_custom'].includes(m.key)) continue;
+        const map = m.key === 'CHN_custom' ? customByYear : BY_YEAR[m.key];
+        const r = map[xVal];
+        if (!r) continue;
+        const vStr = f === 'tfr' ? r.tfr.toFixed(2) : `${r.cbr.toFixed(2)}‰` + (r.births_m ? ` (${r.births_m.toFixed(2)}M)` : '');
+        rowsHtml += `<div class="tt-row"><span class="tt-lbl"><i class="tt-dot" style="background:${m.color}"></i>${m.label.split(' ')[0]}</span><span class="tt-val">${vStr}</span></div>`;
+      }
+      if (f === 'cbr' && BY_YEAR.CHN_baseline[xVal] && BY_YEAR.CHN_baseline[xVal].cdr) {
+        rowsHtml += `<div class="tt-row"><span class="tt-lbl"><i class="tt-dot" style="background:#64748B"></i>中国粗死亡率</span><span class="tt-val">${BY_YEAR.CHN_baseline[xVal].cdr.toFixed(2)}‰</span></div>`;
+      }
+      tt.innerHTML = `<div class="tt-head"><span>${xVal} 年 ${xVal <= 2025 ? '(实测)' : '(预估)'}</span><span>${f==='tfr'?'TFR':'出生率(出生数)'}</span></div>${rowsHtml}`;
+    } else {
+      for (const m of SERIES_META) {
+        if (m.key === 'CHN_custom' && !showCustom) continue;
+        if (m.key !== 'CHN_custom' && !VIS[m.key]) continue;
+        if (popMode === 'chn_abs' && ['JPN','KOR','TWN'].includes(m.key)) continue;
+        const map = m.key === 'CHN_custom' ? customByYear : BY_YEAR[m.key];
+        const pk = m.key.startsWith('CHN') ? PEAKS.CHN : PEAKS[m.key];
+        const yr = popMode === 'peak_align' ? (pk[0] + xVal) : xVal;
+        if (yr < 2025 && ['CHN_high','CHN_low','CHN_un_wpp','CHN_custom'].includes(m.key) && popMode !== 'peak_align') continue;
+        const r = map[yr];
+        if (!r) continue;
+        const absStr = r.pop_m >= 100 ? `${(r.pop_m/100).toFixed(2)}亿` : `${(r.pop_m*100).toFixed(0)}万`;
+        const idxStr = (r.pop_m / pk[1] * 100).toFixed(1);
+        rowsHtml += `<div class="tt-row"><span class="tt-lbl"><i class="tt-dot" style="background:${m.color}"></i>${m.label.split(' ')[0]}${popMode==='peak_align'?`(${yr})`:''}</span><span class="tt-val">${absStr} (${idxStr}%)</span></div>`;
+      }
+      const headLeft = popMode === 'peak_align' ? `达峰年 ${xVal>=0?'+'+xVal:xVal} 年` : `${xVal} 年 ${xVal <= 2025 ? '(实测)' : '(预估)'}`;
+      tt.innerHTML = `<div class="tt-head"><span>${headLeft}</span><span>总人口 (占峰值%)</span></div>${rowsHtml}`;
+    }
+
+    tt.style.display = 'block';
+    const leftPos = (mx + 260 < rect.width) ? (mx + 16) : (mx - 252);
+    tt.style.left = Math.max(8, leftPos) + 'px';
+    tt.style.top = Math.max(12, Math.min(rect.height - tt.offsetHeight - 12, my - 20)) + 'px';
+  });
+
+  canvas.addEventListener('mouseleave', () => {
+    tt.style.display = 'none';
+    isPop ? drawPop(null) : drawCBR(null);
+  });
+}
+
+// ============================================================================
+// Sandbox & Milestone Table Updates
+// ============================================================================
+function onSandboxChange() {
+  const tfr = parseFloat(document.getElementById('slTfr').value);
+  const infl = parseInt(document.getElementById('slYear').value, 10);
+  const mac = parseFloat(document.getElementById('slMac').value);
+  const mig = parseInt(document.getElementById('slMig').value, 10);
+
+  document.getElementById('valTfr').textContent = `${tfr.toFixed(2)} 子/妇女`;
+  document.getElementById('valYear').textContent = `${infl} 年`;
+  document.getElementById('valMac').textContent = `+${mac.toFixed(1)} 岁 (至${(29.6+mac).toFixed(1)}岁)`;
+  document.getElementById('valMig').textContent = `${mig >= 0 ? '+' : ''}${mig} 万人/年`;
+
+  customSeries = runCustomSimulation(tfr, infl, mac, mig);
+  customByYear = {};
+  for (const r of customSeries) customByYear[r.year] = r;
+
+  const r35 = customByYear[2035], r50 = customByYear[2050], r100 = customByYear[2100];
+  document.getElementById('sim2035Pop').textContent = `${(r35.pop_m/100).toFixed(2)} 亿`;
+  document.getElementById('sim2035Sub').textContent = `出生率 ${r35.cbr.toFixed(2)}‰ (${Math.round(r35.births_m*100)}万)`;
+  document.getElementById('sim2050Pop').textContent = `${(r50.pop_m/100).toFixed(2)} 亿`;
+  document.getElementById('sim2050Sub').textContent = `出生率 ${r50.cbr.toFixed(2)}‰ (${Math.round(r50.births_m*100)}万)`;
+  document.getElementById('sim2100Pop').textContent = `${(r100.pop_m/100).toFixed(2)} 亿`;
+  document.getElementById('sim2100Sub').textContent = `峰值留存率 ${(r100.pop_m/1412.6*100).toFixed(1)}% | CBR ${r100.cbr.toFixed(2)}‰`;
+
+  let sub1B = '本世纪未跌破';
+  for (let y = 2026; y <= 2100; y++) {
+    if (customByYear[y].pop_m < 1000.0) { sub1B = `${y} 年`; break; }
+  }
+  document.getElementById('simSub1B').textContent = sub1B;
+  document.getElementById('sim65Pct').textContent = `2100 年 65岁+ 老龄化率 ${r100.share_65.toFixed(1)}%`;
+
+  const diffBase = ((r100.pop_m - BY_YEAR.CHN_baseline[2100].pop_m) / 100).toFixed(2);
+  let msg = `相较本文基准情景（2100年 5.55亿），当前设定在 2100 年人口差值为 ${diffBase >= 0 ? '+'+diffBase : diffBase} 亿人。`;
+  if (tfr >= 2.0) {
+    msg += ' 注意“人口负惯性”效应：即便 TFR 逐步重回 2.1 更替水平，因前期育龄母体已缩水且婴儿潮老龄死亡洪峰不可逆，总人口仍会先下滑至本世纪七八十年代才企稳！';
+  } else if (tfr <= 0.82) {
+    msg += ' 在韩台超低生育锁定区间下，每代新生队列以 ~65% 速率递减，2060 年后老龄抚养比将突破临界点。';
+  }
+  document.getElementById('simInsight').textContent = msg;
+
+  buildLegends();
+  drawCBR();
+  drawPop();
+}
+
+function applyPreset(tfr, yr, mac, mig) {
+  document.getElementById('slTfr').value = tfr;
+  document.getElementById('slYear').value = yr;
+  document.getElementById('slMac').value = mac;
+  document.getElementById('slMig').value = mig;
+  document.getElementById('toggleCustom').checked = true;
+  onSandboxChange();
+}
+
+function populateTable() {
+  const tbody = document.querySelector('#milestoneTable tbody');
+  const yrs = [1980, 1990, 2000, 2010, 2020, 2025, 2030, 2035, 2040, 2050, 2060, 2075, 2100];
+  tbody.innerHTML = yrs.map(y => {
+    const b = BY_YEAR.CHN_baseline[y];
+    const hi = BY_YEAR.CHN_high[y], lo = BY_YEAR.CHN_low[y];
+    const jp = BY_YEAR.JPN[y], kr = BY_YEAR.KOR[y], tw = BY_YEAR.TWN[y];
+    const hiLo = y <= 2025 ? '历史实测值' : `${(hi.pop_m/100).toFixed(2)}亿 / ${(lo.pop_m/100).toFixed(2)}亿`;
+    return `<tr class="${y===2025?'curr-row':''}">
+      <td>${y}${y===2025?' (最新实测)':(y>2025?' (预估)':'')}</td>
+      <td>${(b.pop_m/100).toFixed(2)} 亿</td>
+      <td>${b.cbr.toFixed(2)}‰ / ${b.cdr.toFixed(2)}‰</td>
+      <td>${Math.round(b.births_m*100).toLocaleString()} 万</td>
+      <td>${hiLo}</td>
+      <td>${(jp.pop_m/100).toFixed(3)}亿 (${jp.cbr.toFixed(1)}‰)</td>
+      <td>${Math.round(kr.pop_m*100).toLocaleString()}万 (${kr.cbr.toFixed(1)}‰)</td>
+      <td>${Math.round(tw.pop_m*100).toLocaleString()}万 (${tw.cbr.toFixed(2)}‰)</td>
+    </tr>`;
+  }).join('');
+}
+
+function downloadCanvas(id, filename) {
+  const c = document.getElementById(id);
+  const a = document.createElement('a');
+  a.download = filename;
+  a.href = c.toDataURL('image/png');
+  a.click();
+}
+
+// Mode switchers
+document.getElementById('cbrModeGroup').addEventListener('click', e => {
+  const btn = e.target.closest('.seg-btn');
+  if (!btn) return;
+  document.querySelectorAll('#cbrModeGroup .seg-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  cbrMode = btn.dataset.mode;
+  drawCBR();
+});
+
+document.getElementById('popModeGroup').addEventListener('click', e => {
+  const btn = e.target.closest('.seg-btn');
+  if (!btn) return;
+  document.querySelectorAll('#popModeGroup .seg-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  popMode = btn.dataset.mode;
+  drawPop();
+});
+
+window.addEventListener('resize', () => { drawCBR(); drawPop(); });
+
+// Init
+populateTable();
+attachHover('chartCBR', 'ttCBR', false);
+attachHover('chartPop', 'ttPop', true);
+onSandboxChange();
+</script>
+</body>
+</html>

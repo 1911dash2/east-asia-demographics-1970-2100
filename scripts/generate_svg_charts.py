@@ -1,0 +1,530 @@
+#!/usr/bin/env python3
+"""
+Zero-dependency publication-grade SVG chart generator for East Asia Demographics (1970-2100).
+Generates:
+  1. chart1_crude_birth_rate_1970_2100.svg
+  2. chart2_total_population_1970_2100.svg
+"""
+
+import html
+import json
+import math
+import os
+from pathlib import Path
+
+ROOT_DIR = Path(__file__).resolve().parents[1]
+DATA_PATH = str(ROOT_DIR / "data" / "east_asia_demographics_1970_2100.json")
+OUT_DIR = str(ROOT_DIR / "charts")
+os.makedirs(OUT_DIR, exist_ok=True)
+
+with open(DATA_PATH, "r", encoding="utf-8") as f:
+    D = json.load(f)
+
+S = D["series"]
+PEAKS = D["meta"]["peaks"]
+YEARS = [r["year"] for r in S["CHN_baseline"]]
+
+FONT_STACK = "'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, sans-serif"
+
+C = {
+    "chn": "#C81D25",
+    "chn_hi": "#E06D53",
+    "chn_lo": "#7A1C24",
+    "chn_un": "#8B6B3E",
+    "jpn": "#1D5B9B",
+    "kor": "#008B74",
+    "twn": "#D97706",
+    "cdr": "#64748B",
+    "bg": "#F8FAFC",
+    "card": "#FFFFFF",
+    "grid": "#E2E8F0",
+    "axis": "#94A3B8",
+    "text": "#0F172A",
+    "sub": "#475569",
+    "muted": "#64748B",
+}
+
+def esc(s):
+    return html.escape(str(s))
+
+class Panel:
+    def __init__(self, x, y, w, h, x0, x1, y0, y1, log_y=False):
+        self.x, self.y, self.w, self.h = x, y, w, h
+        self.x0, self.x1 = x0, x1
+        self.y0, self.y1 = y0, y1
+        self.log_y = log_y
+
+    def px(self, val):
+        return self.x + (val - self.x0) / (self.x1 - self.x0) * self.w
+
+    def py(self, val):
+        if self.log_y:
+            lv = math.log10(max(val, 1e-6))
+            l0, l1 = math.log10(self.y0), math.log10(self.y1)
+            return self.y + self.h - (lv - l0) / (l1 - l0) * self.h
+        return self.y + self.h - (val - self.y0) / (self.y1 - self.y0) * self.h
+
+    def polyline(self, xs, ys, color, width=2.2, dash=None, opacity=1.0):
+        pts = " ".join(f"{self.px(xv):.2f},{self.py(yv):.2f}" for xv, yv in zip(xs, ys))
+        da = f' stroke-dasharray="{dash}"' if dash else ""
+        op = f' stroke-opacity="{opacity}"' if opacity < 1.0 else ""
+        return f'<polyline fill="none" stroke="{color}" stroke-width="{width}" stroke-linecap="round" stroke-linejoin="round"{da}{op} points="{pts}"/>'
+
+    def band(self, xs, y_lo, y_hi, color, opacity=0.14):
+        pts_top = [f"{self.px(xv):.2f},{self.py(yv):.2f}" for xv, yv in zip(xs, y_hi)]
+        pts_bot = [f"{self.px(xv):.2f},{self.py(yv):.2f}" for xv, yv in reversed(list(zip(xs, y_lo)))]
+        pts = " ".join(pts_top + pts_bot)
+        return f'<polygon fill="{color}" fill-opacity="{opacity}" stroke="none" points="{pts}"/>'
+
+
+def draw_frame(el, p, title, subtitle, x_ticks, y_ticks, x_label, y_label, forecast_x=2025):
+    # Card background
+    el.append(f'<rect x="{p.x - 58}" y="{p.y - 52}" width="{p.w + 150}" height="{p.h + 98}" rx="10" fill="{C["card"]}" stroke="#E2E8F0" stroke-width="1"/>')
+    # Plot area background
+    el.append(f'<rect x="{p.x}" y="{p.y}" width="{p.w}" height="{p.h}" fill="#FFFFFF"/>')
+    # Shaded forecast zone
+    if forecast_x is not None and p.x0 < forecast_x < p.x1:
+        fx = p.px(forecast_x)
+        el.append(f'<rect x="{fx:.2f}" y="{p.y}" width="{p.x + p.w - fx:.2f}" height="{p.h}" fill="#F1F5F9" fill-opacity="0.72"/>')
+    # Titles
+    el.append(f'<text x="{p.x - 42}" y="{p.y - 28}" font-size="14.5" font-weight="700" fill="{C["text"]}">{esc(title)}</text>')
+    if subtitle:
+        el.append(f'<text x="{p.x - 42}" y="{p.y - 10}" font-size="11.2" fill="{C["sub"]}">{esc(subtitle)}</text>')
+    # Horizontal grid & Y ticks
+    for yt, ylbl in y_ticks:
+        yy = p.py(yt)
+        if p.y - 1 <= yy <= p.y + p.h + 1:
+            el.append(f'<line x1="{p.x}" y1="{yy:.2f}" x2="{p.x + p.w}" y2="{yy:.2f}" stroke="{C["grid"]}" stroke-width="1"/>')
+            el.append(f'<text x="{p.x - 8}" y="{yy + 4:.2f}" text-anchor="end" font-size="11" fill="{C["sub"]}">{esc(ylbl)}</text>')
+    # Vertical grid & X ticks
+    for xt, xlbl in x_ticks:
+        xx = p.px(xt)
+        if p.x - 1 <= xx <= p.x + p.w + 1:
+            el.append(f'<line x1="{xx:.2f}" y1="{p.y}" x2="{xx:.2f}" y2="{p.y + p.h}" stroke="{C["grid"]}" stroke-width="0.8" stroke-dasharray="2,3"/>')
+            el.append(f'<line x1="{xx:.2f}" y1="{p.y + p.h}" x2="{xx:.2f}" y2="{p.y + p.h + 5}" stroke="{C["axis"]}" stroke-width="1"/>')
+            el.append(f'<text x="{xx:.2f}" y="{p.y + p.h + 19}" text-anchor="middle" font-size="11" fill="{C["sub"]}">{esc(xlbl)}</text>')
+    # Forecast divider line
+    if forecast_x is not None and p.x0 < forecast_x < p.x1:
+        fx = p.px(forecast_x)
+        el.append(f'<line x1="{fx:.2f}" y1="{p.y}" x2="{fx:.2f}" y2="{p.y + p.h}" stroke="#64748B" stroke-width="1.2" stroke-dasharray="5,4"/>')
+    # Axes border
+    el.append(f'<line x1="{p.x}" y1="{p.y}" x2="{p.x}" y2="{p.y + p.h}" stroke="{C["axis"]}" stroke-width="1.2"/>')
+    el.append(f'<line x1="{p.x}" y1="{p.y + p.h}" x2="{p.x + p.w}" y2="{p.y + p.h}" stroke="{C["axis"]}" stroke-width="1.2"/>')
+    # Axis labels
+    if x_label:
+        el.append(f'<text x="{p.x + p.w / 2:.2f}" y="{p.y + p.h + 37}" text-anchor="middle" font-size="11.5" font-weight="600" fill="{C["sub"]}">{esc(x_label)}</text>')
+    if y_label:
+        cx, cy = p.x - 55, p.y + p.h / 2
+        el.append(f'<text x="{cx:.2f}" y="{cy:.2f}" text-anchor="middle" font-size="11.5" font-weight="600" fill="{C["sub"]}" transform="rotate(-90 {cx:.2f} {cy:.2f})">{esc(y_label)}</text>')
+
+
+def callout(el, p, xv, yv, dx, dy, lines, color="#0F172A", dot=True):
+    x1, y1 = p.px(xv), p.py(yv)
+    x2, y2 = x1 + dx, y1 + dy
+    el.append(f'<line x1="{x2:.1f}" y1="{y2:.1f}" x2="{x1:.1f}" y2="{y1:.1f}" stroke="{color}" stroke-width="1.1" stroke-opacity="0.85"/>')
+    if dot:
+        el.append(f'<circle cx="{x1:.1f}" cy="{y1:.1f}" r="3.4" fill="{color}" stroke="#FFFFFF" stroke-width="1.2"/>')
+    anchor = "start" if dx >= 0 else "end"
+    tx = x2 + (4 if dx >= 0 else -4)
+    for i, ln in enumerate(lines):
+        fw = "700" if i == 0 else "500"
+        el.append(f'<text x="{tx:.1f}" y="{y2 + i * 14 - 2:.1f}" text-anchor="{anchor}" font-size="10.8" font-weight="{fw}" fill="{color}">{esc(ln)}</text>')
+
+
+def place_right_labels(el, p, items, min_gap=13.5):
+    """Render right-margin labels [(val, text, color), ...] with automatic vertical anti-collision."""
+    pts = sorted([{"y": p.py(val), "txt": txt, "col": col} for val, txt, col in items], key=lambda d: d["y"])
+    for i in range(1, len(pts)):
+        if pts[i]["y"] - pts[i - 1]["y"] < min_gap:
+            pts[i]["y"] = pts[i - 1]["y"] + min_gap
+    # Pull back up if bottom overflowed slightly
+    if pts and pts[-1]["y"] > p.y + p.h + 4:
+        shift = pts[-1]["y"] - (p.y + p.h + 4)
+        for d in pts:
+            d["y"] -= shift
+    for d in pts:
+        el.append(f'<text x="{p.x + p.w + 7:.1f}" y="{d["y"] + 3.8:.1f}" font-size="10.2" font-weight="700" fill="{d["col"]}">{esc(d["txt"])}</text>')
+
+
+def series_slice(key, field, y_min=1970, y_max=2100):
+    xs, ys = [], []
+    for r in S[key]:
+        if y_min <= r["year"] <= y_max:
+            xs.append(r["year"])
+            ys.append(r[field])
+    return xs, ys
+
+
+def build_chart1():
+    W, H = 1520, 920
+    el = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" style="width:100%;height:auto;max-width:{W}px;display:block;margin:0 auto;" font-family="{FONT_STACK}">',
+        f'<rect width="{W}" height="{H}" fill="{C["bg"]}"/>',
+        # Header
+        f'<text x="36" y="40" font-size="22" font-weight="800" fill="{C["text"]}">中国与日韩台人口出生率历史轨迹及多情景预估曲线（1970–2100）</text>',
+        f'<text x="36" y="64" font-size="13" fill="{C["sub"]}">坐标设置原理：粗出生率（CBR，‰，每千年中人口活产数）已剔除总人口量级差异，四地天然具备同量纲可比性；采用 0‰ 绝对零基线线性纵轴，真实反映出生密度衰减幅度。</text>',
+    ]
+
+    # Top legend bar (all 8 items fit cleanly across 1520px)
+    leg_items = [
+        (C["chn"], "solid", "中国基准(TFR→1.08)"),
+        (C["chn_hi"], "dash", "中国乐观(1.35)"),
+        (C["chn_lo"], "dot", "中国悲观(0.75)"),
+        (C["chn_un"], "dash", "联合国WPP 2024"),
+        (C["jpn"], "solid", "日本(MHLW/IPSS)"),
+        (C["kor"], "solid", "韩国(KOSTAT)"),
+        (C["twn"], "solid", "中国台湾(国发会2026)"),
+        (C["cdr"], "dot", "中国粗死亡率CDR"),
+    ]
+    lx = 36
+    for col, st, txt in leg_items:
+        dsh = ' stroke-dasharray="6,4"' if st == "dash" else (' stroke-dasharray="2,3"' if st == "dot" else "")
+        el.append(f'<line x1="{lx}" y1="84" x2="{lx+22}" y2="84" stroke="{col}" stroke-width="2.6"{dsh}/>')
+        el.append(f'<text x="{lx+27}" y="88" font-size="11.2" font-weight="600" fill="{C["text"]}">{esc(txt)}</text>')
+        lx += 182
+
+    # Panel A (Left Full Height): 1970 - 2100 CBR (0 - 36‰)
+    pa = Panel(92, 152, 725, 675, 1970, 2100, 0, 36)
+    draw_frame(
+        el, pa,
+        "A. 东亚四地粗出生率同图全景对比（1970–2100，统一千分比零基线）",
+        "实线为 1970–2025 官方历史实测，虚线及阴影扇区为 2026–2100 队列要素法推演",
+        [(y, str(y)) for y in range(1970, 2101, 15)] + [(2100, "2100")],
+        [(v, f"{v}‰") for v in range(0, 37, 5)],
+        "日历年份（1970–2100，2025 为实测/预估分界线）",
+        "人口粗出生率 CBR（‰，每千年中人口年活产数）",
+        forecast_x=2025,
+    )
+    el.append(f'<text x="{pa.px(2025) + 8:.1f}" y="{pa.y + 18}" font-size="11" font-weight="700" fill="#475569">2025 实测截止 → 预估区间</text>')
+
+    # Stationary replacement CBR band (~12.0-12.6‰)
+    ry1, ry2 = pa.py(12.6), pa.py(11.8)
+    el.append(f'<rect x="{pa.x}" y="{ry1:.1f}" width="{pa.w}" height="{ry2 - ry1:.1f}" fill="#DCFCE7" fill-opacity="0.78"/>')
+    el.append(f'<text x="{pa.px(2027):.1f}" y="{ry1 - 5:.1f}" font-size="10.2" font-weight="600" fill="#166534">稳态更替隐含出生率平衡带 (~12.2‰，预期寿命82岁下维持零增长)</text>')
+
+    # Uncertainty fan for China
+    xp, y_lo = series_slice("CHN_low", "cbr", 2025, 2100)
+    _, y_hi = series_slice("CHN_high", "cbr", 2025, 2100)
+    el.append(pa.band(xp, y_lo, y_hi, C["chn"], 0.14))
+
+    # China CDR reference (2012-2075)
+    x_cdr, y_cdr = series_slice("CHN_baseline", "cdr", 2012, 2075)
+    el.append(pa.polyline(x_cdr, y_cdr, C["cdr"], 1.6, "3,3", 0.85))
+
+    # Peers
+    for key, col in [("JPN", C["jpn"]), ("KOR", C["kor"]), ("TWN", C["twn"])]:
+        xh, yh = series_slice(key, "cbr", 1970, 2025)
+        xp2, yp2 = series_slice(key, "cbr", 2025, 2100)
+        el.append(pa.polyline(xh, yh, col, 2.2))
+        el.append(pa.polyline(xp2, yp2, col, 2.0, "6,4"))
+
+    # China scenarios
+    xh, yh = series_slice("CHN_baseline", "cbr", 1970, 2025)
+    xp2, yp_base = series_slice("CHN_baseline", "cbr", 2025, 2100)
+    _, yp_un = series_slice("CHN_un_wpp", "cbr", 2025, 2100)
+    el.append(pa.polyline(xh, yh, C["chn"], 3.1))
+    el.append(pa.polyline(xp2, yp_base, C["chn"], 3.0))
+    el.append(pa.polyline(xp2, y_hi, C["chn_hi"], 1.8, "7,4"))
+    el.append(pa.polyline(xp2, y_lo, C["chn_lo"], 1.8, "2,3"))
+    el.append(pa.polyline(xp2, yp_un, C["chn_un"], 1.6, "5,4", 0.85))
+
+    # Callouts on Panel A (placed in clean whitespace zones)
+    callout(el, pa, 1987, 23.33, 24, -30, ["1987 第三次婴儿潮峰值", "23.33‰ (出生 2,529 万)"], C["chn"])
+    callout(el, pa, 2016, 13.57, 20, -68, ["2016 全面二孩脉冲", "13.57‰ (1,883 万)"], C["chn"])
+    callout(el, pa, 2022, 6.77, -36, 46, ["2022 生死交叉拐点", "出生率跌破死亡率 (负增长开启)"], "#334155")
+    callout(el, pa, 2025, 5.63, 26, -64, ["2025 最新公报: 5.63‰", "792万人 (首破800万关口)"], C["chn"])
+    callout(el, pa, 2068, 17.55, -24, -42, ["1962–73 婴儿潮高龄谢幕", "中国粗死亡率升至 17–19‰"], C["cdr"])
+
+    # Panel B (Top Right): Zoomed 2010 - 2100 (0 - 15‰)
+    pb = Panel(955, 152, 455, 285, 2010, 2100, 0, 15)
+    draw_frame(
+        el, pb,
+        "B. 超低出生率时代放大检视（2010–2100，0–15‰）",
+        "清晰呈现 2040 二孩队列回声微平台与 2055 二次母体断崖",
+        [(y, str(y)) for y in [2010, 2025, 2040, 2055, 2070, 2085, 2100]],
+        [(v, f"{v}‰") for v in [0, 3, 6, 9, 12, 15]],
+        "",
+        "粗出生率 CBR（‰）",
+        forecast_x=2025,
+    )
+    xp_z, ylo_z = series_slice("CHN_low", "cbr", 2025, 2100)
+    _, yhi_z = series_slice("CHN_high", "cbr", 2025, 2100)
+    el.append(pb.band(xp_z, ylo_z, yhi_z, C["chn"], 0.14))
+    for key, col in [("JPN", C["jpn"]), ("KOR", C["kor"]), ("TWN", C["twn"])]:
+        xh2, yh2 = series_slice(key, "cbr", 2010, 2025)
+        xp3, yp3 = series_slice(key, "cbr", 2025, 2100)
+        el.append(pb.polyline(xh2, yh2, col, 2.0))
+        el.append(pb.polyline(xp3, yp3, col, 1.9, "6,4"))
+    xh2, yh2 = series_slice("CHN_baseline", "cbr", 2010, 2025)
+    xp3, ypb3 = series_slice("CHN_baseline", "cbr", 2025, 2100)
+    el.append(pb.polyline(xh2, yh2, C["chn"], 2.8))
+    el.append(pb.polyline(xp3, ypb3, C["chn"], 2.7))
+    el.append(pb.polyline(xp3, yhi_z, C["chn_hi"], 1.6, "6,4"))
+    el.append(pb.polyline(xp3, ylo_z, C["chn_lo"], 1.6, "2,3"))
+
+    callout(el, pb, 2044, 5.20, 14, -84, ["① 2040–45 回声微平台 (~5.2‰)", "2011–17 二孩女婴进入主育龄"], C["chn"])
+    callout(el, pb, 2063, 2.90, -14, 38, ["② 2055–65 二次母体断崖 (~2.9‰)", "2018后少子队列接棒"], C["chn_lo"])
+
+    # Right-margin direct labels at 2100 for Panel B
+    place_right_labels(el, pb, [
+        (5.45, "日本 5.5‰", C["jpn"]),
+        (3.90, "韩国 3.9‰", C["kor"]),
+        (3.87, "中(乐观) 3.9‰", C["chn_hi"]),
+        (2.95, "台湾 3.0‰", C["twn"]),
+        (2.47, "中(基准) 2.5‰", C["chn"]),
+        (1.17, "中(悲观) 1.2‰", C["chn_lo"]),
+    ], min_gap=13.5)
+
+    # Panel C (Bottom Right): TFR Comparison (1990 - 2100, 0 - 2.5)
+    pc = Panel(955, 542, 455, 285, 1990, 2100, 0, 2.5)
+    draw_frame(
+        el, pc,
+        "C. 底层生育意愿与政策弹性：总和生育率 TFR（1990–2100）",
+        "对比更替水平 (2.1) 与东亚超低生育陷阱线 (1.0)",
+        [(y, str(y)) for y in [1990, 2005, 2025, 2045, 2065, 2085, 2100]],
+        [(v, f"{v:.1f}") for v in [0.0, 0.5, 1.0, 1.5, 2.0, 2.5]],
+        "年份（1990–2100）",
+        "总和生育率 TFR（子/妇女）",
+        forecast_x=2025,
+    )
+    # 2.1 replacement & 1.0 ultra-low lines
+    el.append(f'<line x1="{pc.x}" y1="{pc.py(2.1):.1f}" x2="{pc.x + pc.w}" y2="{pc.py(2.1):.1f}" stroke="#16A34A" stroke-width="1.2" stroke-dasharray="5,4"/>')
+    el.append(f'<text x="{pc.x + 6}" y="{pc.py(2.1) - 5:.1f}" font-size="10.2" font-weight="700" fill="#15803D">世代更替水平 TFR = 2.10</text>')
+    el.append(f'<line x1="{pc.x}" y1="{pc.py(1.0):.1f}" x2="{pc.x + pc.w}" y2="{pc.py(1.0):.1f}" stroke="#DC2626" stroke-width="1.0" stroke-dasharray="2,3"/>')
+
+    xp_t, tlo = series_slice("CHN_low", "tfr", 2025, 2100)
+    _, thi = series_slice("CHN_high", "tfr", 2025, 2100)
+    el.append(pc.band(xp_t, tlo, thi, C["chn"], 0.13))
+    for key, col in [("JPN", C["jpn"]), ("KOR", C["kor"]), ("TWN", C["twn"])]:
+        xh3, yh3 = series_slice(key, "tfr", 1990, 2025)
+        xp4, yp4 = series_slice(key, "tfr", 2025, 2100)
+        el.append(pc.polyline(xh3, yh3, col, 2.0))
+        el.append(pc.polyline(xp4, yp4, col, 1.9, "6,4"))
+    xh3, yh3 = series_slice("CHN_baseline", "tfr", 1990, 2025)
+    xp4, ypb4 = series_slice("CHN_baseline", "tfr", 2025, 2100)
+    el.append(pc.polyline(xh3, yh3, C["chn"], 2.7))
+    el.append(pc.polyline(xp4, ypb4, C["chn"], 2.6))
+    el.append(pc.polyline(xp4, thi, C["chn_hi"], 1.6, "6,4"))
+    el.append(pc.polyline(xp4, tlo, C["chn_lo"], 1.6, "2,3"))
+
+    callout(el, pc, 2025, 0.70, -18, 38, ["2025 四地实测 TFR", "日1.14 / 中0.98 / 韩0.80 / 台0.70"], "#1E293B")
+
+    c_labels = [
+        (1.35, "中(乐观) 1.35", C["chn_hi"], -4),
+        (1.30, "日本 1.30", C["jpn"], 7),
+        (1.08, "中/韩 1.08", C["chn"], 0),
+        (0.85, "台湾 0.85", C["twn"], 0),
+        (0.75, "中(悲观) 0.75", C["chn_lo"], 4),
+    ]
+    for val, txt, col, dy in c_labels:
+        el.append(f'<text x="{pc.x + pc.w + 6}" y="{pc.py(val) + dy + 4:.1f}" font-size="10.2" font-weight="700" fill="{col}">{esc(txt)}</text>')
+
+    # Footer
+    el.append(f'<text x="36" y="892" font-size="11" fill="{C["muted"]}">数据来源：中国国家统计局(至2025公报)、日本厚劳省/IPSS(2023推计)、韩国统计厅KOSTAT(2025终值及2072推计)、台湾内政部/国发会(2026.08最新推估)、联合国WPP 2024。单岁组分性别队列要素法推演。</text>')
+    el.append(f'<text x="36" y="910" font-size="11" fill="{C["muted"]}">核心洞察：出生率(‰)受“TFR × 育龄女性占比”双重支配——即便中国基准 TFR 在2045年后温和修复至 1.08，受老龄人口分母膨胀与2018年后少子队列接棒影响，粗出生率仍将在2055年前后下探至 ~2.9‰。</text>')
+    el.append("</svg>")
+
+    out_p = os.path.join(OUT_DIR, "chart1_crude_birth_rate_1970_2100.svg")
+    with open(out_p, "w", encoding="utf-8") as f:
+        f.write("\n".join(el))
+    return out_p
+
+
+def build_chart2():
+    W, H = 1520, 960
+    el = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" style="width:100%;height:auto;max-width:{W}px;display:block;margin:0 auto;" font-family="{FONT_STACK}">',
+        f'<rect width="{W}" height="{H}" fill="{C["bg"]}"/>',
+        f'<text x="36" y="34" font-size="22" font-weight="800" fill="{C["text"]}">中国与日韩台总人口历史及预估曲线（1970–2100）：跨 60 倍体量的科学坐标体系</text>',
+        f'<text x="36" y="55" font-size="12.4" fill="{C["sub"]}">为什么总人口同图必须讲究坐标设计？中国峰值（14.13亿）是台湾（2,360万）的 60 倍、韩国的 27 倍：若用普通线性人数共轴，日韩台会被压成底边直线；若用双 Y 轴则会伪造斜率与交叉。</text>',
+        f'<text x="36" y="72" font-size="12.4" fill="{C["sub"]}">本图采用三套严谨互补坐标：A/B【峰值人口=100 归一化零基线】对比收缩比例与相位；C【Log10 对数坐标】同图呈现真实体量且斜率严格等于年化增速；D【0–16亿零基线】呈现中国绝对总量。</text>',
+    ]
+
+    leg2 = [
+        (C["chn"], "solid", "中国基准(14.13亿→5.55亿)"),
+        (C["chn_hi"], "dash", "中国乐观(→6.58亿)"),
+        (C["chn_lo"], "dot", "中国悲观(→4.62亿)"),
+        (C["chn_un"], "dash", "联合国WPP 2024"),
+        (C["jpn"], "solid", "日本(1.28亿→6,520万)"),
+        (C["kor"], "solid", "韩国(5,184万→2,280万)"),
+        (C["twn"], "solid", "中国台湾(2,360万→735万)"),
+    ]
+    lx2 = 36
+    for col, st, txt in leg2:
+        dsh = ' stroke-dasharray="6,4"' if st == "dash" else (' stroke-dasharray="2,3"' if st == "dot" else "")
+        el.append(f'<line x1="{lx2}" y1="86" x2="{lx2+20}" y2="86" stroke="{col}" stroke-width="2.6"{dsh}/>')
+        el.append(f'<text x="{lx2+25}" y="90" font-size="11.0" font-weight="600" fill="{C["text"]}">{esc(txt)}</text>')
+        lx2 += 206
+
+    p_chn = PEAKS["CHN"][1]
+    p_jpn = PEAKS["JPN"][1]
+    p_kor = PEAKS["KOR"][1]
+    p_twn = PEAKS["TWN"][1]
+
+    # --- Panel A (Top Left): Peak = 100 Normalized Index (Calendar Year 1970-2100) ---
+    p2a = Panel(92, 150, 560, 315, 1970, 2100, 0, 112)
+    draw_frame(
+        el, p2a,
+        "A. 同图相对坐标：峰值人口 = 100 归一化指数（日历年对齐）",
+        "以各自历史最高人口为 100，Y 轴从 0 起步（50 即严格代表人口规模腰斩）",
+        [(y, str(y)) for y in [1970, 1990, 2010, 2025, 2050, 2075, 2100]],
+        [(v, f"{v}") for v in [0, 25, 50, 75, 100]],
+        "年份（1970–2100）",
+        "峰值归一化指数（Peak = 100）",
+        forecast_x=2025,
+    )
+    # Reference lines 100 and 50
+    el.append(f'<line x1="{p2a.x}" y1="{p2a.py(100):.1f}" x2="{p2a.x + p2a.w}" y2="{p2a.py(100):.1f}" stroke="#64748B" stroke-width="1" stroke-dasharray="3,3"/>')
+    el.append(f'<line x1="{p2a.x}" y1="{p2a.py(50):.1f}" x2="{p2a.x + p2a.w}" y2="{p2a.py(50):.1f}" stroke="#EF4444" stroke-width="1.1" stroke-dasharray="5,4"/>')
+    el.append(f'<text x="{p2a.x + 8}" y="{p2a.py(50) - 5:.1f}" font-size="10.2" font-weight="600" fill="#B91C1C">50 = 峰值人口腰斩线</text>')
+
+    xp, plo = series_slice("CHN_low", "pop_m", 2025, 2100)
+    _, phi = series_slice("CHN_high", "pop_m", 2025, 2100)
+    el.append(p2a.band(xp, [v / p_chn * 100 for v in plo], [v / p_chn * 100 for v in phi], C["chn"], 0.14))
+
+    for key, pk, col in [("JPN", p_jpn, C["jpn"]), ("KOR", p_kor, C["kor"]), ("TWN", p_twn, C["twn"])]:
+        xh, yh = series_slice(key, "pop_m", 1970, 2025)
+        xp2, yp2 = series_slice(key, "pop_m", 2025, 2100)
+        el.append(p2a.polyline(xh, [v / pk * 100 for v in yh], col, 2.2))
+        el.append(p2a.polyline(xp2, [v / pk * 100 for v in yp2], col, 2.0, "6,4"))
+
+    xh, yh = series_slice("CHN_baseline", "pop_m", 1970, 2025)
+    xp2, ypb = series_slice("CHN_baseline", "pop_m", 2025, 2100)
+    _, ypun = series_slice("CHN_un_wpp", "pop_m", 2025, 2100)
+    el.append(p2a.polyline(xh, [v / p_chn * 100 for v in yh], C["chn"], 2.9))
+    el.append(p2a.polyline(xp2, [v / p_chn * 100 for v in ypb], C["chn"], 2.8))
+    el.append(p2a.polyline(xp2, [v / p_chn * 100 for v in ypun], C["chn_un"], 1.5, "5,4"))
+
+    # Peak dots
+    for pyear, col in [(2010, C["jpn"]), (2019, C["twn"]), (2020, C["kor"]), (2021, C["chn"])]:
+        el.append(f'<circle cx="{p2a.px(pyear):.1f}" cy="{p2a.py(100):.1f}" r="3.8" fill="{col}" stroke="#FFF" stroke-width="1.2"/>')
+
+    place_right_labels(el, p2a, [
+        (65.20 / p_jpn * 100, "日本 50.9", C["jpn"]),
+        (22.80 / p_kor * 100, "韩国 44.0", C["kor"]),
+        (610.26 / p_chn * 100, "中(UN) 43.2", C["chn_un"]),
+        (554.91 / p_chn * 100, "中(基准) 39.3", C["chn"]),
+        (7.35 / p_twn * 100, "台湾 31.1", C["twn"]),
+    ], min_gap=13.5)
+
+    # --- Panel B (Bottom Left): Peak-Year Aligned (t - t_peak: -35 to +80) ---
+    p2b = Panel(92, 575, 560, 305, -35, 80, 0, 112)
+    draw_frame(
+        el, p2b,
+        "B. 转型阶段对齐坐标：按各自人口达峰年平移对齐（t - t_peak）",
+        "日本已走过达峰后 +15 年实测路径（圆点为 2025 当前位置），构成中韩台的前方参照系",
+        [(t, f"{t:+d}年" if t != 0 else "达峰年(0)") for t in [-30, -15, 0, 15, 30, 45, 60, 75]],
+        [(v, f"{v}") for v in [0, 25, 50, 75, 100]],
+        "距各自人口达峰年的年数 t - t_peak（日2010=0 / 台2019=0 / 韩2020=0 / 中2021=0）",
+        "峰值归一化指数（Peak = 100）",
+        forecast_x=None,
+    )
+    z0 = p2b.px(0)
+    el.append(f'<line x1="{z0:.1f}" y1="{p2b.y}" x2="{z0:.1f}" y2="{p2b.y + p2b.h}" stroke="#64748B" stroke-width="1.2" stroke-dasharray="5,4"/>')
+    el.append(f'<line x1="{p2b.x}" y1="{p2b.py(50):.1f}" x2="{p2b.x + p2b.w}" y2="{p2b.py(50):.1f}" stroke="#EF4444" stroke-width="1.0" stroke-dasharray="5,4"/>')
+
+    # China fan on relative time
+    rel_xp = [y - 2021 for y in xp]
+    el.append(p2b.band(rel_xp, [v / p_chn * 100 for v in plo], [v / p_chn * 100 for v in phi], C["chn"], 0.13))
+
+    for key, pk_yr, pk_v, col in [
+        ("JPN", 2010, p_jpn, C["jpn"]),
+        ("KOR", 2020, p_kor, C["kor"]),
+        ("TWN", 2019, p_twn, C["twn"]),
+        ("CHN_baseline", 2021, p_chn, C["chn"]),
+    ]:
+        xs_h, ys_h, xs_p, ys_p = [], [], [], []
+        cur_pt = None
+        for r in S[key]:
+            rt = r["year"] - pk_yr
+            iv = r["pop_m"] / pk_v * 100.0
+            if -35 <= rt <= 80:
+                if r["year"] <= 2025:
+                    xs_h.append(rt)
+                    ys_h.append(iv)
+                if r["year"] >= 2025:
+                    xs_p.append(rt)
+                    ys_p.append(iv)
+                if r["year"] == 2025:
+                    cur_pt = (rt, iv)
+        lw = 2.8 if key == "CHN_baseline" else 2.1
+        el.append(p2b.polyline(xs_h, ys_h, col, lw))
+        el.append(p2b.polyline(xs_p, ys_p, col, lw - 0.2, "6,4" if key != "CHN_baseline" else None))
+        if cur_pt:
+            el.append(f'<circle cx="{p2b.px(cur_pt[0]):.1f}" cy="{p2b.py(cur_pt[1]):.1f}" r="4.5" fill="{col}" stroke="#FFF" stroke-width="1.4"/>')
+
+    callout(el, p2b, 15, 123.37 / p_jpn * 100, 18, -28, ["日本 2025 实测点 (+15年: 96.3)", "相当于中国 2036 年的先行镜像"], C["jpn"], dot=False)
+    callout(el, p2b, 44, 65.5, -34, 48, ["达峰 +35 年后中国斜率超过日韩", "源于 1962–73 庞大婴儿潮集中谢幕"], C["chn"], dot=True)
+
+    # --- Panel C (Top Right): Log10 Absolute Scale (All 4 Regions on One Axis!) ---
+    p2c = Panel(835, 150, 555, 315, 1970, 2100, 5.0, 2000.0, log_y=True)
+    draw_frame(
+        el, p2c,
+        "C. 同图绝对坐标：Log10 对数纵轴展示四地真实人口量级",
+        "对数坐标几何性质：曲线斜率 d(ln P)/dt 严格等于年化人口增减率，兼顾量级与增速对比",
+        [(y, str(y)) for y in [1970, 1990, 2010, 2025, 2050, 2075, 2100]],
+        [(5, "500万"), (10, "1,000万"), (25, "2,500万"), (50, "5,000万"), (100, "1亿"), (250, "2.5亿"), (500, "5亿"), (1000, "10亿"), (1500, "15亿")],
+        "年份（1970–2100）",
+        "总人口绝对规模（Log10 对数刻度）",
+        forecast_x=2025,
+    )
+    el.append(p2c.band(xp, plo, phi, C["chn"], 0.15))
+    for key, col, lbl2100 in [
+        ("CHN_baseline", C["chn"], "中国基准 5.55亿"),
+        ("JPN", C["jpn"], "日本 6,520万"),
+        ("KOR", C["kor"], "韩国 2,280万"),
+        ("TWN", C["twn"], "台湾 735万"),
+    ]:
+        xh, yh = series_slice(key, "pop_m", 1970, 2025)
+        xp2, yp2 = series_slice(key, "pop_m", 2025, 2100)
+        lw = 2.8 if key == "CHN_baseline" else 2.1
+        el.append(p2c.polyline(xh, yh, col, lw))
+        el.append(p2c.polyline(xp2, yp2, col, lw - 0.1, "6,4" if key != "CHN_baseline" else None))
+        el.append(f'<text x="{p2c.x + p2c.w + 6}" y="{p2c.py(yp2[-1]) + 4:.1f}" font-size="10.2" font-weight="700" fill="{col}">{esc(lbl2100)}</text>')
+
+    # --- Panel D (Bottom Right): Mainland China Zero-Baseline Absolute Population (0-16 亿) ---
+    p2d = Panel(835, 575, 555, 305, 1970, 2100, 0, 16.0)
+    draw_frame(
+        el, p2d,
+        "D. 中国大陆总人口独立绝对坐标（0–16 亿零基线，四情景对比）",
+        "标注关键整数关口跌破时点：2021达峰(14.13亿) → 2050(12.48亿) → 2069破10亿 → 2100(5.55亿)",
+        [(y, str(y)) for y in [1970, 1990, 2010, 2025, 2050, 2075, 2100]],
+        [(v, f"{v}亿") for v in [0, 4, 8, 10, 12, 14, 16]],
+        "年份（1970–2100）",
+        "中国大陆总人口（亿人，零基线）",
+        forecast_x=2025,
+    )
+    el.append(f'<line x1="{p2d.x}" y1="{p2d.py(10.0):.1f}" x2="{p2d.x + p2d.w}" y2="{p2d.py(10.0):.1f}" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4,3"/>')
+    el.append(p2d.band(xp, [v / 100.0 for v in plo], [v / 100.0 for v in phi], C["chn"], 0.14))
+
+    xh_chn, yh_chn = series_slice("CHN_baseline", "pop_m", 1970, 2025)
+    el.append(p2d.polyline(xh_chn, [v / 100.0 for v in yh_chn], C["chn"], 2.9))
+    el.append(p2d.polyline(xp2, [v / 100.0 for v in ypb], C["chn"], 2.9))
+    el.append(p2d.polyline(xp2, [v / 100.0 for v in phi], C["chn_hi"], 1.8, "7,4"))
+    el.append(p2d.polyline(xp2, [v / 100.0 for v in ypun], C["chn_un"], 1.6, "5,4"))
+    el.append(p2d.polyline(xp2, [v / 100.0 for v in plo], C["chn_lo"], 1.8, "2,3"))
+
+    callout(el, p2d, 2021, 14.126, -24, -22, ["2021 历史峰值 14.13亿"], C["chn"])
+    callout(el, p2d, 2050, 12.483, -28, 30, ["2050 基准: 12.48亿", "(乐观12.83 / 悲观12.17亿)"], C["chn"])
+    callout(el, p2d, 2069, 9.99, -32, 28, ["2069 基准跌破 10 亿关口"], C["chn_lo"])
+
+    place_right_labels(el, p2d, [
+        (6.582, "乐观 6.58亿", C["chn_hi"]),
+        (6.103, "UN中方案 6.10亿", C["chn_un"]),
+        (5.549, "基准 5.55亿", C["chn"]),
+        (4.618, "悲观 4.62亿", C["chn_lo"]),
+    ], min_gap=13.5)
+
+    el.append(f'<text x="36" y="938" font-size="11" fill="{C["muted"]}">注：2100年总人口留存率排序：日本 50.9%（6,520万）&gt; 中国乐观 46.6%（6.58亿）&gt; 韩国 44.0%（2,280万）&gt; 中国基准 39.3%（5.55亿）&gt; 中国悲观 32.7%（4.62亿）&gt; 中国台湾 31.1%（735万）。</text>')
+    el.append("</svg>")
+
+    out_p = os.path.join(OUT_DIR, "chart2_total_population_1970_2100.svg")
+    with open(out_p, "w", encoding="utf-8") as f:
+        f.write("\n".join(el))
+    return out_p
+
+
+if __name__ == "__main__":
+    p1 = build_chart1()
+    p2 = build_chart2()
+    print("Generated SVGs:", p1, p2)
