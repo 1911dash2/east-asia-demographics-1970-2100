@@ -284,12 +284,12 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 <div class="container">
   <header>
     <div class="badge-row">
-      <span class="badge highlight">最新实测校准至 2025 年度统计公报</span>
-      <span class="badge">单岁组分性别队列要素法 (Cohort-Component, 0–100岁)</span>
+      <span class="badge highlight">V2 自下而上结构驱动模型 · 实测校准至 2025 公报</span>
+      <span class="badge">TFR = [(1−不婚率U)×已婚生育数M + 非婚生] × Tempo推迟折扣</span>
       <span class="badge">东亚参照系：日本 IPSS · 韩国 KOSTAT · 台湾国发会(2026.08) · 联合国 WPP 2024</span>
     </div>
-    <h1>东亚参照系下的人口出生率与总人口预估曲线（1970–2100）</h1>
-    <p>综合育龄妇女队列断崖、婚育推迟与终生不婚率、城镇化与教育住房成本、出生性别比失衡及 1962–1973 婴儿潮老龄死亡洪峰六大机制，以日、韩、台先行轨迹标定中国远期边界，并针对跨 60 倍人口体量设计严谨的科学坐标体系。</p>
+    <h1>东亚参照系下的人口出生率与总人口预估曲线（V2 结构驱动版，1970–2100）</h1>
+    <p>摒弃主观假定 TFR 反弹路径，改从底层婚恋与经济约束推导生育率：显式拆解<strong>女性经济独立与男性婚嫁前置成本(房价/彩礼)/离婚财产分割风险导致的双侧婚恋收缩（终身不婚率 U）</strong>、<strong>已婚平均生育数（M）</strong>、<strong>初婚初育推迟（Bongaarts-Feeney Tempo 效应）</strong>及 2025 年结婚登记反弹(+10.8%)带来的 2026 短期缓冲，并保留跨 60 倍体量的严谨坐标体系。</p>
   </header>
 
   <!-- KPI Cards (2025 Latest Actuals + 2100 Projections) -->
@@ -297,7 +297,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     <div class="kpi-card">
       <div class="kpi-title"><span>中国大陆 · 2025 最新公报</span><span>2021 达峰 14.13亿</span></div>
       <div class="kpi-main">5.63‰ <span>TFR ≈ 0.98 | 14.05亿</span></div>
-      <div class="kpi-foot">2025 出生 792 万(首破800万)，净减 339 万；基准预估 2050 年 12.48 亿，2100 年 5.55 亿(留存 39.3%)</div>
+      <div class="kpi-foot">2025 出生 792 万(离结比 ~58%)；V2 主航道(U→30%, M→1.13, TFR→0.82)预估 2050 年 12.27 亿，2100 年 4.87 亿(留存 34.5%)</div>
     </div>
     <div class="kpi-card jpn">
       <div class="kpi-title"><span>日本 · 缓坡托底上限参照</span><span>2010 达峰 1.28亿</span></div>
@@ -376,8 +376,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   <section class="section-card">
     <div class="section-head">
       <div>
-        <h2>交互式队列要素推演沙盘：动态调整中国生育与人口参数（实时叠加紫色推演线）</h2>
-        <p>在浏览器内直接运行 2025–2100 年中国 0–100 岁分性别队列模型，验证“即便生育率回升至 2.1，人口惯性仍将驱动总量继续惯性下滑数十年”。</p>
+        <h2>V2 自下而上结构推演沙盘：直接调整底层婚恋与养育参数（实时叠加紫色曲线）</h2>
+        <p>不再拍脑袋假设 TFR，而是由 <code>TFR = [(1−不婚率 U) × 已婚平均生育数 M + 非婚生] × Tempo推迟折扣</code> 实时推导出中国 2026–2100 年逐年出生与总人口曲线。</p>
       </div>
       <div class="toolbar">
         <label style="font-size:13px;font-weight:700;color:var(--custom);display:flex;align-items:center;gap:6px;cursor:pointer;">
@@ -390,55 +390,54 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       <div class="controls-box">
         <div class="ctrl-row">
           <div class="ctrl-label">
-            <span>远期稳态总和生育率目标（TFR Target）</span>
-            <span class="v" id="valTfr">1.20 子/妇女</span>
+            <span>① 远期终身不婚率目标 U（女性独立 + 男性婚嫁/离婚风险双侧退出）</span>
+            <span class="v" id="valU">30%</span>
           </div>
-          <input type="range" id="slTfr" min="0.55" max="2.15" step="0.01" value="1.20" oninput="onSandboxChange()">
+          <input type="range" id="slU" min="10" max="45" step="1" value="30" oninput="onSandboxChange()">
         </div>
         <div class="ctrl-row">
           <div class="ctrl-label">
-            <span>政策发力与生育修复半程年份（Inflection Year）</span>
-            <span class="v" id="valYear">2038 年</span>
+            <span>② 已婚女性平均终身生育数 M（房价/养育成本/经济预期/离结比）</span>
+            <span class="v" id="valM">1.13 子/已婚妇女</span>
           </div>
-          <input type="range" id="slYear" min="2028" max="2055" step="1" value="2038" oninput="onSandboxChange()">
+          <input type="range" id="slM" min="0.85" max="1.85" step="0.01" value="1.13" oninput="onSandboxChange()">
         </div>
         <div class="ctrl-row">
           <div class="ctrl-label">
-            <span>远期平均生育年龄推迟幅度（Tempo Shift vs 2025）</span>
-            <span class="v" id="valMac">+2.0 岁 (至31.6岁)</span>
+            <span>③ 非婚生育贡献 B_non（东亚普遍 &lt;0.05，欧美可达 0.35+）</span>
+            <span class="v" id="valBnon">0.03 子/妇女</span>
           </div>
-          <input type="range" id="slMac" min="0.0" max="3.8" step="0.2" value="2.0" oninput="onSandboxChange()">
+          <input type="range" id="slBnon" min="0.01" max="0.40" step="0.01" value="0.03" oninput="onSandboxChange()">
         </div>
         <div class="ctrl-row">
           <div class="ctrl-label">
-            <span>年均国际净迁移人口（Net Migration）</span>
-            <span class="v" id="valMig">-15 万人/年</span>
+            <span>④ 平均生育年龄推迟幅度 ΔMAC（触发 Bongaarts-Feeney Tempo 折扣）</span>
+            <span class="v" id="valMac">+2.6 岁 (至32.2岁)</span>
           </div>
-          <input type="range" id="slMig" min="-40" max="60" step="5" value="-15" oninput="onSandboxChange()">
+          <input type="range" id="slMac" min="0.0" max="4.0" step="0.2" value="2.6" oninput="onSandboxChange()">
         </div>
         <div class="preset-row">
-          <span style="font-size:12px;color:var(--muted);line-height:26px;margin-right:4px;">一键加载参照模板：</span>
-          <button class="preset-btn" onclick="applyPreset(0.75, 2035, 2.6, -25)">对标韩国/台湾极低 (TFR 0.75)</button>
-          <button class="preset-btn" onclick="applyPreset(1.08, 2042, 2.4, -20)">本文基准收敛 (TFR 1.08)</button>
-          <button class="preset-btn" onclick="applyPreset(1.28, 2036, 2.0, 5)">对标日本稳态 (TFR 1.28)</button>
-          <button class="preset-btn" onclick="applyPreset(1.65, 2035, 1.4, 20)">北欧/法国式强福利 (TFR 1.65)</button>
-          <button class="preset-btn" onclick="applyPreset(2.10, 2035, 1.0, 10)">理论更替水平测试 (TFR 2.10)</button>
+          <span style="font-size:12px;color:var(--muted);line-height:26px;margin-right:4px;">一键加载结构模板：</span>
+          <button class="preset-btn" onclick="applyPreset(38, 1.00, 0.03, 3.2)">深度压力 (U38%, M1.00 → TFR 0.65)</button>
+          <button class="preset-btn" onclick="applyPreset(30, 1.13, 0.03, 2.6)">V2 现实主航道 (U30%, M1.13 → 0.82)</button>
+          <button class="preset-btn" onclick="applyPreset(22, 1.28, 0.05, 1.8)">政策与婚嫁改革托底 (U22%, M1.28 → 1.05)</button>
+          <button class="preset-btn" onclick="applyPreset(28, 1.35, 0.32, 1.6)">欧美式非婚生制度突破 (B_non=0.32 → 1.29)</button>
         </div>
       </div>
 
       <div class="sim-summary">
         <div>
-          <div style="font-size:14.5px;font-weight:800;color:#4C1D95;">紫色自定义沙盘推演结果（中国大陆）</div>
-          <div style="font-size:12.2px;color:#6B21A8;margin-top:2px;" id="simDesc">当前设定下的人口轨迹关键读数：</div>
+          <div style="font-size:14.5px;font-weight:800;color:#4C1D95;">紫色结构沙盘实时推导结果（中国大陆）</div>
+          <div style="font-size:12.4px;color:#6B21A8;margin-top:2px;font-weight:700;" id="simDesc">隐含远期稳态 TFR = --</div>
         </div>
         <div class="sim-kpis">
           <div class="sim-kpi">
-            <div class="k">2035 年总人口 / 出生率</div>
+            <div class="k">2035 年总人口 / 出生数</div>
             <div class="v" id="sim2035Pop">--</div>
             <div class="d" id="sim2035Sub">--</div>
           </div>
           <div class="sim-kpi">
-            <div class="k">2050 年总人口 / 出生率</div>
+            <div class="k">2050 年总人口 / 出生数</div>
             <div class="v" id="sim2050Pop">--</div>
             <div class="d" id="sim2050Sub">--</div>
           </div>
@@ -462,35 +461,35 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   <section class="section-card">
     <div class="section-head">
       <div>
-        <h2>核心影响因素拆解与关键年份预估对照表（1980–2100）</h2>
-        <p>综合人口学队列惯性、经济社会成本及东亚制度环境六大维度。</p>
+        <h2>V2 底层结构性影响因素拆解与关键年份预估对照表（1980–2100）</h2>
+        <p>覆盖双侧婚恋市场摩擦（女性独立 + 男性前置成本/离婚财产风险）、宏观经济与育龄队列惯性。</p>
       </div>
     </div>
 
     <div class="factor-grid">
       <div class="factor-item">
-        <h4>① 育龄妇女双轮断崖与性别比挤压</h4>
-        <p>1986–1990 婴儿潮女性正退出主育龄；1995–2015 出生性别比偏高（最高达 120.5）使当前育龄女青年额外少约 6.5%。更关键的是 2018–2025 新生儿腰斩，将在 <strong>2048–2062 年引发第二轮育龄母体断崖</strong>。</p>
+        <h4>① 双侧婚恋退出：男性风险溢价与女性经济独立</h4>
+        <p>女性高学历与经济独立使婚姻变为可选项；同时<strong>男性侧正面临“高额前置成本(婚房/彩礼) + 经济下行收入承压 + 离婚财产分割与抚养权不对称预期”</strong>（2025 离结比已达 ~58%：393.7万离婚 vs 676.5万结婚），婚恋市场呈现罕见的<strong>双向供给收缩</strong>。</p>
       </div>
       <div class="factor-item">
-        <h4>② 婚育推迟（Tempo 效应）与终身不婚</h4>
-        <p>东亚非婚生子女占比极低（中日韩台均 &lt;5%，欧美达 40%+），结婚率直接锁死一孩上限。中国初婚年龄逼近 30 岁，结婚登记自 2013 年 1,347 万对降至 610 万对量级，复刻日本 1995–2015 与台湾 2005–2025 轨迹。</p>
+        <h4>② 东亚低非婚生制度与初育推迟（Tempo 折扣）</h4>
+        <p>中日韩台非婚生占比均 &lt;5%（欧美 40%+），终身不婚率 U 一旦升至 30%，便直接锁死 TFR 天花板。同时平均生育年龄由 29.6 岁向 32.2 岁持续后移，在 2026–2040 年间触发 Bongaarts-Feeney Tempo 折扣，额外压低时期出生率。</p>
       </div>
       <div class="factor-item">
-        <h4>③ 养育直接成本与教育/居住竞争</h4>
-        <p>抚养孩童至 18 岁人均 GDP 倍数：韩国 7.79 倍、中国大陆约 6.3 倍、台湾约 5.8 倍、日本 4.26 倍。高房价收入比与升学竞争使城镇二孩、三孩边际意愿显著受抑（2025 城镇化率已达 67.89%）。</p>
+        <h4>③ 育龄妇女双轮断崖与“2040 无反弹”真相</h4>
+        <p>2011–2017 年二孩高峰出生女婴将在 2038–2045 年进入主育龄，在剔除人为 TFR 反弹后，这批队列<strong>仅能使出生数短暂减速/走平（~540 万），绝非新一轮增长波</strong>；2048 年后 2018 少子队列接棒，将立刻跌入二次母体断崖。</p>
       </div>
       <div class="factor-item">
-        <h4>④ 1962–1973 婴儿潮老龄死亡洪峰</h4>
-        <p>1962–1973 年累计出生的近 3 亿人口将在 2045–2065 年集中进入 80–95 岁高龄段。即便预期寿命稳步延长至 86 岁+，粗死亡率仍将从 2025 年 8.04‰ 升至 16‰–19‰，主导本世纪中叶最快减量期。</p>
+        <h4>④ 房价、教育内卷与直接养育成本约束</h4>
+        <p>抚养至 18 岁人均 GDP 倍数：韩国 7.79x、中国大陆 ~6.3x、台湾 ~5.8x、日本 4.26x。经济预期偏弱与高固定居住/教育支出，将已婚家庭平均孩次 M 压缩至 1.00–1.15（独生为主、二孩大幅萎缩）。</p>
       </div>
       <div class="factor-item">
-        <h4>⑤ 日本上限 vs 韩台下限的制度锚定</h4>
-        <p>日本经泡沫出清与育儿补贴扩张，TFR 稳定在 1.14–1.45（构成东亚文化圈强干预参考上限）；韩国（0.72–0.80）与台湾（2025 跌至 0.695）则揭示若高工时与高房价未解，TFR 可长期锁定在 0.7–0.8。</p>
+        <h4>⑤ 1962–1973 婴儿潮老龄死亡洪峰</h4>
+        <p>1962–1973 年累计出生的近 3 亿人口将在 2045–2065 年集中进入 80–95 岁高龄段。即便预期寿命稳步延长，粗死亡率仍将从 2025 年 8.04‰ 升至 16‰–19‰，驱动主航道于 <strong>2067 年跌破 10 亿人口</strong>。</p>
       </div>
       <div class="factor-item">
-        <h4>⑥ 出生率（‰）与生育率（TFR）背离定律</h4>
-        <p>当人口金字塔呈倒梯形时，老年人口占总人口比重达 35%–50%，育龄女性占比萎缩。因此即便中国远期 TFR 修复并稳定在 1.08，粗出生率也会从当前的 5.63‰ 继续下探至 2.5‰–3.2‰ 区间。</p>
+        <h4>⑥ 为什么 V1 基准与联合国 WPP 偏乐观？</h4>
+        <p>联合国 WPP 2024 假设中国 TFR 将回升至 ~1.38（需 U≤15% 且已婚平均生 1.55 胎），在当前东亚婚恋与经济结构下概率极低。V2 主航道（U→30%, M→1.13, TFR→0.82）与韩国 2025(0.80) 及台湾国发会 2026 中推估(0.80) 高度对齐。</p>
       </div>
     </div>
 
@@ -499,10 +498,10 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         <thead>
           <tr>
             <th>年份</th>
-            <th>中国基准总人口</th>
+            <th>中国主航道总人口</th>
             <th>中国出生率 / 死亡率</th>
             <th>中国出生人数</th>
-            <th>中国乐观 / 悲观人口</th>
+            <th>政策托底 / 深度压力人口</th>
             <th>日本人口 / 出生率</th>
             <th>韩国人口 / 出生率</th>
             <th>台湾人口 / 出生率</th>
@@ -514,7 +513,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   </section>
 
   <footer>
-    数据口径与来源：中国国家统计局（1970–2025，含七普修订与2025统计公报）、日本厚劳省与国立社会保障·人口问题研究所（IPSS 2023推计）、韩国国家数据处（KOSTAT 2025终值及2022–2072推计）、台湾内政部户政司及国发会（2026年8月《2026–2075人口推估》）、联合国 DESA《World Population Prospects 2024》。
+    数据口径与来源：中国国家统计局（1970–2025，含七普修订与2025统计公报）、中国民政部（2025结婚676.5万对、离婚393.7万对）、日本厚劳省与 IPSS（2023推计）、韩国国家数据处 KOSTAT（2025终值及2022–2072推计）、台湾内政部户政司及国发会（2026年8月《2026–2075人口推估》）、联合国 DESA《World Population Prospects 2024》。
   </footer>
 </div>
 
@@ -585,12 +584,12 @@ function fertilitySchedule(meanAge) {
   return w;
 }
 
-function runCustomSimulation(tfrTarget, inflYear, macShift, netMigWan) {
+function runCustomSimulation(uPct, mTarget, bNonTarget, macShift) {
   let male = Float64Array.from(PYR.male);
   let female = Float64Array.from(PYR.female);
   const baseMult = PYR.base_mult;
   const fertCal = PYR.fert_cal;
-  const netMigM = netMigWan / 100.0;
+  const uTarget = uPct / 100.0;
 
   const out = [];
   for (let y = 1970; y <= 2025; y++) {
@@ -600,15 +599,15 @@ function runCustomSimulation(tfrTarget, inflYear, macShift, netMigWan) {
   for (let y = 2026; y <= 2100; y++) {
     const t = y - 2025;
     const mortMult = baseMult * Math.exp(-0.0135 * t + 0.000045 * t * t);
-    const meanMac = 29.6 + macShift * (1.0 - Math.exp(-0.075 * t));
 
-    // Smooth transition from 2025 TFR (0.98) toward tfrTarget centered around inflYear
-    const sCurve = 1.0 / (1.0 + Math.exp(-(y - inflYear) / 4.8));
-    const s0 = 1.0 / (1.0 + Math.exp(-(2025 - inflYear) / 4.8));
-    const normS = (sCurve - s0) / (1.0 - s0);
-    // Short-term marriage-postponement drag if tfrTarget >= 0.9
-    const drag = tfrTarget >= 0.90 ? -0.06 * Math.exp(-Math.pow((y - 2029) / 4.2, 2)) : 0;
-    const tfr = Math.max(0.45, 0.98 + (tfrTarget - 0.98) * normS + drag);
+    const U = 0.18 + (uTarget - 0.18) * (1.0 - Math.exp(-0.105 * t));
+    const M = 1.28 + (mTarget - 1.28) * (1.0 - Math.exp(-0.120 * t));
+    const Bnon = 0.03 + (bNonTarget - 0.03) * (1.0 - Math.exp(-0.06 * t));
+    const meanMac = 29.6 + macShift * (1.0 - Math.exp(-0.090 * t));
+    const rMac = macShift * 0.090 * Math.exp(-0.090 * t);
+    const tempo = Math.max(0.78, 1.0 - 0.55 * rMac);
+    const pulse2026 = 0.045 * Math.exp(-Math.pow((y - 2026.1) / 0.85, 2));
+    const tfr = Math.max(0.45, ((1.0 - U) * M + Bnon) * tempo + pulse2026);
 
     const wSched = fertilitySchedule(meanMac);
     const srb = getHistSrb(y);
@@ -642,7 +641,7 @@ function runCustomSimulation(tfrTarget, inflYear, macShift, netMigWan) {
     newMale[0] = bm * (1.0 - q0m);
     newFemale[0] = bf * (1.0 - q0f);
 
-    const rampMig = netMigM * (1.0 - Math.exp(-0.08 * t));
+    const rampMig = -0.25 * Math.exp(-0.012 * t);
     for (let a = 20; a < 40; a++) {
       newMale[a] = Math.max(0, newMale[a] + rampMig * 0.5 / 20.0);
       newFemale[a] = Math.max(0, newFemale[a] + rampMig * 0.5 / 20.0);
@@ -675,11 +674,11 @@ function runCustomSimulation(tfrTarget, inflYear, macShift, netMigWan) {
 // High-DPI Canvas Plotting Engine
 // ============================================================================
 const SERIES_META = [
-  { key: 'CHN_baseline', label: '中国大陆基准 (TFR→1.08)', color: '#C81D25', width: 2.8, style: 'solid' },
-  { key: 'CHN_high',     label: '中国乐观 (TFR→1.35)',     color: '#E06D53', width: 1.8, style: 'dash' },
-  { key: 'CHN_low',      label: '中国悲观 (TFR→0.75)',     color: '#7A1C24', width: 1.8, style: 'dot' },
+  { key: 'CHN_baseline', label: '中国主航道 (U30%→0.82)',  color: '#C81D25', width: 2.8, style: 'solid' },
+  { key: 'CHN_high',     label: '政策托底 (U22%→1.05)',    color: '#E06D53', width: 1.8, style: 'dash' },
+  { key: 'CHN_low',      label: '深度压力 (U38%→0.65)',    color: '#7A1C24', width: 1.8, style: 'dot' },
   { key: 'CHN_un_wpp',   label: '联合国 WPP 2024',         color: '#8B6B3E', width: 1.6, style: 'dash' },
-  { key: 'CHN_custom',   label: '自定义沙盘推演',          color: '#7C3AED', width: 2.6, style: 'solid' },
+  { key: 'CHN_custom',   label: '结构沙盘推演',            color: '#7C3AED', width: 2.6, style: 'solid' },
   { key: 'JPN',          label: '日本 (MHLW/IPSS)',        color: '#1D5B9B', width: 2.2, style: 'peer' },
   { key: 'KOR',          label: '韩国 (KOSTAT)',           color: '#008B74', width: 2.2, style: 'peer' },
   { key: 'TWN',          label: '中国台湾 (MOI/国发会)',   color: '#D97706', width: 2.2, style: 'peer' },
@@ -947,7 +946,7 @@ const POP_NOTES = {
   },
   chn_abs: {
     warn: false,
-    html: '<strong>当前坐标：【中国大陆总人口独立绝对坐标（0–16 亿零基线）】</strong> —— 聚焦本国绝对体量规划时，采用 0–16 亿等距线性纵轴，完整呈现乐观(2100: 6.58亿)、UN中方案(6.10亿)、基准(5.55亿)、悲观(4.62亿)与紫色自定义沙盘曲线的整数关口跨越时点。'
+    html: '<strong>当前坐标：【中国大陆总人口独立绝对坐标（0–16 亿零基线）】</strong> —— 聚焦本国绝对体量规划时，采用 0–16 亿等距线性纵轴，完整呈现 UN中方案(2100: 6.06亿)、政策托底(5.69亿)、V2主航道(4.87亿)、深度压力(4.35亿)与紫色结构沙盘曲线的整数关口跨越时点。'
   },
   naive_linear: {
     warn: true,
@@ -1236,25 +1235,28 @@ function attachHover(canvasId, ttId, isPop) {
 // Sandbox & Milestone Table Updates
 // ============================================================================
 function onSandboxChange() {
-  const tfr = parseFloat(document.getElementById('slTfr').value);
-  const infl = parseInt(document.getElementById('slYear').value, 10);
+  const uPct = parseFloat(document.getElementById('slU').value);
+  const mVal = parseFloat(document.getElementById('slM').value);
+  const bNon = parseFloat(document.getElementById('slBnon').value);
   const mac = parseFloat(document.getElementById('slMac').value);
-  const mig = parseInt(document.getElementById('slMig').value, 10);
 
-  document.getElementById('valTfr').textContent = `${tfr.toFixed(2)} 子/妇女`;
-  document.getElementById('valYear').textContent = `${infl} 年`;
-  document.getElementById('valMac').textContent = `+${mac.toFixed(1)} 岁 (至${(29.6+mac).toFixed(1)}岁)`;
-  document.getElementById('valMig').textContent = `${mig >= 0 ? '+' : ''}${mig} 万人/年`;
+  document.getElementById('valU').textContent = `${uPct.toFixed(0)}% (曾婚率 ${(100 - uPct).toFixed(0)}%)`;
+  document.getElementById('valM').textContent = `${mVal.toFixed(2)} 子/已婚妇女`;
+  document.getElementById('valBnon').textContent = `${bNon.toFixed(2)} 子/妇女`;
+  document.getElementById('valMac').textContent = `+${mac.toFixed(1)} 岁 (至${(29.6 + mac).toFixed(1)}岁)`;
 
-  customSeries = runCustomSimulation(tfr, infl, mac, mig);
+  const steadyTfr = (1.0 - uPct / 100.0) * mVal + bNon;
+  document.getElementById('simDesc').textContent = `由底层参数实时推导 → 远期稳态 TFR = ${steadyTfr.toFixed(2)} 子/妇女`;
+
+  customSeries = runCustomSimulation(uPct, mVal, bNon, mac);
   customByYear = {};
   for (const r of customSeries) customByYear[r.year] = r;
 
   const r35 = customByYear[2035], r50 = customByYear[2050], r100 = customByYear[2100];
   document.getElementById('sim2035Pop').textContent = `${(r35.pop_m/100).toFixed(2)} 亿`;
-  document.getElementById('sim2035Sub').textContent = `出生率 ${r35.cbr.toFixed(2)}‰ (${Math.round(r35.births_m*100)}万)`;
+  document.getElementById('sim2035Sub').textContent = `出生 ${Math.round(r35.births_m*100)}万 | CBR ${r35.cbr.toFixed(2)}‰`;
   document.getElementById('sim2050Pop').textContent = `${(r50.pop_m/100).toFixed(2)} 亿`;
-  document.getElementById('sim2050Sub').textContent = `出生率 ${r50.cbr.toFixed(2)}‰ (${Math.round(r50.births_m*100)}万)`;
+  document.getElementById('sim2050Sub').textContent = `出生 ${Math.round(r50.births_m*100)}万 | CBR ${r50.cbr.toFixed(2)}‰`;
   document.getElementById('sim2100Pop').textContent = `${(r100.pop_m/100).toFixed(2)} 亿`;
   document.getElementById('sim2100Sub').textContent = `峰值留存率 ${(r100.pop_m/1412.6*100).toFixed(1)}% | CBR ${r100.cbr.toFixed(2)}‰`;
 
@@ -1265,12 +1267,13 @@ function onSandboxChange() {
   document.getElementById('simSub1B').textContent = sub1B;
   document.getElementById('sim65Pct').textContent = `2100 年 65岁+ 老龄化率 ${r100.share_65.toFixed(1)}%`;
 
-  const diffBase = ((r100.pop_m - BY_YEAR.CHN_baseline[2100].pop_m) / 100).toFixed(2);
-  let msg = `相较本文基准情景（2100年 5.55亿），当前设定在 2100 年人口差值为 ${diffBase >= 0 ? '+'+diffBase : diffBase} 亿人。`;
-  if (tfr >= 2.0) {
-    msg += ' 注意“人口负惯性”效应：即便 TFR 逐步重回 2.1 更替水平，因前期育龄母体已缩水且婴儿潮老龄死亡洪峰不可逆，总人口仍会先下滑至本世纪七八十年代才企稳！';
-  } else if (tfr <= 0.82) {
-    msg += ' 在韩台超低生育锁定区间下，每代新生队列以 ~65% 速率递减，2060 年后老龄抚养比将突破临界点。';
+  const base2100 = BY_YEAR.CHN_baseline[2100].pop_m;
+  const diffBase = ((r100.pop_m - base2100) / 100).toFixed(2);
+  let msg = `相较 V2 主航道（2100年 ${(base2100/100).toFixed(2)}亿），当前结构参数在 2100 年差值为 ${diffBase >= 0 ? '+'+diffBase : diffBase} 亿人。`;
+  if (uPct >= 35) {
+    msg += ' 当终身不婚率突破 35% 且非婚生受限时，即便已婚夫妇勉强生育 1 孩，整体 TFR 也会被结构性锁死在 0.65–0.70 以下。';
+  } else if (bNon >= 0.25) {
+    msg += ' 提高非婚生育保障（解除“结婚→生育”强绑定）是欧美在同等高不婚率下维持更高 TFR 的核心制度变量。';
   }
   document.getElementById('simInsight').textContent = msg;
 
@@ -1279,11 +1282,11 @@ function onSandboxChange() {
   drawPop();
 }
 
-function applyPreset(tfr, yr, mac, mig) {
-  document.getElementById('slTfr').value = tfr;
-  document.getElementById('slYear').value = yr;
+function applyPreset(uPct, mVal, bNon, mac) {
+  document.getElementById('slU').value = uPct;
+  document.getElementById('slM').value = mVal;
+  document.getElementById('slBnon').value = bNon;
   document.getElementById('slMac').value = mac;
-  document.getElementById('slMig').value = mig;
   document.getElementById('toggleCustom').checked = true;
   onSandboxChange();
 }

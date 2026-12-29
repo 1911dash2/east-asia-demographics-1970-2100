@@ -290,6 +290,61 @@ def fertility_schedule(mean_age, sigma=5.1):
         weights[a] /= tot
     return weights
 
+SCENARIO_SPECS = {
+    "baseline": {
+        "name": "现实中性主航道（结构性低婚低育收敛）",
+        "U_target": 0.30,      # 终身不婚率升至 30%（女性经济独立 + 男性高婚嫁/离婚财产风险双侧退出）
+        "M_target": 1.13,      # 已婚平均生育数降至 1.13（房价/养育成本/经济预期/高离结比缩短有效婚期）
+        "B_non_target": 0.03,  # 非婚生育维持东亚极低水平 (~3-4%)
+        "mac_shift": 2.6,      # 平均生育年龄 29.6 -> 32.2 岁
+        "k_u": 0.105,
+        "k_m": 0.120,
+        "k_mac": 0.090,
+        "net_mig_m": -0.25,
+    },
+    "low": {
+        "name": "深度压力情景（高不婚与婚恋风险固化）",
+        "U_target": 0.38,      # 终身不婚率升至 38%（双向婚恋市场萎缩）
+        "M_target": 1.00,      # 已婚以独生为主
+        "B_non_target": 0.03,
+        "mac_shift": 3.2,      # 平均生育年龄 29.6 -> 32.8 岁
+        "k_u": 0.115,
+        "k_m": 0.135,
+        "k_mac": 0.095,
+        "net_mig_m": -0.32,
+    },
+    "high": {
+        "name": "政策托底情景（强补贴+婚嫁与财产预期改革）",
+        "U_target": 0.22,      # 降低婚嫁门槛与离婚财产焦虑，稳住不婚率于 22%
+        "M_target": 1.28,      # 托育/居住/教育减负稳住已婚二孩意愿
+        "B_non_target": 0.05,  # 非婚生保障适度拓宽
+        "mac_shift": 1.8,      # 平均生育年龄 29.6 -> 31.4 岁
+        "k_u": 0.085,
+        "k_m": 0.090,
+        "k_mac": 0.085,
+        "net_mig_m": 0.02,
+    },
+}
+
+def structural_tfr(y, spec):
+    """
+    Endogenous Bottom-Up TFR decomposition for year y >= 2026:
+      TFR(t) = [(1 - U(t)) * M(t) + B_non(t)] * (1 - 0.55 * dMAC/dt) + pulse_2026(t)
+    """
+    t = y - 2025
+    U0, M0, B0, MAC0 = 0.18, 1.28, 0.03, 29.6
+    U = U0 + (spec["U_target"] - U0) * (1.0 - math.exp(-spec["k_u"] * t))
+    M = M0 + (spec["M_target"] - M0) * (1.0 - math.exp(-spec["k_m"] * t))
+    B_non = B0 + (spec["B_non_target"] - B0) * (1.0 - math.exp(-0.06 * t))
+    mac = MAC0 + spec["mac_shift"] * (1.0 - math.exp(-spec["k_mac"] * t))
+    r_mac = spec["mac_shift"] * spec["k_mac"] * math.exp(-spec["k_mac"] * t)
+    tempo = max(0.78, 1.0 - 0.55 * r_mac)
+    # 2025 marriage registrations rose +10.8% (6.11M -> 6.77M, hukou-free policy) -> short technical cushion in 2026
+    pulse_2026 = 0.045 * math.exp(-((y - 2026.1) / 0.85) ** 2)
+    quantum = (1.0 - U) * M + B_non
+    tfr_period = max(0.45, quantum * tempo + pulse_2026)
+    return tfr_period, U, M, B_non, mac, tempo
+
 def simulate_china(scenario):
     male, female = build_china_2025_pyramid()
     # Exact binary search for 2025 mort_mult so 2025 deaths == 11.31M (CDR 8.04‰)
@@ -322,37 +377,26 @@ def simulate_china(scenario):
             "deaths_m": round(11.31 if y == 2025 else (10.93 if y == 2024 else pop * cdr_val / 1000.0), 2),
             "share_65": round(15.9 if y == 2025 else (15.4 if y == 2024 else (13.5 if y == 2020 else 8.9)), 2),
             "women_20_34_m": round(sum(female[a] for a in range(20, 35)), 2) if y == 2025 else None,
+            "never_married_pct": 18.0 if y == 2025 else None,
+            "marital_fert": 1.28 if y == 2025 else None,
+            "mac": 29.6 if y == 2025 else None,
             "e0": round(calc_e0(base_mult), 1) if y == 2025 else None,
         }
 
     # Simulate 2026 .. 2100 year by year
     for y in range(2026, 2101):
         t = y - 2025
-        # Secular mortality reduction: e0 rises ~79.0 (2025) -> ~83.3 (2050) -> ~87.4 (2100)
+        # Secular mortality reduction
         mort_mult = base_mult * math.exp(-0.0135 * t + 0.000045 * t * t)
 
-        # Mean age at childbearing shifts from 29.6 (2025) -> ~31.6 (2045) -> 32.0
-        mean_mac = 29.6 + 2.4 * (1.0 - math.exp(-0.075 * t))
-
-        if scenario == "baseline":
-            # Dips from 0.98 (2025) to ~0.90 (2029-2031) due to marriage postponement & urbanization,
-            # then gradually recovers via childcare/housing subsidies & cohort adaptation to 1.08
-            dip = -0.095 * math.exp(-((y - 2030) / 5.5) ** 2)
-            rec = 0.10 * (1.0 / (1.0 + math.exp(-(y - 2042) / 6.5)))
-            tfr = 0.98 + dip + rec
-            net_mig_m = -0.22 * math.exp(-0.015 * t)
-        elif scenario == "high":
-            # Strong East-Asian breakthrough (childcare + housing + non-marital parity + GDP 3.5% transfers):
-            # Stabilizes ~0.98 in 2026-27, climbs steadily to 1.35 by 2052 (near Japan 2015 / Nordic low)
-            tfr = 0.98 + 0.37 * (1.0 - math.exp(-0.065 * max(0, y - 2026)))
-            net_mig_m = 0.05 * (1.0 - math.exp(-0.04 * t))
-        elif scenario == "low":
-            # Korean/Taiwanese involution lock-in: drops to 0.73 by 2033 and stays ~0.75
-            tfr = 0.98 - 0.23 * (1.0 - math.exp(-0.14 * t)) - 0.02 * math.exp(-((y - 2033) / 6.0) ** 2)
-            net_mig_m = -0.30 * math.exp(-0.012 * t)
+        if scenario in SCENARIO_SPECS:
+            spec = SCENARIO_SPECS[scenario]
+            tfr, U, M, B_non, mean_mac, tempo = structural_tfr(y, spec)
+            net_mig_m = spec["net_mig_m"] * math.exp(-0.012 * t)
         elif scenario == "un_wpp2024":
-            # Calibrated to UN WPP 2024 Medium Variant (2030: ~1.40B, 2050: ~1.26B, 2100: ~633.4M; TFR rises toward 1.38)
+            # Calibrated to UN WPP 2024 Medium Variant (2030: ~1.39B, 2050: ~1.26B, 2100: ~610-633M; TFR rises toward 1.38)
             tfr = 1.02 + 0.37 * (1.0 - math.exp(-0.028 * t))
+            U, M, B_non, mean_mac = 0.16, 1.55, 0.05, 29.6 + 2.0 * (1.0 - math.exp(-0.06 * t))
             net_mig_m = -0.31 * math.exp(-0.008 * t)
             mort_mult *= 1.04
         else:
@@ -424,6 +468,9 @@ def simulate_china(scenario):
             "deaths_m": round(deaths, 2),
             "share_65": round(pop65 / cur_pop * 100.0, 2),
             "women_20_34_m": round(w20_34, 2),
+            "never_married_pct": round(U * 100.0, 1),
+            "marital_fert": round(M, 2),
+            "mac": round(mean_mac, 2),
             "e0": round(calc_e0(mort_mult), 1),
         }
     return results
@@ -521,11 +568,14 @@ def main():
 
     payload = {
         "meta": {
+            "version": "V2-Structural-BottomUp",
             "generated_at": "2026-12-29",
             "historical_cutoff": 2025,
             "peaks": peaks,
+            "scenario_specs": SCENARIO_SPECS,
             "sources": [
-                "中国国家统计局 (NBS)《中国统计年鉴2025》及2025年统计公报 (2026年2月发布)",
+                "中国国家统计局 (NBS)《中国统计年鉴2025/2026》及2025年统计公报 (2026年2月发布)",
+                "中国民政部《2025年民政事业发展统计公报》(2025结婚676.5万对、离婚393.7万对)",
                 "日本厚生劳动省 (MHLW) 2025人口动态统计 & 国立社会保障·人口问题研究所 (IPSS 2023推计)",
                 "韩国国家数据处/统计厅 (KOSTAT) 2025出生统计终值 &《将来人口推计 2022-2072》",
                 "台湾内政部户政司 2025人口统计 & 国发会 (NDC)《人口推估 2026-2075》(2026年8月发布)",
@@ -552,9 +602,10 @@ def main():
         w = csv.writer(f)
         w.writerow([
             "year",
-            "CHN_base_pop_M", "CHN_base_cbr", "CHN_base_tfr", "CHN_base_births_M", "CHN_base_deaths_M", "CHN_base_65pct", "CHN_women20_34_M",
-            "CHN_high_pop_M", "CHN_high_cbr", "CHN_high_tfr",
-            "CHN_low_pop_M", "CHN_low_cbr", "CHN_low_tfr",
+            "CHN_base_pop_M", "CHN_base_cbr", "CHN_base_tfr", "CHN_base_births_M", "CHN_base_deaths_M",
+            "CHN_base_never_married_pct", "CHN_base_marital_fert", "CHN_base_mac", "CHN_base_65pct", "CHN_women20_34_M",
+            "CHN_policy_pop_M", "CHN_policy_cbr", "CHN_policy_tfr", "CHN_policy_births_M",
+            "CHN_low_pop_M", "CHN_low_cbr", "CHN_low_tfr", "CHN_low_births_M",
             "CHN_un_pop_M", "CHN_un_cbr",
             "JPN_pop_M", "JPN_cbr", "JPN_tfr",
             "KOR_pop_M", "KOR_cbr", "KOR_tfr",
@@ -565,23 +616,29 @@ def main():
             jp, kr, tw = JPN_SERIES[y], KOR_SERIES[y], TWN_SERIES[y]
             w.writerow([
                 y,
-                b["pop_m"], b["cbr"], b["tfr"], b["births_m"], b.get("deaths_m", ""), b.get("share_65", ""), b.get("women_20_34_m", ""),
-                hi["pop_m"], hi["cbr"], hi["tfr"],
-                lo["pop_m"], lo["cbr"], lo["tfr"],
+                b["pop_m"], b["cbr"], b["tfr"], b["births_m"], b.get("deaths_m", ""),
+                b.get("never_married_pct", ""), b.get("marital_fert", ""), b.get("mac", ""), b.get("share_65", ""), b.get("women_20_34_m", ""),
+                hi["pop_m"], hi["cbr"], hi["tfr"], hi["births_m"],
+                lo["pop_m"], lo["cbr"], lo["tfr"], lo["births_m"],
                 un["pop_m"], un["cbr"],
                 jp["pop_m"], jp["cbr"], jp["tfr"],
                 kr["pop_m"], kr["cbr"], kr["tfr"],
                 tw["pop_m"], tw["cbr"], tw["tfr"],
             ])
 
-    print("=== KEY BENCHMARK CHECK ===")
-    for y in [2020, 2025, 2030, 2035, 2040, 2050, 2060, 2075, 2100]:
+    print("=== V2 STRUCTURAL BOTTOM-UP BENCHMARK CHECK ===")
+    for y in [2024, 2025, 2026, 2027, 2030, 2035, 2040, 2045, 2050, 2060, 2065, 2075, 2100]:
         b, hi, lo, un = chn_base[y], chn_high[y], chn_low[y], chn_un[y]
+        u_str = f"{b.get('never_married_pct') or '-':>4}"
+        m_str = f"{b.get('marital_fert') or '-':>4}"
         print(
-            f"Year {y}: CHN_Base Pop={b['pop_m']:7.2f}M (CBR={b['cbr']:4.2f}‰, CDR={b.get('cdr', 0) or 0:4.2f}‰, B={b['births_m']:5.2f}M, TFR={b['tfr']:.2f}, 65+={b.get('share_65',0):.1f}%) | "
-            f"High={hi['pop_m']:7.2f}M (CBR={hi['cbr']:4.2f}‰) | Low={lo['pop_m']:7.2f}M (CBR={lo['cbr']:4.2f}‰) | UN={un['pop_m']:7.2f}M | "
-            f"JPN={JPN_SERIES[y]['pop_m']:6.2f}M({JPN_SERIES[y]['cbr']:.2f}‰) KOR={KOR_SERIES[y]['pop_m']:5.2f}M({KOR_SERIES[y]['cbr']:.2f}‰) TWN={TWN_SERIES[y]['pop_m']:5.2f}M({TWN_SERIES[y]['cbr']:.2f}‰)"
+            f"{y}: Base Pop={b['pop_m']:7.2f}M (CBR={b['cbr']:4.2f}‰, B={b['births_m']:4.2f}M, TFR={b['tfr']:.3f}, U={u_str}%, M={m_str}) | "
+            f"Policy={hi['pop_m']:7.2f}M (B={hi['births_m']:4.2f}M, TFR={hi['tfr']:.2f}) | "
+            f"Low={lo['pop_m']:7.2f}M (B={lo['births_m']:4.2f}M, TFR={lo['tfr']:.2f}) | UN={un['pop_m']:7.2f}M"
         )
+    for label, dmap in [("Baseline", chn_base), ("Policy", chn_high), ("Low", chn_low)]:
+        yr_1b = next((y for y in range(2026, 2101) if dmap[y]["pop_m"] < 1000.0), None)
+        print(f"Sub-1B crossing ({label}): {yr_1b}")
 
 if __name__ == "__main__":
     main()

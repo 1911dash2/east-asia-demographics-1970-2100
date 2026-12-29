@@ -167,9 +167,9 @@ def build_chart1():
 
     # Top legend bar (all 8 items fit cleanly across 1520px)
     leg_items = [
-        (C["chn"], "solid", "中国基准(TFR→1.08)"),
-        (C["chn_hi"], "dash", "中国乐观(1.35)"),
-        (C["chn_lo"], "dot", "中国悲观(0.75)"),
+        (C["chn"], "solid", "中国主航道(U30%→0.82)"),
+        (C["chn_hi"], "dash", "政策托底(U22%→1.05)"),
+        (C["chn_lo"], "dot", "深度压力(U38%→0.65)"),
         (C["chn_un"], "dash", "联合国WPP 2024"),
         (C["jpn"], "solid", "日本(MHLW/IPSS)"),
         (C["kor"], "solid", "韩国(KOSTAT)"),
@@ -179,9 +179,9 @@ def build_chart1():
     lx = 36
     for col, st, txt in leg_items:
         dsh = ' stroke-dasharray="6,4"' if st == "dash" else (' stroke-dasharray="2,3"' if st == "dot" else "")
-        el.append(f'<line x1="{lx}" y1="84" x2="{lx+22}" y2="84" stroke="{col}" stroke-width="2.6"{dsh}/>')
-        el.append(f'<text x="{lx+27}" y="88" font-size="11.2" font-weight="600" fill="{C["text"]}">{esc(txt)}</text>')
-        lx += 182
+        el.append(f'<line x1="{lx}" y1="84" x2="{lx+20}" y2="84" stroke="{col}" stroke-width="2.6"{dsh}/>')
+        el.append(f'<text x="{lx+25}" y="88" font-size="11.0" font-weight="600" fill="{C["text"]}">{esc(txt)}</text>')
+        lx += 183
 
     # Panel A (Left Full Height): 1970 - 2100 CBR (0 - 36‰)
     pa = Panel(92, 152, 725, 675, 1970, 2100, 0, 36)
@@ -240,7 +240,7 @@ def build_chart1():
     draw_frame(
         el, pb,
         "B. 超低出生率时代放大检视（2010–2100，0–15‰）",
-        "清晰呈现 2040 二孩队列回声微平台与 2055 二次母体断崖",
+        "剔除人为反弹后：2040 仅为二孩队列降速缓坡，2055 进入二次母体断崖",
         [(y, str(y)) for y in [2010, 2025, 2040, 2055, 2070, 2085, 2100]],
         [(v, f"{v}‰") for v in [0, 3, 6, 9, 12, 15]],
         "",
@@ -262,25 +262,25 @@ def build_chart1():
     el.append(pb.polyline(xp3, yhi_z, C["chn_hi"], 1.6, "6,4"))
     el.append(pb.polyline(xp3, ylo_z, C["chn_lo"], 1.6, "2,3"))
 
-    callout(el, pb, 2044, 5.20, 14, -84, ["① 2040–45 回声微平台 (~5.2‰)", "2011–17 二孩女婴进入主育龄"], C["chn"])
-    callout(el, pb, 2063, 2.90, -14, 38, ["② 2055–65 二次母体断崖 (~2.9‰)", "2018后少子队列接棒"], C["chn_lo"])
+    callout(el, pb, 2042, 4.18, 12, -88, ["① 2038–45 降速暂缓平台 (~4.1‰)", "2011–17 队列进入育龄，仅止跌无反弹"], C["chn"])
+    callout(el, pb, 2064, 2.15, -18, 22, ["② 2055–65 二次母体断崖 (~2.1‰)", "2018后少子队列接棒"], C["chn_lo"])
 
     # Right-margin direct labels at 2100 for Panel B
     place_right_labels(el, pb, [
-        (5.45, "日本 5.5‰", C["jpn"]),
-        (3.90, "韩国 3.9‰", C["kor"]),
-        (3.87, "中(乐观) 3.9‰", C["chn_hi"]),
-        (2.95, "台湾 3.0‰", C["twn"]),
-        (2.47, "中(基准) 2.5‰", C["chn"]),
-        (1.17, "中(悲观) 1.2‰", C["chn_lo"]),
+        (S["JPN"][-1]["cbr"], f"日本 {S['JPN'][-1]['cbr']:.1f}‰", C["jpn"]),
+        (S["KOR"][-1]["cbr"], f"韩国 {S['KOR'][-1]['cbr']:.1f}‰", C["kor"]),
+        (S["TWN"][-1]["cbr"], f"台湾 {S['TWN'][-1]['cbr']:.1f}‰", C["twn"]),
+        (S["CHN_high"][-1]["cbr"], f"政策托底 {S['CHN_high'][-1]['cbr']:.1f}‰", C["chn_hi"]),
+        (S["CHN_baseline"][-1]["cbr"], f"中(主航道) {S['CHN_baseline'][-1]['cbr']:.1f}‰", C["chn"]),
+        (S["CHN_low"][-1]["cbr"], f"深度压力 {S['CHN_low'][-1]['cbr']:.1f}‰", C["chn_lo"]),
     ], min_gap=13.5)
 
     # Panel C (Bottom Right): TFR Comparison (1990 - 2100, 0 - 2.5)
     pc = Panel(955, 542, 455, 285, 1990, 2100, 0, 2.5)
     draw_frame(
         el, pc,
-        "C. 底层生育意愿与政策弹性：总和生育率 TFR（1990–2100）",
-        "对比更替水平 (2.1) 与东亚超低生育陷阱线 (1.0)",
+        "C. 结构拆解推导的总和生育率 TFR（V2 自下而上模型，1990–2100）",
+        "TFR = [(1−不婚率U)×已婚生育数M + 非婚生] × Tempo推迟折扣",
         [(y, str(y)) for y in [1990, 2005, 2025, 2045, 2065, 2085, 2100]],
         [(v, f"{v:.1f}") for v in [0.0, 0.5, 1.0, 1.5, 2.0, 2.5]],
         "年份（1990–2100）",
@@ -309,19 +309,18 @@ def build_chart1():
 
     callout(el, pc, 2025, 0.70, -18, 38, ["2025 四地实测 TFR", "日1.14 / 中0.98 / 韩0.80 / 台0.70"], "#1E293B")
 
-    c_labels = [
-        (1.35, "中(乐观) 1.35", C["chn_hi"], -4),
-        (1.30, "日本 1.30", C["jpn"], 7),
-        (1.08, "中/韩 1.08", C["chn"], 0),
-        (0.85, "台湾 0.85", C["twn"], 0),
-        (0.75, "中(悲观) 0.75", C["chn_lo"], 4),
-    ]
-    for val, txt, col, dy in c_labels:
-        el.append(f'<text x="{pc.x + pc.w + 6}" y="{pc.py(val) + dy + 4:.1f}" font-size="10.2" font-weight="700" fill="{col}">{esc(txt)}</text>')
+    place_right_labels(el, pc, [
+        (S["JPN"][-1]["tfr"], f"日本 {S['JPN'][-1]['tfr']:.2f}", C["jpn"]),
+        (S["KOR"][-1]["tfr"], f"韩国 {S['KOR'][-1]['tfr']:.2f}", C["kor"]),
+        (S["CHN_high"][-1]["tfr"], f"政策托底 {S['CHN_high'][-1]['tfr']:.2f}", C["chn_hi"]),
+        (S["TWN"][-1]["tfr"], f"台湾 {S['TWN'][-1]['tfr']:.2f}", C["twn"]),
+        (S["CHN_baseline"][-1]["tfr"], f"中(主航道) {S['CHN_baseline'][-1]['tfr']:.2f}", C["chn"]),
+        (S["CHN_low"][-1]["tfr"], f"深度压力 {S['CHN_low'][-1]['tfr']:.2f}", C["chn_lo"]),
+    ], min_gap=13.5)
 
     # Footer
-    el.append(f'<text x="36" y="892" font-size="11" fill="{C["muted"]}">数据来源：中国国家统计局(至2025公报)、日本厚劳省/IPSS(2023推计)、韩国统计厅KOSTAT(2025终值及2072推计)、台湾内政部/国发会(2026.08最新推估)、联合国WPP 2024。单岁组分性别队列要素法推演。</text>')
-    el.append(f'<text x="36" y="910" font-size="11" fill="{C["muted"]}">核心洞察：出生率(‰)受“TFR × 育龄女性占比”双重支配——即便中国基准 TFR 在2045年后温和修复至 1.08，受老龄人口分母膨胀与2018年后少子队列接棒影响，粗出生率仍将在2055年前后下探至 ~2.9‰。</text>')
+    el.append(f'<text x="36" y="892" font-size="11" fill="{C["muted"]}">数据来源：国家统计局(至2025公报)、民政部(2025结婚676.5万对/离婚393.7万对)、日本厚劳省/IPSS、韩国KOSTAT、台湾内政部/国发会(2026.08)、UN WPP 2024。</text>')
+    el.append(f'<text x="36" y="910" font-size="11" fill="{C["muted"]}">V2 核心升级：显式纳入女性经济独立、男性高婚嫁前置成本(房价/彩礼)与离婚财产风险导致的双侧婚恋收缩；主航道(U→30%, M→1.13)推导远期 TFR≈0.82，与韩台实证高度吻合。</text>')
     el.append("</svg>")
 
     out_p = os.path.join(OUT_DIR, "chart1_crude_birth_rate_1970_2100.svg")
@@ -340,11 +339,20 @@ def build_chart2():
         f'<text x="36" y="72" font-size="12.4" fill="{C["sub"]}">本图采用三套严谨互补坐标：A/B【峰值人口=100 归一化零基线】对比收缩比例与相位；C【Log10 对数坐标】同图呈现真实体量且斜率严格等于年化增速；D【0–16亿零基线】呈现中国绝对总量。</text>',
     ]
 
+    b2100 = S["CHN_baseline"][-1]["pop_m"]
+    hi2100 = S["CHN_high"][-1]["pop_m"]
+    lo2100 = S["CHN_low"][-1]["pop_m"]
+    un2100 = S["CHN_un_wpp"][-1]["pop_m"]
+    b2050 = next(r["pop_m"] for r in S["CHN_baseline"] if r["year"] == 2050)
+    hi2050 = next(r["pop_m"] for r in S["CHN_high"] if r["year"] == 2050)
+    lo2050 = next(r["pop_m"] for r in S["CHN_low"] if r["year"] == 2050)
+    sub1b_yr = next(r["year"] for r in S["CHN_baseline"] if r["year"] >= 2026 and r["pop_m"] < 1000.0)
+
     leg2 = [
-        (C["chn"], "solid", "中国基准(14.13亿→5.55亿)"),
-        (C["chn_hi"], "dash", "中国乐观(→6.58亿)"),
-        (C["chn_lo"], "dot", "中国悲观(→4.62亿)"),
-        (C["chn_un"], "dash", "联合国WPP 2024"),
+        (C["chn"], "solid", f"中国主航道(→{b2100/100:.2f}亿)"),
+        (C["chn_hi"], "dash", f"政策托底(→{hi2100/100:.2f}亿)"),
+        (C["chn_lo"], "dot", f"深度压力(→{lo2100/100:.2f}亿)"),
+        (C["chn_un"], "dash", f"联合国WPP(→{un2100/100:.2f}亿)"),
         (C["jpn"], "solid", "日本(1.28亿→6,520万)"),
         (C["kor"], "solid", "韩国(5,184万→2,280万)"),
         (C["twn"], "solid", "中国台湾(2,360万→735万)"),
@@ -402,9 +410,11 @@ def build_chart2():
     place_right_labels(el, p2a, [
         (65.20 / p_jpn * 100, "日本 50.9", C["jpn"]),
         (22.80 / p_kor * 100, "韩国 44.0", C["kor"]),
-        (610.26 / p_chn * 100, "中(UN) 43.2", C["chn_un"]),
-        (554.91 / p_chn * 100, "中(基准) 39.3", C["chn"]),
+        (un2100 / p_chn * 100, f"中(UN) {un2100/p_chn*100:.1f}", C["chn_un"]),
+        (hi2100 / p_chn * 100, f"政策托底 {hi2100/p_chn*100:.1f}", C["chn_hi"]),
+        (b2100 / p_chn * 100, f"中(主航道) {b2100/p_chn*100:.1f}", C["chn"]),
         (7.35 / p_twn * 100, "台湾 31.1", C["twn"]),
+        (lo2100 / p_chn * 100, f"深度压力 {lo2100/p_chn*100:.1f}", C["chn_lo"]),
     ], min_gap=13.5)
 
     # --- Panel B (Bottom Left): Peak-Year Aligned (t - t_peak: -35 to +80) ---
@@ -470,7 +480,7 @@ def build_chart2():
     )
     el.append(p2c.band(xp, plo, phi, C["chn"], 0.15))
     for key, col, lbl2100 in [
-        ("CHN_baseline", C["chn"], "中国基准 5.55亿"),
+        ("CHN_baseline", C["chn"], f"中国主航道 {b2100/100:.2f}亿"),
         ("JPN", C["jpn"], "日本 6,520万"),
         ("KOR", C["kor"], "韩国 2,280万"),
         ("TWN", C["twn"], "台湾 735万"),
@@ -486,8 +496,8 @@ def build_chart2():
     p2d = Panel(835, 575, 555, 305, 1970, 2100, 0, 16.0)
     draw_frame(
         el, p2d,
-        "D. 中国大陆总人口独立绝对坐标（0–16 亿零基线，四情景对比）",
-        "标注关键整数关口跌破时点：2021达峰(14.13亿) → 2050(12.48亿) → 2069破10亿 → 2100(5.55亿)",
+        "D. 中国大陆总人口独立绝对坐标（0–16 亿零基线，V2 结构四情景）",
+        f"主航道关口：2021达峰(14.13亿) → 2050({b2050/100:.2f}亿) → {sub1b_yr}破10亿 → 2100({b2100/100:.2f}亿)",
         [(y, str(y)) for y in [1970, 1990, 2010, 2025, 2050, 2075, 2100]],
         [(v, f"{v}亿") for v in [0, 4, 8, 10, 12, 14, 16]],
         "年份（1970–2100）",
@@ -505,17 +515,17 @@ def build_chart2():
     el.append(p2d.polyline(xp2, [v / 100.0 for v in plo], C["chn_lo"], 1.8, "2,3"))
 
     callout(el, p2d, 2021, 14.126, -24, -22, ["2021 历史峰值 14.13亿"], C["chn"])
-    callout(el, p2d, 2050, 12.483, -28, 30, ["2050 基准: 12.48亿", "(乐观12.83 / 悲观12.17亿)"], C["chn"])
-    callout(el, p2d, 2069, 9.99, -32, 28, ["2069 基准跌破 10 亿关口"], C["chn_lo"])
+    callout(el, p2d, 2050, b2050 / 100.0, -28, 30, [f"2050 主航道: {b2050/100:.2f}亿", f"(托底{hi2050/100:.2f} / 压力{lo2050/100:.2f}亿)"], C["chn"])
+    callout(el, p2d, sub1b_yr, 9.95, -30, 28, [f"{sub1b_yr} 主航道跌破 10 亿关口"], C["chn_lo"])
 
     place_right_labels(el, p2d, [
-        (6.582, "乐观 6.58亿", C["chn_hi"]),
-        (6.103, "UN中方案 6.10亿", C["chn_un"]),
-        (5.549, "基准 5.55亿", C["chn"]),
-        (4.618, "悲观 4.62亿", C["chn_lo"]),
+        (un2100 / 100.0, f"UN中方案 {un2100/100:.2f}亿", C["chn_un"]),
+        (hi2100 / 100.0, f"政策托底 {hi2100/100:.2f}亿", C["chn_hi"]),
+        (b2100 / 100.0, f"主航道 {b2100/100:.2f}亿", C["chn"]),
+        (lo2100 / 100.0, f"深度压力 {lo2100/100:.2f}亿", C["chn_lo"]),
     ], min_gap=13.5)
 
-    el.append(f'<text x="36" y="938" font-size="11" fill="{C["muted"]}">注：2100年总人口留存率排序：日本 50.9%（6,520万）&gt; 中国乐观 46.6%（6.58亿）&gt; 韩国 44.0%（2,280万）&gt; 中国基准 39.3%（5.55亿）&gt; 中国悲观 32.7%（4.62亿）&gt; 中国台湾 31.1%（735万）。</text>')
+    el.append(f'<text x="36" y="938" font-size="11" fill="{C["muted"]}">注：2100年总人口留存率排序：日本 50.9% &gt; 韩国 44.0% &gt; 联合国中方案 {un2100/p_chn*100:.1f}% &gt; 中国政策托底 {hi2100/p_chn*100:.1f}% &gt; 中国主航道 {b2100/p_chn*100:.1f}% ({b2100/100:.2f}亿) &gt; 台湾 31.1% &gt; 中国深度压力 {lo2100/p_chn*100:.1f}% ({lo2100/100:.2f}亿)。</text>')
     el.append("</svg>")
 
     out_p = os.path.join(OUT_DIR, "chart2_total_population_1970_2100.svg")
