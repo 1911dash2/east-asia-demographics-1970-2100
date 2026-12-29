@@ -14,7 +14,7 @@
 
 ![中国与日韩台总人口历史及预估曲线](./charts/chart2_total_population_1970_2100.svg)
 
-> **交互式推演看板**：打开 [`./docs/index.html`](./docs/index.html)（或在 GitHub 仓库 Settings → Pages 中将 Branch 设为 `main` / `/docs` 文件夹），即可在浏览器中进行：
+> **交互式推演看板**：点击打开 [**在线交互式看板（GitHub Pages）**](https://1911dash2.github.io/east-asia-demographics-1970-2100/)（源码见 [`./docs/index.html`](./docs/index.html)，也可下载后在本地浏览器直接打开），即可在浏览器中进行：
 > - 1970–2100 逐年十字准星悬停比对；
 > - **5 种总人口坐标体系一键切换**（含“线性绝对人数直接共轴”失真反例演示）；
 > - **前端实时 0–100 岁队列推演沙盘**（自由拖动远期稳态 TFR、政策拐点年份、初育年龄推迟幅度、年均国际净迁移，实时叠加紫色推演曲线并一键导出高清 PNG）。
