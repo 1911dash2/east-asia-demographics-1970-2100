@@ -2201,6 +2201,17 @@ onSandboxChange();
 """
 
 def build_childcare_section(cc):
+    chart6_html = ""
+    chart6_path = ROOT_DIR / "charts" / "chart6_childcare_cost_2026_2050.svg"
+    if chart6_path.exists():
+        svg = chart6_path.read_text(encoding="utf-8").strip()
+        if svg.startswith("<?xml"):
+            svg = svg.split("?>", 1)[1].strip()
+        chart6_html = (
+            '<div style="margin:14px 0 18px;padding:10px;border:1px solid var(--border);'
+            'border-radius:10px;background:#FFFFFF;overflow-x:auto;">'
+            + svg + "</div>"
+        )
     meta = cc["meta"]
     y26 = cc["y2026"]
     lt = cc["lifetime"]
@@ -2293,6 +2304,8 @@ def build_childcare_section(cc):
         <p>中性方案单孩 0–12 累计补贴 <strong>6.27 万元</strong>；按 3% 贴现的终身税收现值 <strong>24.6 万元</strong>，毛覆盖约 <strong>3.9×</strong>；政策托底情景 2026–2050 可多出生 <strong>2,792 万人</strong>。</p>
       </div>
     </div>
+
+    {chart6_html}
 
     <h3 style="font-size:15px;margin:20px 0 4px;color:var(--text);">2026 年 0–12 岁分龄存量、真实使用率与财政成本（中性方案）</h3>
     <div class="table-scroll">
