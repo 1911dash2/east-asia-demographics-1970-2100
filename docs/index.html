@@ -619,97 +619,224 @@
   </section>
 
   <!-- PUBLIC CHILDCARE (0-12) COST & SOCIAL VALUE -->
-  <section class="section-card">
+  
+  <section class="section-card" id="childcare">
     <div class="section-head">
       <div>
-        <h2>普惠公托（0–12 岁）精细化队列成本测算与社会价值</h2>
-        <p>基于 2014–2050 年真实分龄存量队列 + 三档真实入托率 + 扣除既有学前拨款（~0.8 万/年），测算 2026–2050 年纯新增财政净成本。</p>
+        <h2>普惠公托（0–12 岁）精细化队列成本测算：花多少钱能形成“正向循环”？</h2>
+        <p>不再用“792 万新生儿 × 单孩成本”粗算：直接调用本项目 2026–2050 年 <strong>0–12 岁分单岁队列</strong>，乘以<strong>分龄 / 分家庭类型真实使用率</strong>与<strong>分项单位成本</strong>，扣除既有公办投入，得到纯新增财政成本，并分解出就业、女性劳动供给与人口回报。</p>
       </div>
     </div>
 
+    <div class="coord-callout">
+      <strong>为什么之前的口径不对：</strong>① 792 万只是<strong>一年出生</strong>，公托服务的是 0–12 岁<strong>存量人群</strong>（2026 年 1.66 亿）；② 并不是每个家庭、每个年龄段都需要公托：0–2 岁由家庭照护结构决定真实入托率约 30%，3–5 岁主要是免费化与<strong>部分家庭</strong>延时托管，6–12 岁课后/寒暑假需求随年龄递减；③ 3–5 岁已有约 0.8 万元/年公办投入，不能重复计算。<br>按此精细化口径，<strong>中性满覆盖年化成本 6,565 亿元（0.47% GDP）</strong>，较此前 7,540 亿元粗算下修约 13%——主要因为 0–2 入托率从 45% 修正为 30.2%，6–12 岁按年龄梯度而非统一 60%。
+    </div>
+
+    <div class="factor-grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));">
+      <div class="factor-item" style="border-left:4px solid #C81D25;">
+        <h4>① 中性满覆盖年化：6,565 亿元</h4>
+        <p><strong>占 GDP 0.47%</strong>；面向 0–12 岁 1.66 亿存量，人均仅 <strong>3,960 元/年</strong>；0–2 / 3–5 / 6–12 分别 2,121 / 2,239 / 2,206 亿元。</p>
+      </div>
+      <div class="factor-item" style="border-left:4px solid #D97706;">
+        <h4>② 分年达产峰值：2030 年 4,994 亿</h4>
+        <p>2026 起步预算 <strong>1,970 亿元</strong>（0.14% GDP）→ 2030 达产峰值 <strong>4,994 亿元</strong>（0.30% GDP）→ 2050 随少子队列自然降至 <strong>3,236 亿元</strong>（0.11%）。</p>
+      </div>
+      <div class="factor-item" style="border-left:4px solid #1D5B9B;">
+        <h4>③ 扣静态税收回收后：0.21% GDP</h4>
+        <p>2030 年直接托育/课后岗位 <strong>350 万</strong>、带动女性新增就业 <strong>192 万</strong>、新增 GDP <strong>3,461 亿元</strong>；静态税收回收 1,593 亿元，净财政成本 <strong>3,402 亿元</strong>（0.21% GDP）。</p>
+      </div>
+      <div class="factor-item" style="border-left:4px solid #0F766E;">
+        <h4>④ 单孩补贴 6.27 万 vs 终身税现 24.6 万</h4>
+        <p>中性方案单孩 0–12 累计补贴 <strong>6.27 万元</strong>；按 3% 贴现的终身税收现值 <strong>24.6 万元</strong>，毛覆盖约 <strong>3.9×</strong>；政策托底情景 2026–2050 可多出生 <strong>2,792 万人</strong>。</p>
+      </div>
+    </div>
+
+    <h3 style="font-size:15px;margin:20px 0 4px;color:var(--text);">2026 年 0–12 岁分龄存量、真实使用率与财政成本（中性方案）</h3>
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>年龄段</th>
+            <th>存量（万人）</th>
+            <th>真实使用 / 参与率（中性）</th>
+            <th>参与人数（万人）</th>
+            <th>年财政成本（亿元）</th>
+            <th>成本构成</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>0–2 岁（全日制公托）</td>
+            <td>2,494</td>
+            <td>30.6%（家庭结构基准 30.2%；0 岁 24.2% / 1 岁 30.2% / 2 岁 36.2%）</td>
+            <td>763</td>
+            <td><strong>2,121</strong></td>
+            <td>2.78 万元/人/年 × 763 万</td>
+          </tr>
+          <tr>
+            <td>3–5 岁（免费公幼 + 延时）</td>
+            <td>2,875</td>
+            <td>在园 90%；延时占在园 55%（占同龄 49.5%）</td>
+            <td>在园 2,588 / 延时 1,423</td>
+            <td><strong>2,239</strong></td>
+            <td>免费化 0.70 万 × 2,588 万 + 延时 0.30 万 × 1,423 万</td>
+          </tr>
+          <tr>
+            <td>6–12 岁（课后 + 寒暑假）</td>
+            <td>11,208</td>
+            <td>课后 51.1% / 寒暑假 35.6%（随年龄递减）</td>
+            <td>课后 5,723 / 假期 3,987</td>
+            <td><strong>2,206</strong></td>
+            <td>0.26 万 × 5,723 万 + 0.18 万 × 3,987 万</td>
+          </tr>
+          <tr class="curr-row">
+            <td>0–12 岁合计</td>
+            <td>16,577</td>
+            <td>按真实需求，不是全员全覆盖</td>
+            <td>—</td>
+            <td><strong>6,565</strong></td>
+            <td>折合全部 0–12 岁人均 <strong>3,960 元/年</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="font-size:15px;margin:20px 0 4px;color:var(--text);">0–2 岁家庭照护结构分段：为什么中性入托率只有 30.2%</h3>
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead>
+          <tr><th>家庭类型</th><th>占 0–2 岁家庭</th><th>中性入托率</th><th>对总入托率贡献</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>双职工·无祖辈全天照护</td><td>20%</td><td>75%</td><td>15.0%</td></tr><tr><td>双职工·有祖辈部分帮带</td><td>30%</td><td>28%</td><td>8.4%</td></tr><tr><td>单职工/全职父母</td><td>30%</td><td>8%</td><td>2.4%</td></tr><tr><td>单亲/隔代/特殊困难</td><td>8%</td><td>40%</td><td>3.2%</td></tr><tr><td>农村留守及其他</td><td>12%</td><td>10%</td><td>1.2%</td></tr>
+          <tr class="curr-row"><td>合计</td><td>100%</td><td><strong>30.2%</strong></td><td><strong>30.2%</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:11.8px;color:var(--muted);margin-top:6px;">“双职工·有祖辈部分帮带”只按补充/半日托计入 28%，“单职工/全职父母”仅 8%，“农村留守及其他”仅 10%；只有无祖辈全天照护的双职工才达到 75%。三档情景对该结构分别乘 0.70 / 1.00 / 1.35 的意愿系数。<br><strong>6–12 岁单岁参与率（课后 / 寒暑假）：</strong>6 岁 65% / 50%、7 岁 63% / 48%、8 岁 60% / 45%、9 岁 54% / 38%、10 岁 48% / 32%、11 岁 42% / 27%、12 岁 34% / 18%——高龄儿童可自主居家，参与率随年龄递减。</p>
+
+    <h3 style="font-size:15px;margin:20px 0 4px;color:var(--text);">单位成本自下而上构建（2025 年不变价，万元/人/年）</h3>
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead>
+          <tr><th>阶段</th><th>全口径成本构建</th><th>既有投入 / 沉没成本</th><th>财政新增口径</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>0–2 岁全日制公托</td>
+            <td><strong>2.78</strong>：人员 2.04（师生比 1:4.5，全口径 9.2 万）+ 餐食 0.30 + 耗材 0.10 + 场地 0.20 + 管理 0.14</td>
+            <td>现有公办供给 &lt;2%，忽略</td>
+            <td><strong>2.78 万/参与儿童</strong></td>
+          </tr>
+          <tr>
+            <td>3–5 岁免费公幼 + 延时</td>
+            <td><strong>1.50</strong>：人员 1.09（师生比 1:9）+ 餐食 0.18 + 耗材 0.10 + 场地 0.10 + 管理 0.03</td>
+            <td>既有财政 0.80 + 家长缴费 0.60 + 运行缺口 0.10</td>
+            <td><strong>0.70 万免费化 + 0.30 万延时</strong>（延时仅 55% 在园儿童参与，均在园儿童平均 0.865 万）</td>
+          </tr>
+          <tr>
+            <td>6–12 岁课后 + 寒暑假</td>
+            <td><strong>0.26 + 0.18</strong>：课后 3 小时/天（1:18）+ 寒暑假 10 周（1:15），仅增量运营</td>
+            <td>校舍、在编教师已沉没，无新增专项投入</td>
+            <td><strong>0.26 万 × 课后参与 + 0.18 万 × 假期参与</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:11.8px;color:var(--muted);margin-top:6px;">全国均值已按城乡加权；一二线城市约 ×1.5–1.8，县域/农村约 ×0.7–0.8。师资成本含五险一金，0–2 岁师生比按托育机构标准 1:4.5（含保育员、育婴师与后勤支持）。</p>
+
+    <h3 style="font-size:15px;margin:20px 0 4px;color:var(--text);">2026 年满覆盖年化成本：三档情景对照</h3>
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>情景</th>
+            <th>0–2 入托率</th>
+            <th>3–5 在园 / 延时</th>
+            <th>6–12 课后 / 假期</th>
+            <th>参与人数（0–2 / 延时 / 课后，万）</th>
+            <th>年化成本（亿元）</th>
+            <th>% GDP</th>
+            <th>对应岗位（万）</th>
+            <th>扣税收回收净成本（亿元）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>保守托底</td><td>21.4%</td><td>86% / 42%</td><td>38.3% / 26.7%</td><td>534 / 1,039 / 4,292</td><td><strong>5,182</strong></td><td>0.37%</td><td>337</td><td>3,564</td></tr><tr class="curr-row"><td>中性普惠（正向循环基准包）</td><td>30.6%</td><td>90% / 55%</td><td>51.1% / 35.6%</td><td>763 / 1,423 / 5,723</td><td><strong>6,565</strong></td><td>0.47%</td><td>464</td><td>4,459</td></tr><tr><td>高覆盖对标</td><td>41.3%</td><td>94% / 70%</td><td>65.4% / 45.5%</td><td>1,030 / 1,892 / 7,326</td><td><strong>8,146</strong></td><td>0.58%</td><td>611</td><td>5,479</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:11.8px;color:var(--muted);margin-top:6px;">旧口径 7,540 亿元位于中性（6,565）与高覆盖（8,146）之间；若按 0–12 岁全员满负荷、不计使用率粗算，毛成本约 1.6 万亿元/年，约是精细化中性口径的 2.5 倍。</p>
+
+    <h3 style="font-size:15px;margin:20px 0 4px;color:var(--text);">中性方案分年预算（2026–2030 达产，随后随队列收缩自动下降）</h3>
     <div class="table-scroll">
       <table class="data-table">
         <thead>
           <tr>
             <th>年份</th>
-            <th>0–2 / 3–5 / 6–11 岁存量</th>
-            <th>0–11 岁合计</th>
-            <th>保守普及纯新增<br><span style="font-size:10px;font-weight:500;">(30% / 80% / 45%)</span></th>
-            <th>中性主流纯新增<br><span style="font-size:10px;font-weight:500;">(45% / 90% / 60%)</span></th>
-            <th>高覆盖纯新增<br><span style="font-size:10px;font-weight:500;">(65% / 95% / 75%)</span></th>
-            <th>中性吸纳岗位</th>
+            <th>0–12 存量（万）</th>
+            <th>目标年化（亿元）</th>
+            <th>达产率</th>
+            <th>当年预算（亿元）</th>
+            <th>预算 % GDP</th>
+            <th>托育岗位（万）</th>
+            <th>女性新增就业（万）</th>
+            <th>静态税收回收（亿元）</th>
+            <th>净财政成本（亿元）</th>
           </tr>
         </thead>
         <tbody>
-          <tr class="curr-row">
-            <td>2026（起步峰）</td>
-            <td>2,510 / 2,902 / <strong>9,439 万</strong></td>
-            <td>1.49 亿</td>
-            <td>5,645 亿</td>
-            <td><strong>7,540 亿</strong> <span style="font-size:11px;color:var(--muted);">(毛 9,629 亿)</span></td>
-            <td>9,684 亿</td>
-            <td><strong>~860 万</strong></td>
-          </tr>
-          <tr>
-            <td>2030</td>
-            <td>2,007 / 2,288 / 6,500 万</td>
-            <td>1.08 亿</td>
-            <td>4,283 亿</td>
-            <td><strong>5,725 亿</strong> <span style="font-size:11px;color:var(--muted);">(毛 7,373 亿)</span></td>
-            <td>7,368 亿</td>
-            <td>~650 万</td>
-          </tr>
-          <tr>
-            <td>2035</td>
-            <td>1,744 / 1,886 / 4,596 万</td>
-            <td>8,226 万</td>
-            <td>3,452 亿</td>
-            <td><strong>4,627 亿</strong> <span style="font-size:11px;color:var(--muted);">(毛 5,985 亿)</span></td>
-            <td>5,980 亿</td>
-            <td>~520 万</td>
-          </tr>
-          <tr>
-            <td>2040</td>
-            <td>1,638 / 1,684 / 3,729 万</td>
-            <td>7,051 万</td>
-            <td>3,074 亿</td>
-            <td><strong>4,132 亿</strong> <span style="font-size:11px;color:var(--muted);">(毛 5,344 亿)</span></td>
-            <td>5,360 亿</td>
-            <td>~460 万</td>
-          </tr>
-          <tr>
-            <td>2050</td>
-            <td>1,468 / 1,578 / 3,250 万</td>
-            <td>6,297 万</td>
-            <td>2,775 亿</td>
-            <td><strong>3,722 亿</strong> <span style="font-size:11px;color:var(--muted);">(毛 4,858 亿)</span></td>
-            <td>4,819 亿</td>
-            <td>~410 万</td>
-          </tr>
+          <tr><td>2026</td><td>16,577</td><td>6,565</td><td>30%</td><td><strong>1,970</strong></td><td>0.14%</td><td>139</td><td>77</td><td>632</td><td>1,338</td></tr><tr><td>2027</td><td>15,440</td><td>6,105</td><td>50%</td><td><strong>3,052</strong></td><td>0.21%</td><td>214</td><td>119</td><td>976</td><td>2,076</td></tr><tr><td>2028</td><td>14,495</td><td>5,739</td><td>70%</td><td><strong>4,017</strong></td><td>0.26%</td><td>281</td><td>156</td><td>1,284</td><td>2,733</td></tr><tr><td>2029</td><td>13,307</td><td>5,368</td><td>85%</td><td><strong>4,562</strong></td><td>0.29%</td><td>317</td><td>175</td><td>1,454</td><td>3,109</td></tr><tr class="curr-row"><td>2030</td><td>12,215</td><td>4,994</td><td>100%</td><td><strong>4,994</strong></td><td>0.30%</td><td>350</td><td>192</td><td>1,592</td><td>3,402</td></tr><tr><td>2035</td><td>9,084</td><td>4,012</td><td>100%</td><td><strong>4,012</strong></td><td>0.21%</td><td>279</td><td>151</td><td>1,270</td><td>2,742</td></tr><tr><td>2040</td><td>7,733</td><td>3,566</td><td>100%</td><td><strong>3,566</strong></td><td>0.16%</td><td>248</td><td>133</td><td>1,126</td><td>2,440</td></tr><tr><td>2045</td><td>7,186</td><td>3,415</td><td>100%</td><td><strong>3,415</strong></td><td>0.14%</td><td>237</td><td>127</td><td>1,076</td><td>2,339</td></tr><tr><td>2050</td><td>6,844</td><td>3,236</td><td>100%</td><td><strong>3,236</strong></td><td>0.11%</td><td>222</td><td>120</td><td>1,018</td><td>2,218</td></tr>
         </tbody>
       </table>
     </div>
-    <p style="font-size:11.8px;color:var(--muted);margin-top:8px;">单孩年均成本参数（全国均值）：0–2 岁全日制公托 <strong>2.8 万/年</strong>（纯新增）、3–5 岁免费公幼+延时 <strong>1.5 万/年</strong>（纯新增 0.7 万/年）、6–11 岁课后+寒暑假托管 <strong>0.45 万/年</strong>（纯新增）；一二线城市约 ×1.5–1.8。</p>
+    <p style="font-size:11.8px;color:var(--muted);margin-top:6px;">达产节奏假设：2026 年 30% → 2027 年 50% → 2028 年 70% → 2029 年 85% → 2030 年 100%。2026–2050 累计预算 <strong>9.28 万亿元</strong>，扣除静态税收回收后 <strong>6.34 万亿元</strong>；预算占 GDP 比重在 2030 年见顶 0.30%，2050 年降至 0.11%。</p>
 
-    <div class="factor-grid" style="margin-top:16px;grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
+    <div class="factor-grid" style="margin-top:16px;">
       <div class="factor-item" style="border-left:4px solid #0F766E;">
-        <h4 style="color:#0F766E;">① 财政乘数（类“以工代赈”）</h4>
-        <p style="font-size:12.6px;line-height:1.58;">2026 起步峰中性纯新增仅 <strong>~7,540 亿元（GDP 的 ~0.55%）</strong>，2040 年随少子队列自然降至 <strong>~4,132 亿元</strong>；资金直接转化为保育员、幼教与后勤就业，并吸纳少子化冗余师资。</p>
+        <h4 style="color:#0F766E;">① 就业与女性劳动供给（“以工代赈”式乘数）</h4>
+        <p>2030 年托育/课后直接岗位 <strong>350 万</strong>（2026 满覆盖 464 万），可吸纳少子化冗余幼师；带动 <strong>192 万</strong>母亲新增就业，新增 GDP <strong>3,461 亿元</strong>，静态税收回收 1,593 亿元。</p>
       </div>
       <div class="factor-item" style="border-left:4px solid #1D5B9B;">
-        <h4 style="color:#1D5B9B;">② 解放双职工劳动力</h4>
-        <p style="font-size:12.6px;line-height:1.58;">把 0–12 岁最耗时的看护从“女性辞职 / 老人硬扛”转为社会化分工，显著降低职场生育惩罚、提高女性劳动参与率与家庭抗风险能力。</p>
+        <h4 style="color:#1D5B9B;">② 财政可持续：先升后降，不滚雪球</h4>
+        <p>年度预算 2026 年 1,970 亿 → 2030 峰值 <strong>4,994 亿（0.30% GDP）</strong> → 2050 年 <strong>3,236 亿（0.11% GDP）</strong>。峰值仍远低于北欧/法国 2.5%–3.5% GDP 的家庭公共支出，且 2030 年后队列收缩会自动减负。</p>
       </div>
       <div class="factor-item" style="border-left:4px solid #7C3AED;">
-        <h4 style="color:#6D28D9;">③ 缓释人口坍塌与资产下行</h4>
-        <p style="font-size:12.6px;line-height:1.58;">V2 模型中若远期 TFR 从 <strong>0.82 → 1.05</strong>，2100 年可<strong>多留住 ~8,200 万人</strong>（4.87→5.69 亿）、中位年龄低 <strong>~5 岁</strong>（77.3→72.1 岁）、跌破 10 亿延后 <strong>3 年</strong>（2067→2070）。</p>
+        <h4 style="color:#6D28D9;">③ 人口与资产回报：多留住 2,792 万新生儿</h4>
+        <p>若同步推进婚嫁/居住/职场改革，使 TFR 从主航道 0.82 回到政策托底 1.05，2026–2050 累计多出生 <strong>2,792 万</strong>，边际公托成本仅 <strong>5.1 万元/人</strong>；对应 2100 年多留住约 8,200 万人、中位年龄低约 5 岁、破 10 亿推迟 3 年。</p>
       </div>
     </div>
 
-    <div class="coord-callout" style="margin-top:14px;">
-      <strong>现实边界：</strong>台湾（准公托 ~2,860 元/月）与韩国（高覆盖普惠托育）表明，<strong>仅做 0–3 岁托育不足以单独拉回生育率</strong>；必须延伸至 3–12 岁课后托管并同步缓解超长工时、教育内卷与婚嫁/居住成本，才能形成闭环。
+    <h3 style="font-size:15px;margin:20px 0 4px;color:var(--text);">收益怎么测算：乘数法 + 女性劳动供给 + 终身财政账，以及占财政支出的比例</h3>
+    <p style="font-size:12.2px;color:var(--sub);margin-bottom:6px;">按 2025 年全国一般公共预算支出约 <strong>30 万亿元</strong>（四本账全口径约 50 万亿元）静态口径：中性满覆盖 6,565 亿元占一般公共预算支出 <strong>2.19%</strong>；2030 年达产峰值 4,994 亿占 <strong>1.67%</strong>；即使按“小一万亿”上限 1 万亿元，也仅占 <strong>3.33%</strong>（占 GDP 0.74%），远低于北欧/法国 2.5%–3.5% GDP 的家庭公共支出。现有 3,600 元/年现金育儿补贴约 900–1,000 亿元（占财政约 0.3%），公托中性方案约为其 6–7 倍，但仍在财政可承受区间。</p>
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>投入情景</th>
+            <th>年投入<br>（亿元）</th>
+            <th>占当年 GDP</th>
+            <th>占一般公共<br>预算支出</th>
+            <th>托育/课后<br>岗位（万）</th>
+            <th>女性新增<br>就业（万）</th>
+            <th>年度 GDP 带动（亿元）<br><span style="font-size:10px;font-weight:500;">基准 / 乘数 1.1–1.5 区间</span></th>
+            <th>静态税收回收（亿元）<br><span style="font-size:10px;font-weight:500;">基准 / 区间</span></th>
+            <th>净财政成本（亿元）<br><span style="font-size:10px;font-weight:500;">基准 / 区间</span></th>
+            <th>净成本占<br>财政支出</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>中性满覆盖（2026）</td><td><strong>6,565</strong></td><td>0.47%</td><td>2.19%</td><td>464</td><td>257</td><td>13,164<br><span style='font-size:10.5px;color:var(--muted);'>(11,851–14,477)</span></td><td>2,106<br><span style='font-size:10.5px;color:var(--muted);'>(1,896–2,316)</span></td><td>4,459<br><span style='font-size:10.5px;color:var(--muted);'>(4,249–4,669)</span></td><td><strong>1.49%</strong></td></tr><tr><td>中性达产峰值（2030）</td><td><strong>4,994</strong></td><td>0.30%</td><td>1.67%</td><td>350</td><td>192</td><td>9,953<br><span style='font-size:10.5px;color:var(--muted);'>(8,954–10,952)</span></td><td>1,592<br><span style='font-size:10.5px;color:var(--muted);'>(1,433–1,752)</span></td><td>3,402<br><span style='font-size:10.5px;color:var(--muted);'>(3,242–3,561)</span></td><td><strong>1.13%</strong></td></tr><tr><td>高覆盖对标（2026）</td><td><strong>8,146</strong></td><td>0.58%</td><td>2.71%</td><td>611</td><td>338</td><td>16,669<br><span style='font-size:10.5px;color:var(--muted);'>(15,040–18,298)</span></td><td>2,667<br><span style='font-size:10.5px;color:var(--muted);'>(2,406–2,928)</span></td><td>5,479<br><span style='font-size:10.5px;color:var(--muted);'>(5,218–5,740)</span></td><td><strong>1.83%</strong></td></tr><tr class="curr-row"><td>1 万亿元上限（中性结构线性放大，对照 2025 GDP）</td><td><strong>10,000</strong></td><td>0.74%</td><td>3.33%</td><td>707</td><td>391</td><td>20,052<br><span style='font-size:10.5px;color:var(--muted);'>(18,052–22,052)</span></td><td>3,208<br><span style='font-size:10.5px;color:var(--muted);'>(2,888–3,528)</span></td><td>6,792<br><span style='font-size:10.5px;color:var(--muted);'>(6,472–7,112)</span></td><td><strong>2.26%</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:11.8px;color:var(--muted);margin-top:8px;"><strong>测算公式：</strong>① 短期需求侧乘数：ΔGDP = k × ΔG（k 取 1.1–1.5，基准 1.3），税收回收 = ΔGDP × 16%；② 中期供给侧：新增母亲就业 × 18 万元/人 GDP，再 × 16% 税负；③ 年度 GDP 带动为需求侧+供给侧合计，两口径存在部分重叠，仅用于量级参照，不等同于长期净福利；④ 长期终身账：单孩 0–12 累计补贴 6.27 万元，vs 终身税收现值 24.6 万元（3% 贴现、75% 就业率、16% 税负），毛覆盖 <strong>3.9×</strong>；政策托底多出生 2,792 万人，边际公托成本 5.1 万元/人，边际覆盖约 <strong>4.8×</strong>。</p>
+
+    <div class="coord-callout warn" style="margin-top:14px;">
+      <strong>现实边界与口径提示：</strong>① 公托是“正向循环”的<strong>必要财政底座，但不是充分条件</strong>——台湾（准公托约 2,860 元/月）与韩国的高覆盖托育表明，仅解决“有人看”不足以单独把 TFR 拉回 1.05，必须同步缓解超长工时、教育内卷、婚嫁/住房成本与职场生育惩罚；② 本模型为<strong>2025 年不变价、全国均值、静态税收回收</strong>，未计二次乘数，也未扣除未来教育/医疗/养老等其他公共服务成本；③ 单孩终身税收覆盖为毛口径，用于判断量级而非精算财政净收益；④ 乘数法测的是短期需求侧，若产能过剩、地方财政紧张或仅替代家庭原有私人托育支出，实际乘数可能低于 1.1–1.5 区间。参数与逐年代码见 <code>scripts/model_childcare.py</code>，可自行调整重算。
     </div>
   </section>
+
 
   <!-- STRUCTURAL DRIVERS & MILESTONE TABLE -->
   <section class="section-card">

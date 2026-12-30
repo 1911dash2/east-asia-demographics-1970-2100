@@ -399,14 +399,18 @@ def pack_pyramid_5yr(male, female):
     f_bins.append(round(female[100], 3))
     return {"male": m_bins, "female": f_bins}
 
-def simulate_china(scenario, capture_pyramids=False):
+def simulate_china(scenario, capture_pyramids=False, capture_youth=False):
     male, female = build_china_2025_pyramid()
     med_2025 = calc_median_age(male, female)
     chn_med_anchors = dict(CHN_MED_AGE_HIST_ANCHORS)
     chn_med_anchors[2025] = med_2025
     pyramids = {}
+    youth = {}
     if capture_pyramids:
         pyramids[2025] = pack_pyramid_5yr(male, female)
+    if capture_youth:
+        # Ages 0..12 (millions) at each year-end, consistent with the cohort-component engine
+        youth[2025] = [male[a] + female[a] for a in range(13)]
     # Exact binary search for 2025 mort_mult so 2025 deaths == 11.31M (CDR 8.04‰)
     lo_m, hi_m = 0.4, 3.0
     for _ in range(40):
@@ -543,6 +547,10 @@ def simulate_china(scenario, capture_pyramids=False):
         }
         if capture_pyramids and y in PYRAMID_YEARS:
             pyramids[y] = pack_pyramid_5yr(male, female)
+        if capture_youth:
+            youth[y] = [male[a] + female[a] for a in range(13)]
+    if capture_youth:
+        return results, youth
     if capture_pyramids:
         return results, pyramids
     return results

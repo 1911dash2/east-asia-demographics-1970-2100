@@ -20,6 +20,12 @@ os.makedirs(OUT_DIR, exist_ok=True)
 with open(DATA_PATH, "r", encoding="utf-8") as f:
     D = json.load(f)
 
+CC_PATH = str(ROOT_DIR / "data" / "childcare_cost_2026_2050.json")
+CC = None
+if os.path.exists(CC_PATH):
+    with open(CC_PATH, "r", encoding="utf-8") as f:
+        CC = json.load(f)
+
 S = D["series"]
 PEAKS = D["meta"]["peaks"]
 YEARS = [r["year"] for r in S["CHN_baseline"]]
@@ -935,10 +941,111 @@ def build_chart5():
     return out_p
 
 
+def build_chart6():
+    """普惠公托（0–12 岁）中性方案年度预算与分龄成本结构（2026–2050）。"""
+    if CC is None:
+        print("Skip chart6: data/childcare_cost_2026_2050.json not found; run scripts/model_childcare.py first.")
+        return None
+    W, H = 1320, 760
+    el = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" style="width:100%;height:auto;max-width:{W}px;display:block;margin:0 auto;" font-family="{FONT_STACK}">',
+        f'<rect width="{W}" height="{H}" fill="{C["bg"]}"/>',
+        f'<text x="36" y="40" font-size="22" font-weight="800" fill="{C["text"]}">图六：普惠公托（0–12 岁）中性方案年度预算与分龄成本结构（2026–2050）</text>',
+        f'<text x="36" y="64" font-size="12.8" fill="{C["sub"]}">不再按“792 万新生儿 × 单孩成本”粗算：单岁队列 × 分龄真实使用率 × 分项单位成本 − 既有公办投入；2026 年起步 30% → 2030 年达产 100%，2025 年不变价。</text>',
+    ]
+    # Legend
+    leg = [
+        ("#C81D25", "0–2 岁全日制公托"),
+        ("#D97706", "3–5 岁免费公幼 + 延时"),
+        ("#1D5B9B", "6–12 岁课后 + 寒暑假"),
+    ]
+    lx = 36
+    for col, txt in leg:
+        el.append(f'<rect x="{lx}" y="82" width="16" height="12" rx="2" fill="{col}" fill-opacity="0.92"/>')
+        el.append(f'<text x="{lx + 22}" y="93" font-size="11.5" font-weight="600" fill="{C["text"]}">{esc(txt)}</text>')
+        lx += 210
+    el.append('<line x1="670" y1="88" x2="700" y2="88" stroke="#475569" stroke-width="2.2" stroke-dasharray="6,4"/>')
+    el.append(f'<text x="706" y="93" font-size="11.5" font-weight="600" fill="{C["text"]}">满覆盖年化目标（未计达产进度）</text>')
+
+    p = Panel(100, 150, 900, 430, 2026, 2051, 0, 7000)
+    draw_frame(
+        el, p,
+        "年度财政预算（堆叠柱）与满覆盖年化目标（虚线）",
+        "预算在 2030 年达产后见顶，随后随 0–12 岁队列收缩自动下降",
+        [(y, str(y)) for y in [2026, 2030, 2035, 2040, 2045, 2050]],
+        [(v, f"{v:,}") for v in range(0, 7001, 1000)],
+        "年份（2026–2050）",
+        "年度财政预算 / 目标年化（亿元，2025 年不变价）",
+        forecast_x=None,
+    )
+    series = CC["neutral_series"]
+    bar_w = 22.0
+    for r in series:
+        x = p.px(r["year"]) - bar_w / 2.0
+        parts = [
+            (r["cost_u3_yi"] * r["ramp"], "#C81D25"),
+            (r["cost_pre_yi"] * r["ramp"], "#D97706"),
+            (r["cost_sch_yi"] * r["ramp"], "#1D5B9B"),
+        ]
+        cum = 0.0
+        for val, col in parts:
+            top = cum + val
+            y_top = p.py(top)
+            y_bot = p.py(cum)
+            el.append(f'<rect x="{x:.1f}" y="{y_top:.1f}" width="{bar_w:.1f}" height="{max(0.0, y_bot - y_top):.1f}" fill="{col}" fill-opacity="0.88"/>')
+            cum = top
+
+    # Target full-coverage line
+    xs = [r["year"] for r in series]
+    ys = [r["cost_target_yi"] for r in series]
+    el.append(p.polyline(xs, ys, "#475569", 2.4, "6,4"))
+    # Key callout at the 2030 peak
+    r2030 = next(r for r in series if r["year"] == 2030)
+    callout(el, p, 2030, r2030["cost_budget_yi"], 30, -64, ["2030 达产峰值 4,994 亿", "占 GDP 0.30%"], "#B45309")
+    el.append(f'<text x="36" y="632" font-size="12.2" font-weight="700" fill="{C["text"]}">关键节点：2026 起步预算 1,970 亿元（0.14% GDP）→ 2030 达产峰值 4,994 亿元（0.30% GDP）→ 2050 年 3,236 亿元（0.11% GDP）</text>')
+
+    # Right summary card
+    cx, cy, cw, ch = 1030, 150, 254, 430
+    el.append(f'<rect x="{cx}" y="{cy}" width="{cw}" height="{ch}" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>')
+    el.append(f'<text x="{cx + 16}" y="{cy + 26}" font-size="14" font-weight="800" fill="{C["text"]}">正向循环账本（2030）</text>')
+    el.append(f'<text x="{cx + 16}" y="{cy + 44}" font-size="10.8" fill="{C["muted"]}">中性方案达产年 · 2025 年不变价</text>')
+    rows = [
+        ("年度财政预算", "4,994 亿元", "#C81D25"),
+        ("占 GDP 比重", "0.30%", "#C81D25"),
+        ("扣税收回收净成本", "3,402 亿元", "#1D5B9B"),
+        ("净成本占 GDP", "0.21%", "#1D5B9B"),
+        ("托育 / 课后岗位", "350 万人", "#0F766E"),
+        ("女性新增就业", "192 万人", "#0F766E"),
+        ("新增 GDP", "3,461 亿元", "#0F766E"),
+        ("单孩 0–12 累计补贴", "6.27 万元", "#7C3AED"),
+        ("终身税收现值（3%）", "24.6 万元", "#7C3AED"),
+        ("毛税收覆盖倍数", "3.9×", "#7C3AED"),
+        ("2026–2050 多出生", "2,792 万人", "#7C3AED"),
+    ]
+    ry = cy + 72
+    for label, val, col in rows:
+        el.append(f'<text x="{cx + 16}" y="{ry}" font-size="11.2" fill="{C["sub"]}">{esc(label)}</text>')
+        el.append(f'<text x="{cx + cw - 16}" y="{ry}" text-anchor="end" font-size="12.2" font-weight="800" fill="{col}">{esc(val)}</text>')
+        el.append(f'<line x1="{cx + 16}" y1="{ry + 7}" x2="{cx + cw - 16}" y2="{ry + 7}" stroke="#F1F5F9" stroke-width="1"/>')
+        ry += 32
+
+    el.append(f'<text x="36" y="646" font-size="11.2" fill="{C["muted"]}">口径说明：0–2 岁入托率由家庭照护结构分段加总（中性约 30%）；3–5 岁免费化覆盖在园儿童，延时仅覆盖约 55% 在园家庭；6–12 岁课后/假期参与率随年龄递减。</text>')
+    el.append(f'<text x="36" y="668" font-size="11.2" fill="{C["muted"]}">预算 = 满覆盖目标 × 分年达产率（2026:30% / 2027:50% / 2028:70% / 2029:85% / 2030+:100%）。净成本已扣静态税收回收（支出乘数 1.3×16% + 女性新增就业 16%），未计二次乘数与其他公共服务成本。</text>')
+    el.append(f'<text x="36" y="690" font-size="11.2" fill="{C["muted"]}">数据与模型：scripts/model_childcare.py → data/childcare_cost_2026_2050.json；人口分母来自本项目 V2 单岁组队列（2025 实测校准，主航道 TFR→0.82）。</text>')
+    el.append(f'<text x="36" y="712" font-size="11.2" font-weight="600" fill="#1D5B9B">财政占比：按 2025 年全国一般公共预算支出约 30 万亿元计，中性满覆盖 6,565 亿占 2.19%、2030 峰值 4,994 亿占 1.67%、1 万亿上限占 3.33%；扣静态税收回收后净成本分别占 1.49% / 1.13% / 2.26%。</text>')
+    el.append("</svg>")
+
+    out_p = os.path.join(OUT_DIR, "chart6_childcare_cost_2026_2050.svg")
+    with open(out_p, "w", encoding="utf-8") as f:
+        f.write("\n".join(el))
+    return out_p
+
+
 if __name__ == "__main__":
     p1 = build_chart1()
     p2 = build_chart2()
     p3 = build_chart3()
     p4 = build_chart4()
     p5 = build_chart5()
-    print("Generated SVGs:", p1, p2, p3, p4, p5)
+    p6 = build_chart6()
+    print("Generated SVGs:", p1, p2, p3, p4, p5, p6 if p6 else "(chart6 skipped)")

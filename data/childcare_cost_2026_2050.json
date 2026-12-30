@@ -1,0 +1,5675 @@
+{
+  "meta": {
+    "generated_by": "scripts/model_childcare.py",
+    "base_year": 2025,
+    "price_basis": "2025年不变价",
+    "unit_cost_build": {
+      "u3": {
+        "staff_ratio": 4.5,
+        "loaded_staff_cost": 9.2,
+        "personnel": 2.044,
+        "meals": 0.3,
+        "materials": 0.1,
+        "facility_utilities": 0.2,
+        "admin_insurance_training": 0.14
+      },
+      "preschool": {
+        "staff_ratio": 9.0,
+        "loaded_staff_cost": 9.8,
+        "personnel": 1.089,
+        "meals": 0.18,
+        "materials": 0.1,
+        "facility": 0.1,
+        "admin": 0.03,
+        "gross": 1.5,
+        "existing_public_funding": 0.8,
+        "current_parent_fee": 0.6,
+        "operating_gap": 0.1,
+        "free_tuition_increment": 0.7,
+        "extended_hours_increment": 0.3
+      },
+      "school_age": {
+        "term_after_school": 0.26,
+        "vacation_care": 0.18
+      }
+    },
+    "u3_segments": [
+      {
+        "name": "双职工·无祖辈全天照护",
+        "share": 0.2,
+        "neutral_takeup": 0.75
+      },
+      {
+        "name": "双职工·有祖辈部分帮带",
+        "share": 0.3,
+        "neutral_takeup": 0.28
+      },
+      {
+        "name": "单职工/全职父母",
+        "share": 0.3,
+        "neutral_takeup": 0.08
+      },
+      {
+        "name": "单亲/隔代/特殊困难",
+        "share": 0.08,
+        "neutral_takeup": 0.4
+      },
+      {
+        "name": "农村留守及其他",
+        "share": 0.12,
+        "neutral_takeup": 0.1
+      }
+    ],
+    "u3_base_takeup": 0.302,
+    "u3_age_profile": {
+      "0": 0.8,
+      "1": 1.0,
+      "2": 1.2
+    },
+    "school_term_rate": {
+      "6": 0.65,
+      "7": 0.63,
+      "8": 0.6,
+      "9": 0.54,
+      "10": 0.48,
+      "11": 0.42,
+      "12": 0.34
+    },
+    "school_vac_rate": {
+      "6": 0.5,
+      "7": 0.48,
+      "8": 0.45,
+      "9": 0.38,
+      "10": 0.32,
+      "11": 0.27,
+      "12": 0.18
+    },
+    "scenarios": {
+      "conservative": {
+        "label": "保守托底",
+        "desc": "仅覆盖双职工刚需与已有公办基础，延时/课后按低意愿推进",
+        "u3_factor": 0.7,
+        "pre_enrollment": 0.86,
+        "pre_extended_rate": 0.42,
+        "school_factor": 0.75
+      },
+      "neutral": {
+        "label": "中性普惠（正向循环基准包）",
+        "desc": "0–2 按家庭照护结构真实入托，3–5 免费公办+延时，6–12 按年龄梯度课后/假期托管",
+        "u3_factor": 1.0,
+        "pre_enrollment": 0.9,
+        "pre_extended_rate": 0.55,
+        "school_factor": 1.0
+      },
+      "high": {
+        "label": "高覆盖对标",
+        "desc": "对标东亚高覆盖普惠体系，0–2 入托率与延时/课后覆盖显著提升",
+        "u3_factor": 1.35,
+        "pre_enrollment": 0.94,
+        "pre_extended_rate": 0.7,
+        "school_factor": 1.28
+      }
+    },
+    "ramp": {
+      "2026": 0.3,
+      "2027": 0.5,
+      "2028": 0.7,
+      "2029": 0.85
+    },
+    "macro": {
+      "gdp_2025_yi": 134.9,
+      "gdp_growth": {
+        "2026": 0.045,
+        "2027": 0.042,
+        "2028": 0.04,
+        "2029": 0.038,
+        "2030": 0.036000000000000004,
+        "2031": 0.034999999999999996,
+        "2032": 0.033999999999999996,
+        "2033": 0.032999999999999995,
+        "2034": 0.032,
+        "2035": 0.030999999999999996,
+        "2036": 0.03,
+        "2037": 0.028999999999999998,
+        "2038": 0.028,
+        "2039": 0.028,
+        "2040": 0.028,
+        "2041": 0.027200000000000002,
+        "2042": 0.0264,
+        "2043": 0.0256,
+        "2044": 0.0248,
+        "2045": 0.024,
+        "2046": 0.0232,
+        "2047": 0.0224,
+        "2048": 0.0216,
+        "2049": 0.0208,
+        "2050": 0.02
+      },
+      "gdp_per_worker_wan": 18.0,
+      "tax_gdp_ratio": 0.16,
+      "spending_multiplier": 1.3,
+      "female_lfp_entry": {
+        "u3": 0.12,
+        "pre_ext": 0.03,
+        "school_term": 0.018,
+        "school_vac": 0.005
+      },
+      "lifetime": {
+        "working_years": 40,
+        "employment_rate": 0.75,
+        "discount_rate": 0.03,
+        "start_age": 25
+      }
+    }
+  },
+  "key_years": [
+    {
+      "year": 2026,
+      "scenario": "neutral",
+      "stock_m": 165.77,
+      "stock_u3_m": 24.94,
+      "stock_pre_m": 28.75,
+      "stock_sch_m": 112.08,
+      "participants_u3_m": 7.63,
+      "participants_pre_enrolled_m": 25.88,
+      "participants_pre_ext_m": 14.23,
+      "participants_term_m": 57.23,
+      "participants_vac_m": 39.87,
+      "cost_u3_yi": 2120.7,
+      "cost_pre_yi": 2238.6,
+      "cost_pre_tuition_yi": 1811.6,
+      "cost_pre_ext_yi": 427.0,
+      "cost_sch_yi": 2205.8,
+      "cost_target_yi": 6565.0,
+      "ramp": 0.3,
+      "cost_budget_yi": 1969.5,
+      "cost_per_child_yuan": 3960.0,
+      "jobs_m": 4.641,
+      "jobs_wan": 464.0,
+      "female_new_workers_wan": 257.0,
+      "female_gdp_yi": 4629.6,
+      "tax_female_yi": 740.7,
+      "tax_spending_yi": 1365.5,
+      "tax_offset_yi": 2106.3,
+      "net_cost_target_yi": 4458.8,
+      "jobs_budget_wan": 139.0,
+      "female_new_workers_budget_wan": 77.0,
+      "tax_offset_budget_yi": 631.9,
+      "net_cost_budget_yi": 1337.6,
+      "gdp_yi": 141.0,
+      "pct_gdp_target": 0.00466,
+      "pct_gdp_budget": 0.0014,
+      "pct_gdp_net_target": 0.00316,
+      "pct_gdp_net_budget": 0.00095,
+      "gdp_uplift_multiplier_yi": 8534.6,
+      "gdp_uplift_total_yi": 13164.1,
+      "gdp_uplift_total_budget_yi": 3949.2,
+      "pct_fiscal_target": 0.02188,
+      "pct_fiscal_budget": 0.00657,
+      "pct_fiscal_net_target": 0.01486,
+      "pct_fiscal_net_budget": 0.00446,
+      "pct_fiscal_four_target": 0.01313,
+      "pct_fiscal_four_net_target": 0.00892,
+      "u3_by_age": [
+        {
+          "age": 0,
+          "population_m": 7.78,
+          "takeup": 0.242,
+          "participants_m": 1.88,
+          "cost_yi": 522.3
+        },
+        {
+          "age": 1,
+          "population_m": 7.76,
+          "takeup": 0.302,
+          "participants_m": 2.35,
+          "cost_yi": 651.9
+        },
+        {
+          "age": 2,
+          "population_m": 9.39,
+          "takeup": 0.362,
+          "participants_m": 3.4,
+          "cost_yi": 946.5
+        }
+      ],
+      "school_by_age": [
+        {
+          "age": 6,
+          "population_m": 11.82,
+          "term_rate": 0.65,
+          "vac_rate": 0.5,
+          "term_participants_m": 7.68,
+          "vac_participants_m": 5.91,
+          "cost_yi": 306.1
+        },
+        {
+          "age": 7,
+          "population_m": 14.43,
+          "term_rate": 0.63,
+          "vac_rate": 0.48,
+          "term_participants_m": 9.09,
+          "vac_participants_m": 6.92,
+          "cost_yi": 360.9
+        },
+        {
+          "age": 8,
+          "population_m": 15.0,
+          "term_rate": 0.6,
+          "vac_rate": 0.45,
+          "term_participants_m": 9.0,
+          "vac_participants_m": 6.75,
+          "cost_yi": 355.4
+        },
+        {
+          "age": 9,
+          "population_m": 17.38,
+          "term_rate": 0.54,
+          "vac_rate": 0.38,
+          "term_participants_m": 9.38,
+          "vac_participants_m": 6.6,
+          "cost_yi": 362.9
+        },
+        {
+          "age": 10,
+          "population_m": 18.54,
+          "term_rate": 0.48,
+          "vac_rate": 0.32,
+          "term_participants_m": 8.9,
+          "vac_participants_m": 5.93,
+          "cost_yi": 338.1
+        },
+        {
+          "age": 11,
+          "population_m": 16.34,
+          "term_rate": 0.42,
+          "vac_rate": 0.27,
+          "term_participants_m": 6.86,
+          "vac_participants_m": 4.41,
+          "cost_yi": 257.8
+        },
+        {
+          "age": 12,
+          "population_m": 18.59,
+          "term_rate": 0.34,
+          "vac_rate": 0.18,
+          "term_participants_m": 6.32,
+          "vac_participants_m": 3.35,
+          "cost_yi": 224.6
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "scenario": "neutral",
+      "stock_m": 154.4,
+      "stock_u3_m": 22.79,
+      "stock_pre_m": 27.69,
+      "stock_sch_m": 103.93,
+      "participants_u3_m": 6.91,
+      "participants_pre_enrolled_m": 24.92,
+      "participants_pre_ext_m": 13.7,
+      "participants_term_m": 52.67,
+      "participants_vac_m": 36.59,
+      "cost_u3_yi": 1921.5,
+      "cost_pre_yi": 2155.3,
+      "cost_pre_tuition_yi": 1744.2,
+      "cost_pre_ext_yi": 411.1,
+      "cost_sch_yi": 2027.9,
+      "cost_target_yi": 6104.7,
+      "ramp": 0.5,
+      "cost_budget_yi": 3052.4,
+      "cost_per_child_yuan": 3954.0,
+      "jobs_m": 4.27,
+      "jobs_wan": 427.0,
+      "female_new_workers_wan": 237.0,
+      "female_gdp_yi": 4268.7,
+      "tax_female_yi": 683.0,
+      "tax_spending_yi": 1269.8,
+      "tax_offset_yi": 1952.8,
+      "net_cost_target_yi": 4152.0,
+      "jobs_budget_wan": 214.0,
+      "female_new_workers_budget_wan": 119.0,
+      "tax_offset_budget_yi": 976.4,
+      "net_cost_budget_yi": 2076.0,
+      "gdp_yi": 146.9,
+      "pct_gdp_target": 0.00416,
+      "pct_gdp_budget": 0.00208,
+      "pct_gdp_net_target": 0.00283,
+      "pct_gdp_net_budget": 0.00141,
+      "gdp_uplift_multiplier_yi": 7936.1,
+      "gdp_uplift_total_yi": 12204.8,
+      "gdp_uplift_total_budget_yi": 6102.4,
+      "pct_fiscal_target": 0.02035,
+      "pct_fiscal_budget": 0.01017,
+      "pct_fiscal_net_target": 0.01384,
+      "pct_fiscal_net_budget": 0.00692,
+      "pct_fiscal_four_target": 0.01221,
+      "pct_fiscal_four_net_target": 0.0083,
+      "u3_by_age": [
+        {
+          "age": 0,
+          "population_m": 7.29,
+          "takeup": 0.242,
+          "participants_m": 1.76,
+          "cost_yi": 489.5
+        },
+        {
+          "age": 1,
+          "population_m": 7.74,
+          "takeup": 0.302,
+          "participants_m": 2.34,
+          "cost_yi": 649.9
+        },
+        {
+          "age": 2,
+          "population_m": 7.76,
+          "takeup": 0.362,
+          "participants_m": 2.81,
+          "cost_yi": 782.1
+        }
+      ],
+      "school_by_age": [
+        {
+          "age": 6,
+          "population_m": 10.46,
+          "term_rate": 0.65,
+          "vac_rate": 0.5,
+          "term_participants_m": 6.8,
+          "vac_participants_m": 5.23,
+          "cost_yi": 270.8
+        },
+        {
+          "age": 7,
+          "population_m": 11.81,
+          "term_rate": 0.63,
+          "vac_rate": 0.48,
+          "term_participants_m": 7.44,
+          "vac_participants_m": 5.67,
+          "cost_yi": 295.6
+        },
+        {
+          "age": 8,
+          "population_m": 14.42,
+          "term_rate": 0.6,
+          "vac_rate": 0.45,
+          "term_participants_m": 8.65,
+          "vac_participants_m": 6.49,
+          "cost_yi": 341.8
+        },
+        {
+          "age": 9,
+          "population_m": 14.99,
+          "term_rate": 0.54,
+          "vac_rate": 0.38,
+          "term_participants_m": 8.1,
+          "vac_participants_m": 5.7,
+          "cost_yi": 313.1
+        },
+        {
+          "age": 10,
+          "population_m": 17.37,
+          "term_rate": 0.48,
+          "vac_rate": 0.32,
+          "term_participants_m": 8.34,
+          "vac_participants_m": 5.56,
+          "cost_yi": 316.9
+        },
+        {
+          "age": 11,
+          "population_m": 18.53,
+          "term_rate": 0.42,
+          "vac_rate": 0.27,
+          "term_participants_m": 7.78,
+          "vac_participants_m": 5.0,
+          "cost_yi": 292.4
+        },
+        {
+          "age": 12,
+          "population_m": 16.33,
+          "term_rate": 0.34,
+          "vac_rate": 0.18,
+          "term_participants_m": 5.55,
+          "vac_participants_m": 2.94,
+          "cost_yi": 197.3
+        }
+      ]
+    },
+    {
+      "year": 2028,
+      "scenario": "neutral",
+      "stock_m": 144.95,
+      "stock_u3_m": 21.93,
+      "stock_pre_m": 26.03,
+      "stock_sch_m": 96.98,
+      "participants_u3_m": 6.67,
+      "participants_pre_enrolled_m": 23.43,
+      "participants_pre_ext_m": 12.88,
+      "participants_term_m": 48.37,
+      "participants_vac_m": 33.34,
+      "cost_u3_yi": 1854.9,
+      "cost_pre_yi": 2026.5,
+      "cost_pre_tuition_yi": 1639.9,
+      "cost_pre_ext_yi": 386.5,
+      "cost_sch_yi": 1857.6,
+      "cost_target_yi": 5738.9,
+      "ramp": 0.7,
+      "cost_budget_yi": 4017.3,
+      "cost_per_child_yuan": 3959.0,
+      "jobs_m": 4.017,
+      "jobs_wan": 402.0,
+      "female_new_workers_wan": 222.0,
+      "female_gdp_yi": 4004.1,
+      "tax_female_yi": 640.7,
+      "tax_spending_yi": 1193.7,
+      "tax_offset_yi": 1834.4,
+      "net_cost_target_yi": 3904.6,
+      "jobs_budget_wan": 281.0,
+      "female_new_workers_budget_wan": 156.0,
+      "tax_offset_budget_yi": 1284.0,
+      "net_cost_budget_yi": 2733.2,
+      "gdp_yi": 152.8,
+      "pct_gdp_target": 0.00376,
+      "pct_gdp_budget": 0.00263,
+      "pct_gdp_net_target": 0.00256,
+      "pct_gdp_net_budget": 0.00179,
+      "gdp_uplift_multiplier_yi": 7460.6,
+      "gdp_uplift_total_yi": 11464.7,
+      "gdp_uplift_total_budget_yi": 8025.3,
+      "pct_fiscal_target": 0.01913,
+      "pct_fiscal_budget": 0.01339,
+      "pct_fiscal_net_target": 0.01302,
+      "pct_fiscal_net_budget": 0.00911,
+      "pct_fiscal_four_target": 0.01148,
+      "pct_fiscal_four_net_target": 0.00781,
+      "u3_by_age": [
+        {
+          "age": 0,
+          "population_m": 6.94,
+          "takeup": 0.242,
+          "participants_m": 1.68,
+          "cost_yi": 466.1
+        },
+        {
+          "age": 1,
+          "population_m": 7.26,
+          "takeup": 0.302,
+          "participants_m": 2.19,
+          "cost_yi": 609.1
+        },
+        {
+          "age": 2,
+          "population_m": 7.74,
+          "takeup": 0.362,
+          "participants_m": 2.8,
+          "cost_yi": 779.6
+        }
+      ],
+      "school_by_age": [
+        {
+          "age": 6,
+          "population_m": 9.41,
+          "term_rate": 0.65,
+          "vac_rate": 0.5,
+          "term_participants_m": 6.12,
+          "vac_participants_m": 4.7,
+          "cost_yi": 243.7
+        },
+        {
+          "age": 7,
+          "population_m": 10.45,
+          "term_rate": 0.63,
+          "vac_rate": 0.48,
+          "term_participants_m": 6.59,
+          "vac_participants_m": 5.02,
+          "cost_yi": 261.5
+        },
+        {
+          "age": 8,
+          "population_m": 11.81,
+          "term_rate": 0.6,
+          "vac_rate": 0.45,
+          "term_participants_m": 7.09,
+          "vac_participants_m": 5.32,
+          "cost_yi": 279.9
+        },
+        {
+          "age": 9,
+          "population_m": 14.42,
+          "term_rate": 0.54,
+          "vac_rate": 0.38,
+          "term_participants_m": 7.79,
+          "vac_participants_m": 5.48,
+          "cost_yi": 301.1
+        },
+        {
+          "age": 10,
+          "population_m": 14.99,
+          "term_rate": 0.48,
+          "vac_rate": 0.32,
+          "term_participants_m": 7.2,
+          "vac_participants_m": 4.8,
+          "cost_yi": 273.4
+        },
+        {
+          "age": 11,
+          "population_m": 17.37,
+          "term_rate": 0.42,
+          "vac_rate": 0.27,
+          "term_participants_m": 7.3,
+          "vac_participants_m": 4.69,
+          "cost_yi": 274.1
+        },
+        {
+          "age": 12,
+          "population_m": 18.53,
+          "term_rate": 0.34,
+          "vac_rate": 0.18,
+          "term_participants_m": 6.3,
+          "vac_participants_m": 3.34,
+          "cost_yi": 223.8
+        }
+      ]
+    },
+    {
+      "year": 2029,
+      "scenario": "neutral",
+      "stock_m": 133.07,
+      "stock_u3_m": 20.87,
+      "stock_pre_m": 24.88,
+      "stock_sch_m": 87.31,
+      "participants_u3_m": 6.34,
+      "participants_pre_enrolled_m": 22.4,
+      "participants_pre_ext_m": 12.32,
+      "participants_term_m": 43.46,
+      "participants_vac_m": 29.93,
+      "cost_u3_yi": 1761.6,
+      "cost_pre_yi": 1937.3,
+      "cost_pre_tuition_yi": 1567.7,
+      "cost_pre_ext_yi": 369.5,
+      "cost_sch_yi": 1668.8,
+      "cost_target_yi": 5367.6,
+      "ramp": 0.85,
+      "cost_budget_yi": 4562.5,
+      "cost_per_child_yuan": 4034.0,
+      "jobs_m": 3.734,
+      "jobs_wan": 373.0,
+      "female_new_workers_wan": 206.0,
+      "female_gdp_yi": 3711.4,
+      "tax_female_yi": 593.8,
+      "tax_spending_yi": 1116.5,
+      "tax_offset_yi": 1710.3,
+      "net_cost_target_yi": 3657.3,
+      "jobs_budget_wan": 317.0,
+      "female_new_workers_budget_wan": 175.0,
+      "tax_offset_budget_yi": 1453.7,
+      "net_cost_budget_yi": 3108.7,
+      "gdp_yi": 158.6,
+      "pct_gdp_target": 0.00338,
+      "pct_gdp_budget": 0.00288,
+      "pct_gdp_net_target": 0.00231,
+      "pct_gdp_net_budget": 0.00196,
+      "gdp_uplift_multiplier_yi": 6977.9,
+      "gdp_uplift_total_yi": 10689.3,
+      "gdp_uplift_total_budget_yi": 9085.9,
+      "pct_fiscal_target": 0.01789,
+      "pct_fiscal_budget": 0.01521,
+      "pct_fiscal_net_target": 0.01219,
+      "pct_fiscal_net_budget": 0.01036,
+      "pct_fiscal_four_target": 0.01074,
+      "pct_fiscal_four_net_target": 0.00731,
+      "u3_by_age": [
+        {
+          "age": 0,
+          "population_m": 6.71,
+          "takeup": 0.242,
+          "participants_m": 1.62,
+          "cost_yi": 450.8
+        },
+        {
+          "age": 1,
+          "population_m": 6.91,
+          "takeup": 0.302,
+          "participants_m": 2.09,
+          "cost_yi": 580.0
+        },
+        {
+          "age": 2,
+          "population_m": 7.25,
+          "takeup": 0.362,
+          "participants_m": 2.63,
+          "cost_yi": 730.8
+        }
+      ],
+      "school_by_age": [
+        {
+          "age": 6,
+          "population_m": 8.88,
+          "term_rate": 0.65,
+          "vac_rate": 0.5,
+          "term_participants_m": 5.77,
+          "vac_participants_m": 4.44,
+          "cost_yi": 229.9
+        },
+        {
+          "age": 7,
+          "population_m": 9.41,
+          "term_rate": 0.63,
+          "vac_rate": 0.48,
+          "term_participants_m": 5.93,
+          "vac_participants_m": 4.52,
+          "cost_yi": 235.4
+        },
+        {
+          "age": 8,
+          "population_m": 10.45,
+          "term_rate": 0.6,
+          "vac_rate": 0.45,
+          "term_participants_m": 6.27,
+          "vac_participants_m": 4.7,
+          "cost_yi": 247.7
+        },
+        {
+          "age": 9,
+          "population_m": 11.81,
+          "term_rate": 0.54,
+          "vac_rate": 0.38,
+          "term_participants_m": 6.38,
+          "vac_participants_m": 4.49,
+          "cost_yi": 246.6
+        },
+        {
+          "age": 10,
+          "population_m": 14.42,
+          "term_rate": 0.48,
+          "vac_rate": 0.32,
+          "term_participants_m": 6.92,
+          "vac_participants_m": 4.61,
+          "cost_yi": 263.0
+        },
+        {
+          "age": 11,
+          "population_m": 14.99,
+          "term_rate": 0.42,
+          "vac_rate": 0.27,
+          "term_participants_m": 6.29,
+          "vac_participants_m": 4.05,
+          "cost_yi": 236.5
+        },
+        {
+          "age": 12,
+          "population_m": 17.37,
+          "term_rate": 0.34,
+          "vac_rate": 0.18,
+          "term_participants_m": 5.9,
+          "vac_participants_m": 3.13,
+          "cost_yi": 209.8
+        }
+      ]
+    },
+    {
+      "year": 2030,
+      "scenario": "neutral",
+      "stock_m": 122.15,
+      "stock_u3_m": 20.09,
+      "stock_pre_m": 22.75,
+      "stock_sch_m": 79.32,
+      "participants_u3_m": 6.09,
+      "participants_pre_enrolled_m": 20.47,
+      "participants_pre_ext_m": 11.26,
+      "participants_term_m": 39.79,
+      "participants_vac_m": 27.52,
+      "cost_u3_yi": 1693.4,
+      "cost_pre_yi": 1770.7,
+      "cost_pre_tuition_yi": 1433.0,
+      "cost_pre_ext_yi": 337.8,
+      "cost_sch_yi": 1530.0,
+      "cost_target_yi": 4994.1,
+      "ramp": 1.0,
+      "cost_budget_yi": 4994.1,
+      "cost_per_child_yuan": 4088.0,
+      "jobs_m": 3.496,
+      "jobs_wan": 350.0,
+      "female_new_workers_wan": 192.0,
+      "female_gdp_yi": 3460.7,
+      "tax_female_yi": 553.7,
+      "tax_spending_yi": 1038.8,
+      "tax_offset_yi": 1592.5,
+      "net_cost_target_yi": 3401.6,
+      "jobs_budget_wan": 350.0,
+      "female_new_workers_budget_wan": 192.0,
+      "tax_offset_budget_yi": 1592.5,
+      "net_cost_budget_yi": 3401.6,
+      "gdp_yi": 164.3,
+      "pct_gdp_target": 0.00304,
+      "pct_gdp_budget": 0.00304,
+      "pct_gdp_net_target": 0.00207,
+      "pct_gdp_net_budget": 0.00207,
+      "gdp_uplift_multiplier_yi": 6492.3,
+      "gdp_uplift_total_yi": 9953.0,
+      "gdp_uplift_total_budget_yi": 9953.0,
+      "pct_fiscal_target": 0.01665,
+      "pct_fiscal_budget": 0.01665,
+      "pct_fiscal_net_target": 0.01134,
+      "pct_fiscal_net_budget": 0.01134,
+      "pct_fiscal_four_target": 0.00999,
+      "pct_fiscal_four_net_target": 0.0068,
+      "u3_by_age": [
+        {
+          "age": 0,
+          "population_m": 6.5,
+          "takeup": 0.242,
+          "participants_m": 1.57,
+          "cost_yi": 436.6
+        },
+        {
+          "age": 1,
+          "population_m": 6.68,
+          "takeup": 0.302,
+          "participants_m": 2.02,
+          "cost_yi": 561.0
+        },
+        {
+          "age": 2,
+          "population_m": 6.91,
+          "takeup": 0.362,
+          "participants_m": 2.5,
+          "cost_yi": 695.8
+        }
+      ],
+      "school_by_age": [
+        {
+          "age": 6,
+          "population_m": 9.39,
+          "term_rate": 0.65,
+          "vac_rate": 0.5,
+          "term_participants_m": 6.1,
+          "vac_participants_m": 4.69,
+          "cost_yi": 243.1
+        },
+        {
+          "age": 7,
+          "population_m": 8.87,
+          "term_rate": 0.63,
+          "vac_rate": 0.48,
+          "term_participants_m": 5.59,
+          "vac_participants_m": 4.26,
+          "cost_yi": 222.0
+        },
+        {
+          "age": 8,
+          "population_m": 9.41,
+          "term_rate": 0.6,
+          "vac_rate": 0.45,
+          "term_participants_m": 5.64,
+          "vac_participants_m": 4.23,
+          "cost_yi": 222.9
+        },
+        {
+          "age": 9,
+          "population_m": 10.45,
+          "term_rate": 0.54,
+          "vac_rate": 0.38,
+          "term_participants_m": 5.64,
+          "vac_participants_m": 3.97,
+          "cost_yi": 218.2
+        },
+        {
+          "age": 10,
+          "population_m": 11.81,
+          "term_rate": 0.48,
+          "vac_rate": 0.32,
+          "term_participants_m": 5.67,
+          "vac_participants_m": 3.78,
+          "cost_yi": 215.3
+        },
+        {
+          "age": 11,
+          "population_m": 14.41,
+          "term_rate": 0.42,
+          "vac_rate": 0.27,
+          "term_participants_m": 6.05,
+          "vac_participants_m": 3.89,
+          "cost_yi": 227.4
+        },
+        {
+          "age": 12,
+          "population_m": 14.98,
+          "term_rate": 0.34,
+          "vac_rate": 0.18,
+          "term_participants_m": 5.09,
+          "vac_participants_m": 2.7,
+          "cost_yi": 181.0
+        }
+      ]
+    },
+    {
+      "year": 2035,
+      "scenario": "neutral",
+      "stock_m": 90.84,
+      "stock_u3_m": 17.47,
+      "stock_pre_m": 18.84,
+      "stock_sch_m": 54.54,
+      "participants_u3_m": 5.29,
+      "participants_pre_enrolled_m": 16.96,
+      "participants_pre_ext_m": 9.33,
+      "participants_term_m": 27.88,
+      "participants_vac_m": 19.45,
+      "cost_u3_yi": 1470.1,
+      "cost_pre_yi": 1466.7,
+      "cost_pre_tuition_yi": 1186.9,
+      "cost_pre_ext_yi": 279.8,
+      "cost_sch_yi": 1074.9,
+      "cost_target_yi": 4011.8,
+      "ramp": 1.0,
+      "cost_budget_yi": 4011.8,
+      "cost_per_child_yuan": 4416.0,
+      "jobs_m": 2.788,
+      "jobs_wan": 279.0,
+      "female_new_workers_wan": 151.0,
+      "female_gdp_yi": 2724.1,
+      "tax_female_yi": 435.9,
+      "tax_spending_yi": 834.4,
+      "tax_offset_yi": 1270.3,
+      "net_cost_target_yi": 2741.5,
+      "jobs_budget_wan": 279.0,
+      "female_new_workers_budget_wan": 151.0,
+      "tax_offset_budget_yi": 1270.3,
+      "net_cost_budget_yi": 2741.5,
+      "gdp_yi": 193.2,
+      "pct_gdp_target": 0.00208,
+      "pct_gdp_budget": 0.00208,
+      "pct_gdp_net_target": 0.00142,
+      "pct_gdp_net_budget": 0.00142,
+      "gdp_uplift_multiplier_yi": 5215.3,
+      "gdp_uplift_total_yi": 7939.4,
+      "gdp_uplift_total_budget_yi": 7939.4,
+      "pct_fiscal_target": 0.01337,
+      "pct_fiscal_budget": 0.01337,
+      "pct_fiscal_net_target": 0.00914,
+      "pct_fiscal_net_budget": 0.00914,
+      "pct_fiscal_four_target": 0.00802,
+      "pct_fiscal_four_net_target": 0.00548,
+      "u3_by_age": [
+        {
+          "age": 0,
+          "population_m": 5.72,
+          "takeup": 0.242,
+          "participants_m": 1.38,
+          "cost_yi": 383.9
+        },
+        {
+          "age": 1,
+          "population_m": 5.81,
+          "takeup": 0.302,
+          "participants_m": 1.75,
+          "cost_yi": 487.5
+        },
+        {
+          "age": 2,
+          "population_m": 5.94,
+          "takeup": 0.362,
+          "participants_m": 2.15,
+          "cost_yi": 598.7
+        }
+      ],
+      "school_by_age": [
+        {
+          "age": 6,
+          "population_m": 6.67,
+          "term_rate": 0.65,
+          "vac_rate": 0.5,
+          "term_participants_m": 4.34,
+          "vac_participants_m": 3.34,
+          "cost_yi": 172.9
+        },
+        {
+          "age": 7,
+          "population_m": 6.9,
+          "term_rate": 0.63,
+          "vac_rate": 0.48,
+          "term_participants_m": 4.35,
+          "vac_participants_m": 3.31,
+          "cost_yi": 172.6
+        },
+        {
+          "age": 8,
+          "population_m": 7.24,
+          "term_rate": 0.6,
+          "vac_rate": 0.45,
+          "term_participants_m": 4.35,
+          "vac_participants_m": 3.26,
+          "cost_yi": 171.7
+        },
+        {
+          "age": 9,
+          "population_m": 7.73,
+          "term_rate": 0.54,
+          "vac_rate": 0.38,
+          "term_participants_m": 4.17,
+          "vac_participants_m": 2.94,
+          "cost_yi": 161.3
+        },
+        {
+          "age": 10,
+          "population_m": 7.75,
+          "term_rate": 0.48,
+          "vac_rate": 0.32,
+          "term_participants_m": 3.72,
+          "vac_participants_m": 2.48,
+          "cost_yi": 141.4
+        },
+        {
+          "age": 11,
+          "population_m": 9.38,
+          "term_rate": 0.42,
+          "vac_rate": 0.27,
+          "term_participants_m": 3.94,
+          "vac_participants_m": 2.53,
+          "cost_yi": 148.0
+        },
+        {
+          "age": 12,
+          "population_m": 8.86,
+          "term_rate": 0.34,
+          "vac_rate": 0.18,
+          "term_participants_m": 3.01,
+          "vac_participants_m": 1.6,
+          "cost_yi": 107.1
+        }
+      ]
+    },
+    {
+      "year": 2040,
+      "scenario": "neutral",
+      "stock_m": 77.33,
+      "stock_u3_m": 16.39,
+      "stock_pre_m": 16.82,
+      "stock_sch_m": 44.12,
+      "participants_u3_m": 4.95,
+      "participants_pre_enrolled_m": 15.13,
+      "participants_pre_ext_m": 8.32,
+      "participants_term_m": 22.8,
+      "participants_vac_m": 15.98,
+      "cost_u3_yi": 1376.6,
+      "cost_pre_yi": 1309.2,
+      "cost_pre_tuition_yi": 1059.4,
+      "cost_pre_ext_yi": 249.7,
+      "cost_sch_yi": 880.4,
+      "cost_target_yi": 3566.2,
+      "ramp": 1.0,
+      "cost_budget_yi": 3566.2,
+      "cost_per_child_yuan": 4612.0,
+      "jobs_m": 2.479,
+      "jobs_wan": 248.0,
+      "female_new_workers_wan": 133.0,
+      "female_gdp_yi": 2401.6,
+      "tax_female_yi": 384.2,
+      "tax_spending_yi": 741.8,
+      "tax_offset_yi": 1126.0,
+      "net_cost_target_yi": 2440.2,
+      "jobs_budget_wan": 248.0,
+      "female_new_workers_budget_wan": 133.0,
+      "tax_offset_budget_yi": 1126.0,
+      "net_cost_budget_yi": 2440.2,
+      "gdp_yi": 222.5,
+      "pct_gdp_target": 0.0016,
+      "pct_gdp_budget": 0.0016,
+      "pct_gdp_net_target": 0.0011,
+      "pct_gdp_net_budget": 0.0011,
+      "gdp_uplift_multiplier_yi": 4636.0,
+      "gdp_uplift_total_yi": 7037.6,
+      "gdp_uplift_total_budget_yi": 7037.6,
+      "pct_fiscal_target": 0.01189,
+      "pct_fiscal_budget": 0.01189,
+      "pct_fiscal_net_target": 0.00813,
+      "pct_fiscal_net_budget": 0.00813,
+      "pct_fiscal_four_target": 0.00713,
+      "pct_fiscal_four_net_target": 0.00488,
+      "u3_by_age": [
+        {
+          "age": 0,
+          "population_m": 5.46,
+          "takeup": 0.242,
+          "participants_m": 1.32,
+          "cost_yi": 366.4
+        },
+        {
+          "age": 1,
+          "population_m": 5.45,
+          "takeup": 0.302,
+          "participants_m": 1.65,
+          "cost_yi": 457.8
+        },
+        {
+          "age": 2,
+          "population_m": 5.48,
+          "takeup": 0.362,
+          "participants_m": 1.99,
+          "cost_yi": 552.4
+        }
+      ],
+      "school_by_age": [
+        {
+          "age": 6,
+          "population_m": 5.8,
+          "term_rate": 0.65,
+          "vac_rate": 0.5,
+          "term_participants_m": 3.77,
+          "vac_participants_m": 2.9,
+          "cost_yi": 150.2
+        },
+        {
+          "age": 7,
+          "population_m": 5.94,
+          "term_rate": 0.63,
+          "vac_rate": 0.48,
+          "term_participants_m": 3.74,
+          "vac_participants_m": 2.85,
+          "cost_yi": 148.5
+        },
+        {
+          "age": 8,
+          "population_m": 6.09,
+          "term_rate": 0.6,
+          "vac_rate": 0.45,
+          "term_participants_m": 3.66,
+          "vac_participants_m": 2.74,
+          "cost_yi": 144.4
+        },
+        {
+          "age": 9,
+          "population_m": 6.27,
+          "term_rate": 0.54,
+          "vac_rate": 0.38,
+          "term_participants_m": 3.38,
+          "vac_participants_m": 2.38,
+          "cost_yi": 130.9
+        },
+        {
+          "age": 10,
+          "population_m": 6.46,
+          "term_rate": 0.48,
+          "vac_rate": 0.32,
+          "term_participants_m": 3.1,
+          "vac_participants_m": 2.07,
+          "cost_yi": 117.8
+        },
+        {
+          "age": 11,
+          "population_m": 6.67,
+          "term_rate": 0.42,
+          "vac_rate": 0.27,
+          "term_participants_m": 2.8,
+          "vac_participants_m": 1.8,
+          "cost_yi": 105.2
+        },
+        {
+          "age": 12,
+          "population_m": 6.89,
+          "term_rate": 0.34,
+          "vac_rate": 0.18,
+          "term_participants_m": 2.34,
+          "vac_participants_m": 1.24,
+          "cost_yi": 83.3
+        }
+      ]
+    },
+    {
+      "year": 2045,
+      "scenario": "neutral",
+      "stock_m": 71.86,
+      "stock_u3_m": 16.14,
+      "stock_pre_m": 16.26,
+      "stock_sch_m": 39.45,
+      "participants_u3_m": 4.88,
+      "participants_pre_enrolled_m": 14.64,
+      "participants_pre_ext_m": 8.05,
+      "participants_term_m": 20.51,
+      "participants_vac_m": 14.42,
+      "cost_u3_yi": 1356.0,
+      "cost_pre_yi": 1266.2,
+      "cost_pre_tuition_yi": 1024.6,
+      "cost_pre_ext_yi": 241.5,
+      "cost_sch_yi": 792.6,
+      "cost_target_yi": 3414.8,
+      "ramp": 1.0,
+      "cost_budget_yi": 3414.8,
+      "cost_per_child_yuan": 4752.0,
+      "jobs_m": 2.369,
+      "jobs_wan": 237.0,
+      "female_new_workers_wan": 127.0,
+      "female_gdp_yi": 2282.5,
+      "tax_female_yi": 365.2,
+      "tax_spending_yi": 710.3,
+      "tax_offset_yi": 1075.5,
+      "net_cost_target_yi": 2339.3,
+      "jobs_budget_wan": 237.0,
+      "female_new_workers_budget_wan": 127.0,
+      "tax_offset_budget_yi": 1075.5,
+      "net_cost_budget_yi": 2339.3,
+      "gdp_yi": 252.5,
+      "pct_gdp_target": 0.00135,
+      "pct_gdp_budget": 0.00135,
+      "pct_gdp_net_target": 0.00093,
+      "pct_gdp_net_budget": 0.00093,
+      "gdp_uplift_multiplier_yi": 4439.2,
+      "gdp_uplift_total_yi": 6721.7,
+      "gdp_uplift_total_budget_yi": 6721.7,
+      "pct_fiscal_target": 0.01138,
+      "pct_fiscal_budget": 0.01138,
+      "pct_fiscal_net_target": 0.0078,
+      "pct_fiscal_net_budget": 0.0078,
+      "pct_fiscal_four_target": 0.00683,
+      "pct_fiscal_four_net_target": 0.00468,
+      "u3_by_age": [
+        {
+          "age": 0,
+          "population_m": 5.36,
+          "takeup": 0.242,
+          "participants_m": 1.29,
+          "cost_yi": 360.0
+        },
+        {
+          "age": 1,
+          "population_m": 5.38,
+          "takeup": 0.302,
+          "participants_m": 1.62,
+          "cost_yi": 451.7
+        },
+        {
+          "age": 2,
+          "population_m": 5.4,
+          "takeup": 0.362,
+          "participants_m": 1.96,
+          "cost_yi": 544.3
+        }
+      ],
+      "school_by_age": [
+        {
+          "age": 6,
+          "population_m": 5.45,
+          "term_rate": 0.65,
+          "vac_rate": 0.5,
+          "term_participants_m": 3.54,
+          "vac_participants_m": 2.72,
+          "cost_yi": 141.1
+        },
+        {
+          "age": 7,
+          "population_m": 5.48,
+          "term_rate": 0.63,
+          "vac_rate": 0.48,
+          "term_participants_m": 3.45,
+          "vac_participants_m": 2.63,
+          "cost_yi": 137.1
+        },
+        {
+          "age": 8,
+          "population_m": 5.53,
+          "term_rate": 0.6,
+          "vac_rate": 0.45,
+          "term_participants_m": 3.32,
+          "vac_participants_m": 2.49,
+          "cost_yi": 131.0
+        },
+        {
+          "age": 9,
+          "population_m": 5.59,
+          "term_rate": 0.54,
+          "vac_rate": 0.38,
+          "term_participants_m": 3.02,
+          "vac_participants_m": 2.13,
+          "cost_yi": 116.8
+        },
+        {
+          "age": 10,
+          "population_m": 5.68,
+          "term_rate": 0.48,
+          "vac_rate": 0.32,
+          "term_participants_m": 2.73,
+          "vac_participants_m": 1.82,
+          "cost_yi": 103.6
+        },
+        {
+          "age": 11,
+          "population_m": 5.8,
+          "term_rate": 0.42,
+          "vac_rate": 0.27,
+          "term_participants_m": 2.43,
+          "vac_participants_m": 1.56,
+          "cost_yi": 91.5
+        },
+        {
+          "age": 12,
+          "population_m": 5.93,
+          "term_rate": 0.34,
+          "vac_rate": 0.18,
+          "term_participants_m": 2.02,
+          "vac_participants_m": 1.07,
+          "cost_yi": 71.6
+        }
+      ]
+    },
+    {
+      "year": 2050,
+      "scenario": "neutral",
+      "stock_m": 68.44,
+      "stock_u3_m": 14.71,
+      "stock_pre_m": 15.79,
+      "stock_sch_m": 37.94,
+      "participants_u3_m": 4.46,
+      "participants_pre_enrolled_m": 14.21,
+      "participants_pre_ext_m": 7.82,
+      "participants_term_m": 19.82,
+      "participants_vac_m": 13.96,
+      "cost_u3_yi": 1240.1,
+      "cost_pre_yi": 1229.2,
+      "cost_pre_tuition_yi": 994.8,
+      "cost_pre_ext_yi": 234.5,
+      "cost_sch_yi": 766.5,
+      "cost_target_yi": 3235.9,
+      "ramp": 1.0,
+      "cost_budget_yi": 3235.9,
+      "cost_per_child_yuan": 4728.0,
+      "jobs_m": 2.225,
+      "jobs_wan": 222.0,
+      "female_new_workers_wan": 120.0,
+      "female_gdp_yi": 2153.3,
+      "tax_female_yi": 344.5,
+      "tax_spending_yi": 673.1,
+      "tax_offset_yi": 1017.6,
+      "net_cost_target_yi": 2218.3,
+      "jobs_budget_wan": 222.0,
+      "female_new_workers_budget_wan": 120.0,
+      "tax_offset_budget_yi": 1017.6,
+      "net_cost_budget_yi": 2218.3,
+      "gdp_yi": 280.9,
+      "pct_gdp_target": 0.00115,
+      "pct_gdp_budget": 0.00115,
+      "pct_gdp_net_target": 0.00079,
+      "pct_gdp_net_budget": 0.00079,
+      "gdp_uplift_multiplier_yi": 4206.6,
+      "gdp_uplift_total_yi": 6359.9,
+      "gdp_uplift_total_budget_yi": 6359.9,
+      "pct_fiscal_target": 0.01079,
+      "pct_fiscal_budget": 0.01079,
+      "pct_fiscal_net_target": 0.00739,
+      "pct_fiscal_net_budget": 0.00739,
+      "pct_fiscal_four_target": 0.00647,
+      "pct_fiscal_four_net_target": 0.00444,
+      "u3_by_age": [
+        {
+          "age": 0,
+          "population_m": 4.74,
+          "takeup": 0.242,
+          "participants_m": 1.15,
+          "cost_yi": 318.5
+        },
+        {
+          "age": 1,
+          "population_m": 4.91,
+          "takeup": 0.302,
+          "participants_m": 1.48,
+          "cost_yi": 412.0
+        },
+        {
+          "age": 2,
+          "population_m": 5.06,
+          "takeup": 0.362,
+          "participants_m": 1.83,
+          "cost_yi": 509.7
+        }
+      ],
+      "school_by_age": [
+        {
+          "age": 6,
+          "population_m": 5.38,
+          "term_rate": 0.65,
+          "vac_rate": 0.5,
+          "term_participants_m": 3.49,
+          "vac_participants_m": 2.69,
+          "cost_yi": 139.2
+        },
+        {
+          "age": 7,
+          "population_m": 5.4,
+          "term_rate": 0.63,
+          "vac_rate": 0.48,
+          "term_participants_m": 3.4,
+          "vac_participants_m": 2.59,
+          "cost_yi": 135.0
+        },
+        {
+          "age": 8,
+          "population_m": 5.41,
+          "term_rate": 0.6,
+          "vac_rate": 0.45,
+          "term_participants_m": 3.25,
+          "vac_participants_m": 2.43,
+          "cost_yi": 128.2
+        },
+        {
+          "age": 9,
+          "population_m": 5.42,
+          "term_rate": 0.54,
+          "vac_rate": 0.38,
+          "term_participants_m": 2.92,
+          "vac_participants_m": 2.06,
+          "cost_yi": 113.1
+        },
+        {
+          "age": 10,
+          "population_m": 5.43,
+          "term_rate": 0.48,
+          "vac_rate": 0.32,
+          "term_participants_m": 2.6,
+          "vac_participants_m": 1.74,
+          "cost_yi": 99.0
+        },
+        {
+          "age": 11,
+          "population_m": 5.44,
+          "term_rate": 0.42,
+          "vac_rate": 0.27,
+          "term_participants_m": 2.29,
+          "vac_participants_m": 1.47,
+          "cost_yi": 85.9
+        },
+        {
+          "age": 12,
+          "population_m": 5.47,
+          "term_rate": 0.34,
+          "vac_rate": 0.18,
+          "term_participants_m": 1.86,
+          "vac_participants_m": 0.99,
+          "cost_yi": 66.1
+        }
+      ]
+    }
+  ],
+  "scenarios_2026": {
+    "conservative": {
+      "year": 2026,
+      "scenario": "conservative",
+      "stock_m": 165.77,
+      "stock_u3_m": 24.94,
+      "stock_pre_m": 28.75,
+      "stock_sch_m": 112.08,
+      "participants_u3_m": 5.34,
+      "participants_pre_enrolled_m": 24.73,
+      "participants_pre_ext_m": 10.39,
+      "participants_term_m": 42.92,
+      "participants_vac_m": 29.91,
+      "cost_u3_yi": 1484.5,
+      "cost_pre_yi": 2042.6,
+      "cost_pre_tuition_yi": 1731.0,
+      "cost_pre_ext_yi": 311.6,
+      "cost_sch_yi": 1654.3,
+      "cost_target_yi": 5181.5,
+      "ramp": 0.3,
+      "cost_budget_yi": 1554.4,
+      "cost_per_child_yuan": 3126.0,
+      "jobs_m": 3.367,
+      "jobs_wan": 337.0,
+      "female_new_workers_wan": 187.0,
+      "female_gdp_yi": 3374.2,
+      "tax_female_yi": 539.9,
+      "tax_spending_yi": 1077.7,
+      "tax_offset_yi": 1617.6,
+      "net_cost_target_yi": 3563.8,
+      "jobs_budget_wan": 101.0,
+      "female_new_workers_budget_wan": 56.0,
+      "tax_offset_budget_yi": 485.3,
+      "net_cost_budget_yi": 1069.2,
+      "gdp_yi": 141.0,
+      "pct_gdp_target": 0.00368,
+      "pct_gdp_budget": 0.0011,
+      "pct_gdp_net_target": 0.00253,
+      "pct_gdp_net_budget": 0.00076,
+      "gdp_uplift_multiplier_yi": 6735.9,
+      "gdp_uplift_total_yi": 10110.1,
+      "gdp_uplift_total_budget_yi": 3033.0,
+      "pct_fiscal_target": 0.01727,
+      "pct_fiscal_budget": 0.00518,
+      "pct_fiscal_net_target": 0.01188,
+      "pct_fiscal_net_budget": 0.00356,
+      "pct_fiscal_four_target": 0.01036,
+      "pct_fiscal_four_net_target": 0.00713,
+      "u3_by_age": [
+        {
+          "age": 0,
+          "population_m": 7.78,
+          "takeup": 0.169,
+          "participants_m": 1.32,
+          "cost_yi": 365.6
+        },
+        {
+          "age": 1,
+          "population_m": 7.76,
+          "takeup": 0.211,
+          "participants_m": 1.64,
+          "cost_yi": 456.3
+        },
+        {
+          "age": 2,
+          "population_m": 9.39,
+          "takeup": 0.254,
+          "participants_m": 2.38,
+          "cost_yi": 662.5
+        }
+      ],
+      "school_by_age": [
+        {
+          "age": 6,
+          "population_m": 11.82,
+          "term_rate": 0.488,
+          "vac_rate": 0.375,
+          "term_participants_m": 5.76,
+          "vac_participants_m": 4.43,
+          "cost_yi": 229.5
+        },
+        {
+          "age": 7,
+          "population_m": 14.43,
+          "term_rate": 0.473,
+          "vac_rate": 0.36,
+          "term_participants_m": 6.82,
+          "vac_participants_m": 5.19,
+          "cost_yi": 270.7
+        },
+        {
+          "age": 8,
+          "population_m": 15.0,
+          "term_rate": 0.45,
+          "vac_rate": 0.338,
+          "term_participants_m": 6.75,
+          "vac_participants_m": 5.06,
+          "cost_yi": 266.6
+        },
+        {
+          "age": 9,
+          "population_m": 17.38,
+          "term_rate": 0.405,
+          "vac_rate": 0.285,
+          "term_participants_m": 7.04,
+          "vac_participants_m": 4.95,
+          "cost_yi": 272.2
+        },
+        {
+          "age": 10,
+          "population_m": 18.54,
+          "term_rate": 0.36,
+          "vac_rate": 0.24,
+          "term_participants_m": 6.67,
+          "vac_participants_m": 4.45,
+          "cost_yi": 253.6
+        },
+        {
+          "age": 11,
+          "population_m": 16.34,
+          "term_rate": 0.315,
+          "vac_rate": 0.203,
+          "term_participants_m": 5.15,
+          "vac_participants_m": 3.31,
+          "cost_yi": 193.3
+        },
+        {
+          "age": 12,
+          "population_m": 18.59,
+          "term_rate": 0.255,
+          "vac_rate": 0.135,
+          "term_participants_m": 4.74,
+          "vac_participants_m": 2.51,
+          "cost_yi": 168.4
+        }
+      ]
+    },
+    "neutral": {
+      "year": 2026,
+      "scenario": "neutral",
+      "stock_m": 165.77,
+      "stock_u3_m": 24.94,
+      "stock_pre_m": 28.75,
+      "stock_sch_m": 112.08,
+      "participants_u3_m": 7.63,
+      "participants_pre_enrolled_m": 25.88,
+      "participants_pre_ext_m": 14.23,
+      "participants_term_m": 57.23,
+      "participants_vac_m": 39.87,
+      "cost_u3_yi": 2120.7,
+      "cost_pre_yi": 2238.6,
+      "cost_pre_tuition_yi": 1811.6,
+      "cost_pre_ext_yi": 427.0,
+      "cost_sch_yi": 2205.8,
+      "cost_target_yi": 6565.0,
+      "ramp": 0.3,
+      "cost_budget_yi": 1969.5,
+      "cost_per_child_yuan": 3960.0,
+      "jobs_m": 4.641,
+      "jobs_wan": 464.0,
+      "female_new_workers_wan": 257.0,
+      "female_gdp_yi": 4629.6,
+      "tax_female_yi": 740.7,
+      "tax_spending_yi": 1365.5,
+      "tax_offset_yi": 2106.3,
+      "net_cost_target_yi": 4458.8,
+      "jobs_budget_wan": 139.0,
+      "female_new_workers_budget_wan": 77.0,
+      "tax_offset_budget_yi": 631.9,
+      "net_cost_budget_yi": 1337.6,
+      "gdp_yi": 141.0,
+      "pct_gdp_target": 0.00466,
+      "pct_gdp_budget": 0.0014,
+      "pct_gdp_net_target": 0.00316,
+      "pct_gdp_net_budget": 0.00095,
+      "gdp_uplift_multiplier_yi": 8534.6,
+      "gdp_uplift_total_yi": 13164.1,
+      "gdp_uplift_total_budget_yi": 3949.2,
+      "pct_fiscal_target": 0.02188,
+      "pct_fiscal_budget": 0.00657,
+      "pct_fiscal_net_target": 0.01486,
+      "pct_fiscal_net_budget": 0.00446,
+      "pct_fiscal_four_target": 0.01313,
+      "pct_fiscal_four_net_target": 0.00892,
+      "u3_by_age": [
+        {
+          "age": 0,
+          "population_m": 7.78,
+          "takeup": 0.242,
+          "participants_m": 1.88,
+          "cost_yi": 522.3
+        },
+        {
+          "age": 1,
+          "population_m": 7.76,
+          "takeup": 0.302,
+          "participants_m": 2.35,
+          "cost_yi": 651.9
+        },
+        {
+          "age": 2,
+          "population_m": 9.39,
+          "takeup": 0.362,
+          "participants_m": 3.4,
+          "cost_yi": 946.5
+        }
+      ],
+      "school_by_age": [
+        {
+          "age": 6,
+          "population_m": 11.82,
+          "term_rate": 0.65,
+          "vac_rate": 0.5,
+          "term_participants_m": 7.68,
+          "vac_participants_m": 5.91,
+          "cost_yi": 306.1
+        },
+        {
+          "age": 7,
+          "population_m": 14.43,
+          "term_rate": 0.63,
+          "vac_rate": 0.48,
+          "term_participants_m": 9.09,
+          "vac_participants_m": 6.92,
+          "cost_yi": 360.9
+        },
+        {
+          "age": 8,
+          "population_m": 15.0,
+          "term_rate": 0.6,
+          "vac_rate": 0.45,
+          "term_participants_m": 9.0,
+          "vac_participants_m": 6.75,
+          "cost_yi": 355.4
+        },
+        {
+          "age": 9,
+          "population_m": 17.38,
+          "term_rate": 0.54,
+          "vac_rate": 0.38,
+          "term_participants_m": 9.38,
+          "vac_participants_m": 6.6,
+          "cost_yi": 362.9
+        },
+        {
+          "age": 10,
+          "population_m": 18.54,
+          "term_rate": 0.48,
+          "vac_rate": 0.32,
+          "term_participants_m": 8.9,
+          "vac_participants_m": 5.93,
+          "cost_yi": 338.1
+        },
+        {
+          "age": 11,
+          "population_m": 16.34,
+          "term_rate": 0.42,
+          "vac_rate": 0.27,
+          "term_participants_m": 6.86,
+          "vac_participants_m": 4.41,
+          "cost_yi": 257.8
+        },
+        {
+          "age": 12,
+          "population_m": 18.59,
+          "term_rate": 0.34,
+          "vac_rate": 0.18,
+          "term_participants_m": 6.32,
+          "vac_participants_m": 3.35,
+          "cost_yi": 224.6
+        }
+      ]
+    },
+    "high": {
+      "year": 2026,
+      "scenario": "high",
+      "stock_m": 165.77,
+      "stock_u3_m": 24.94,
+      "stock_pre_m": 28.75,
+      "stock_sch_m": 112.08,
+      "participants_u3_m": 10.3,
+      "participants_pre_enrolled_m": 27.03,
+      "participants_pre_ext_m": 18.92,
+      "participants_term_m": 73.26,
+      "participants_vac_m": 51.04,
+      "cost_u3_yi": 2862.9,
+      "cost_pre_yi": 2459.7,
+      "cost_pre_tuition_yi": 1892.1,
+      "cost_pre_ext_yi": 567.6,
+      "cost_sch_yi": 2823.4,
+      "cost_target_yi": 8146.0,
+      "ramp": 0.3,
+      "cost_budget_yi": 2443.8,
+      "cost_per_child_yuan": 4914.0,
+      "jobs_m": 6.115,
+      "jobs_wan": 611.0,
+      "female_new_workers_wan": 338.0,
+      "female_gdp_yi": 6079.1,
+      "tax_female_yi": 972.6,
+      "tax_spending_yi": 1694.4,
+      "tax_offset_yi": 2667.0,
+      "net_cost_target_yi": 5479.0,
+      "jobs_budget_wan": 183.0,
+      "female_new_workers_budget_wan": 101.0,
+      "tax_offset_budget_yi": 800.1,
+      "net_cost_budget_yi": 1643.7,
+      "gdp_yi": 141.0,
+      "pct_gdp_target": 0.00578,
+      "pct_gdp_budget": 0.00173,
+      "pct_gdp_net_target": 0.00389,
+      "pct_gdp_net_budget": 0.00117,
+      "gdp_uplift_multiplier_yi": 10589.8,
+      "gdp_uplift_total_yi": 16668.9,
+      "gdp_uplift_total_budget_yi": 5000.7,
+      "pct_fiscal_target": 0.02715,
+      "pct_fiscal_budget": 0.00815,
+      "pct_fiscal_net_target": 0.01826,
+      "pct_fiscal_net_budget": 0.00548,
+      "pct_fiscal_four_target": 0.01629,
+      "pct_fiscal_four_net_target": 0.01096,
+      "u3_by_age": [
+        {
+          "age": 0,
+          "population_m": 7.78,
+          "takeup": 0.326,
+          "participants_m": 2.54,
+          "cost_yi": 705.1
+        },
+        {
+          "age": 1,
+          "population_m": 7.76,
+          "takeup": 0.408,
+          "participants_m": 3.17,
+          "cost_yi": 880.1
+        },
+        {
+          "age": 2,
+          "population_m": 9.39,
+          "takeup": 0.489,
+          "participants_m": 4.6,
+          "cost_yi": 1277.8
+        }
+      ],
+      "school_by_age": [
+        {
+          "age": 6,
+          "population_m": 11.82,
+          "term_rate": 0.832,
+          "vac_rate": 0.64,
+          "term_participants_m": 9.83,
+          "vac_participants_m": 7.56,
+          "cost_yi": 391.8
+        },
+        {
+          "age": 7,
+          "population_m": 14.43,
+          "term_rate": 0.806,
+          "vac_rate": 0.614,
+          "term_participants_m": 11.63,
+          "vac_participants_m": 8.86,
+          "cost_yi": 462.0
+        },
+        {
+          "age": 8,
+          "population_m": 15.0,
+          "term_rate": 0.768,
+          "vac_rate": 0.576,
+          "term_participants_m": 11.52,
+          "vac_participants_m": 8.64,
+          "cost_yi": 455.0
+        },
+        {
+          "age": 9,
+          "population_m": 17.38,
+          "term_rate": 0.691,
+          "vac_rate": 0.486,
+          "term_participants_m": 12.01,
+          "vac_participants_m": 8.45,
+          "cost_yi": 464.5
+        },
+        {
+          "age": 10,
+          "population_m": 18.54,
+          "term_rate": 0.614,
+          "vac_rate": 0.41,
+          "term_participants_m": 11.39,
+          "vac_participants_m": 7.59,
+          "cost_yi": 432.8
+        },
+        {
+          "age": 11,
+          "population_m": 16.34,
+          "term_rate": 0.538,
+          "vac_rate": 0.346,
+          "term_participants_m": 8.78,
+          "vac_participants_m": 5.65,
+          "cost_yi": 330.0
+        },
+        {
+          "age": 12,
+          "population_m": 18.59,
+          "term_rate": 0.435,
+          "vac_rate": 0.23,
+          "term_participants_m": 8.09,
+          "vac_participants_m": 4.28,
+          "cost_yi": 287.5
+        }
+      ]
+    }
+  },
+  "neutral_series": [
+    {
+      "year": 2026,
+      "scenario": "neutral",
+      "stock_m": 165.77,
+      "stock_u3_m": 24.94,
+      "stock_pre_m": 28.75,
+      "stock_sch_m": 112.08,
+      "participants_u3_m": 7.63,
+      "participants_pre_enrolled_m": 25.88,
+      "participants_pre_ext_m": 14.23,
+      "participants_term_m": 57.23,
+      "participants_vac_m": 39.87,
+      "cost_u3_yi": 2120.7,
+      "cost_pre_yi": 2238.6,
+      "cost_pre_tuition_yi": 1811.6,
+      "cost_pre_ext_yi": 427.0,
+      "cost_sch_yi": 2205.8,
+      "cost_target_yi": 6565.0,
+      "ramp": 0.3,
+      "cost_budget_yi": 1969.5,
+      "cost_per_child_yuan": 3960.0,
+      "jobs_m": 4.641,
+      "jobs_wan": 464.0,
+      "female_new_workers_wan": 257.0,
+      "female_gdp_yi": 4629.6,
+      "tax_female_yi": 740.7,
+      "tax_spending_yi": 1365.5,
+      "tax_offset_yi": 2106.3,
+      "net_cost_target_yi": 4458.8,
+      "jobs_budget_wan": 139.0,
+      "female_new_workers_budget_wan": 77.0,
+      "tax_offset_budget_yi": 631.9,
+      "net_cost_budget_yi": 1337.6,
+      "gdp_yi": 141.0,
+      "pct_gdp_target": 0.00466,
+      "pct_gdp_budget": 0.0014,
+      "pct_gdp_net_target": 0.00316,
+      "pct_gdp_net_budget": 0.00095,
+      "gdp_uplift_multiplier_yi": 8534.6,
+      "gdp_uplift_total_yi": 13164.1,
+      "gdp_uplift_total_budget_yi": 3949.2,
+      "pct_fiscal_target": 0.02188,
+      "pct_fiscal_budget": 0.00657,
+      "pct_fiscal_net_target": 0.01486,
+      "pct_fiscal_net_budget": 0.00446,
+      "pct_fiscal_four_target": 0.01313,
+      "pct_fiscal_four_net_target": 0.00892,
+      "u3_by_age": [
+        {
+          "age": 0,
+          "population_m": 7.78,
+          "takeup": 0.242,
+          "participants_m": 1.88,
+          "cost_yi": 522.3
+        },
+        {
+          "age": 1,
+          "population_m": 7.76,
+          "takeup": 0.302,
+          "participants_m": 2.35,
+          "cost_yi": 651.9
+        },
+        {
+          "age": 2,
+          "population_m": 9.39,
+          "takeup": 0.362,
+          "participants_m": 3.4,
+          "cost_yi": 946.5
+        }
+      ],
+      "school_by_age": [
+        {
+          "age": 6,
+          "population_m": 11.82,
+          "term_rate": 0.65,
+          "vac_rate": 0.5,
+          "term_participants_m": 7.68,
+          "vac_participants_m": 5.91,
+          "cost_yi": 306.1
+        },
+        {
+          "age": 7,
+          "population_m": 14.43,
+          "term_rate": 0.63,
+          "vac_rate": 0.48,
+          "term_participants_m": 9.09,
+          "vac_participants_m": 6.92,
+          "cost_yi": 360.9
+        },
+        {
+          "age": 8,
+          "population_m": 15.0,
+          "term_rate": 0.6,
+          "vac_rate": 0.45,
+          "term_participants_m": 9.0,
+          "vac_participants_m": 6.75,
+          "cost_yi": 355.4
+        },
+        {
+          "age": 9,
+          "population_m": 17.38,
+          "term_rate": 0.54,
+          "vac_rate": 0.38,
+          "term_participants_m": 9.38,
+          "vac_participants_m": 6.6,
+          "cost_yi": 362.9
+        },
+        {
+          "age": 10,
+          "population_m": 18.54,
+          "term_rate": 0.48,
+          "vac_rate": 0.32,
+          "term_participants_m": 8.9,
+          "vac_participants_m": 5.93,
+          "cost_yi": 338.1
+        },
+        {
+          "age": 11,
+          "population_m": 16.34,
+          "term_rate": 0.42,
+          "vac_rate": 0.27,
+          "term_participants_m": 6.86,
+          "vac_participants_m": 4.41,
+          "cost_yi": 257.8
+        },
+        {
+          "age": 12,
+          "population_m": 18.59,
+          "term_rate": 0.34,
+          "vac_rate": 0.18,
+          "term_participants_m": 6.32,
+          "vac_participants_m": 3.35,
+          "cost_yi": 224.6
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "scenario": "neutral",
+      "stock_m": 154.4,
+      "stock_u3_m": 22.79,
+      "stock_pre_m": 27.69,
+      "stock_sch_m": 103.93,
+      "participants_u3_m": 6.91,
+      "participants_pre_enrolled_m": 24.92,
+      "participants_pre_ext_m": 13.7,
+      "participants_term_m": 52.67,
+      "participants_vac_m": 36.59,
+      "cost_u3_yi": 1921.5,
+      "cost_pre_yi": 2155.3,
+      "cost_pre_tuition_yi": 1744.2,
+      "cost_pre_ext_yi": 411.1,
+      "cost_sch_yi": 2027.9,
+      "cost_target_yi": 6104.7,
+      "ramp": 0.5,
+      "cost_budget_yi": 3052.4,
+      "cost_per_child_yuan": 3954.0,
+      "jobs_m": 4.27,
+      "jobs_wan": 427.0,
+      "female_new_workers_wan": 237.0,
+      "female_gdp_yi": 4268.7,
+      "tax_female_yi": 683.0,
+      "tax_spending_yi": 1269.8,
+      "tax_offset_yi": 1952.8,
+      "net_cost_target_yi": 4152.0,
+      "jobs_budget_wan": 214.0,
+      "female_new_workers_budget_wan": 119.0,
+      "tax_offset_budget_yi": 976.4,
+      "net_cost_budget_yi": 2076.0,
+      "gdp_yi": 146.9,
+      "pct_gdp_target": 0.00416,
+      "pct_gdp_budget": 0.00208,
+      "pct_gdp_net_target": 0.00283,
+      "pct_gdp_net_budget": 0.00141,
+      "gdp_uplift_multiplier_yi": 7936.1,
+      "gdp_uplift_total_yi": 12204.8,
+      "gdp_uplift_total_budget_yi": 6102.4,
+      "pct_fiscal_target": 0.02035,
+      "pct_fiscal_budget": 0.01017,
+      "pct_fiscal_net_target": 0.01384,
+      "pct_fiscal_net_budget": 0.00692,
+      "pct_fiscal_four_target": 0.01221,
+      "pct_fiscal_four_net_target": 0.0083,
+      "u3_by_age": [
+        {
+          "age": 0,
+          "population_m": 7.29,
+          "takeup": 0.242,
+          "participants_m": 1.76,
+          "cost_yi": 489.5
+        },
+        {
+          "age": 1,
+          "population_m": 7.74,
+          "takeup": 0.302,
+          "participants_m": 2.34,
+          "cost_yi": 649.9
+        },
+        {
+          "age": 2,
+          "population_m": 7.76,
+          "takeup": 0.362,
+          "participants_m": 2.81,
+          "cost_yi": 782.1
+        }
+      ],
+      "school_by_age": [
+        {
+          "age": 6,
+          "population_m": 10.46,
+          "term_rate": 0.65,
+          "vac_rate": 0.5,
+          "term_participants_m": 6.8,
+          "vac_participants_m": 5.23,
+          "cost_yi": 270.8
+        },
+        {
+          "age": 7,
+          "population_m": 11.81,
+          "term_rate": 0.63,
+          "vac_rate": 0.48,
+          "term_participants_m": 7.44,
+          "vac_participants_m": 5.67,
+          "cost_yi": 295.6
+        },
+        {
+          "age": 8,
+          "population_m": 14.42,
+          "term_rate": 0.6,
+          "vac_rate": 0.45,
+          "term_participants_m": 8.65,
+          "vac_participants_m": 6.49,
+          "cost_yi": 341.8
+        },
+        {
+          "age": 9,
+          "population_m": 14.99,
+          "term_rate": 0.54,
+          "vac_rate": 0.38,
+          "term_participants_m": 8.1,
+          "vac_participants_m": 5.7,
+          "cost_yi": 313.1
+        },
+        {
+          "age": 10,
+          "population_m": 17.37,
+          "term_rate": 0.48,
+          "vac_rate": 0.32,
+          "term_participants_m": 8.34,
+          "vac_participants_m": 5.56,
+          "cost_yi": 316.9
+        },
+        {
+          "age": 11,
+          "population_m": 18.53,
+          "term_rate": 0.42,
+          "vac_rate": 0.27,
+          "term_participants_m": 7.78,
+          "vac_participants_m": 5.0,
+          "cost_yi": 292.4
+        },
+        {
+          "age": 12,
+          "population_m": 16.33,
+          "term_rate": 0.34,
+          "vac_rate": 0.18,
+          "term_participants_m": 5.55,
+          "vac_participants_m": 2.94,
+          "cost_yi": 197.3
+        }
+      ]
+    },
+    {
+      "year": 2028,
+      "scenario": "neutral",
+      "stock_m": 144.95,
+      "stock_u3_m": 21.93,
+      "stock_pre_m": 26.03,
+      "stock_sch_m": 96.98,
+      "participants_u3_m": 6.67,
+      "participants_pre_enrolled_m": 23.43,
+      "participants_pre_ext_m": 12.88,
+      "participants_term_m": 48.37,
+      "participants_vac_m": 33.34,
+      "cost_u3_yi": 1854.9,
+      "cost_pre_yi": 2026.5,
+      "cost_pre_tuition_yi": 1639.9,
+      "cost_pre_ext_yi": 386.5,
+      "cost_sch_yi": 1857.6,
+      "cost_target_yi": 5738.9,
+      "ramp": 0.7,
+      "cost_budget_yi": 4017.3,
+      "cost_per_child_yuan": 3959.0,
+      "jobs_m": 4.017,
+      "jobs_wan": 402.0,
+      "female_new_workers_wan": 222.0,
+      "female_gdp_yi": 4004.1,
+      "tax_female_yi": 640.7,
+      "tax_spending_yi": 1193.7,
+      "tax_offset_yi": 1834.4,
+      "net_cost_target_yi": 3904.6,
+      "jobs_budget_wan": 281.0,
+      "female_new_workers_budget_wan": 156.0,
+      "tax_offset_budget_yi": 1284.0,
+      "net_cost_budget_yi": 2733.2,
+      "gdp_yi": 152.8,
+      "pct_gdp_target": 0.00376,
+      "pct_gdp_budget": 0.00263,
+      "pct_gdp_net_target": 0.00256,
+      "pct_gdp_net_budget": 0.00179,
+      "gdp_uplift_multiplier_yi": 7460.6,
+      "gdp_uplift_total_yi": 11464.7,
+      "gdp_uplift_total_budget_yi": 8025.3,
+      "pct_fiscal_target": 0.01913,
+      "pct_fiscal_budget": 0.01339,
+      "pct_fiscal_net_target": 0.01302,
+      "pct_fiscal_net_budget": 0.00911,
+      "pct_fiscal_four_target": 0.01148,
+      "pct_fiscal_four_net_target": 0.00781,
+      "u3_by_age": [
+        {
+          "age": 0,
+          "population_m": 6.94,
+          "takeup": 0.242,
+          "participants_m": 1.68,
+          "cost_yi": 466.1
+        },
+        {
+          "age": 1,
+          "population_m": 7.26,
+          "takeup": 0.302,
+          "participants_m": 2.19,
+          "cost_yi": 609.1
+        },
+        {
+          "age": 2,
+          "population_m": 7.74,
+          "takeup": 0.362,
+          "participants_m": 2.8,
+          "cost_yi": 779.6
+        }
+      ],
+      "school_by_age": [
+        {
+          "age": 6,
+          "population_m": 9.41,
+          "term_rate": 0.65,
+          "vac_rate": 0.5,
+          "term_participants_m": 6.12,
+          "vac_participants_m": 4.7,
+          "cost_yi": 243.7
+        },
+        {
+          "age": 7,
+          "population_m": 10.45,
+          "term_rate": 0.63,
+          "vac_rate": 0.48,
+          "term_participants_m": 6.59,
+          "vac_participants_m": 5.02,
+          "cost_yi": 261.5
+        },
+        {
+          "age": 8,
+          "population_m": 11.81,
+          "term_rate": 0.6,
+          "vac_rate": 0.45,
+          "term_participants_m": 7.09,
+          "vac_participants_m": 5.32,
+          "cost_yi": 279.9
+        },
+        {
+          "age": 9,
+          "population_m": 14.42,
+          "term_rate": 0.54,
+          "vac_rate": 0.38,
+          "term_participants_m": 7.79,
+          "vac_participants_m": 5.48,
+          "cost_yi": 301.1
+        },
+        {
+          "age": 10,
+          "population_m": 14.99,
+          "term_rate": 0.48,
+          "vac_rate": 0.32,
+          "term_participants_m": 7.2,
+          "vac_participants_m": 4.8,
+          "cost_yi": 273.4
+        },
+        {
+          "age": 11,
+          "population_m": 17.37,
+          "term_rate": 0.42,
+          "vac_rate": 0.27,
+          "term_participants_m": 7.3,
+          "vac_participants_m": 4.69,
+          "cost_yi": 274.1
+        },
+        {
+          "age": 12,
+          "population_m": 18.53,
+          "term_rate": 0.34,
+          "vac_rate": 0.18,
+          "term_participants_m": 6.3,
+          "vac_participants_m": 3.34,
+          "cost_yi": 223.8
+        }
+      ]
+    },
+    {
+      "year": 2029,
+      "scenario": "neutral",
+      "stock_m": 133.07,
+      "stock_u3_m": 20.87,
+      "stock_pre_m": 24.88,
+      "stock_sch_m": 87.31,
+      "participants_u3_m": 6.34,
+      "participants_pre_enrolled_m": 22.4,
+      "participants_pre_ext_m": 12.32,
+      "participants_term_m": 43.46,
+      "participants_vac_m": 29.93,
+      "cost_u3_yi": 1761.6,
+      "cost_pre_yi": 1937.3,
+      "cost_pre_tuition_yi": 1567.7,
+      "cost_pre_ext_yi": 369.5,
+      "cost_sch_yi": 1668.8,
+      "cost_target_yi": 5367.6,
+      "ramp": 0.85,
+      "cost_budget_yi": 4562.5,
+      "cost_per_child_yuan": 4034.0,
+      "jobs_m": 3.734,
+      "jobs_wan": 373.0,
+      "female_new_workers_wan": 206.0,
+      "female_gdp_yi": 3711.4,
+      "tax_female_yi": 593.8,
+      "tax_spending_yi": 1116.5,
+      "tax_offset_yi": 1710.3,
+      "net_cost_target_yi": 3657.3,
+      "jobs_budget_wan": 317.0,
+      "female_new_workers_budget_wan": 175.0,
+      "tax_offset_budget_yi": 1453.7,
+      "net_cost_budget_yi": 3108.7,
+      "gdp_yi": 158.6,
+      "pct_gdp_target": 0.00338,
+      "pct_gdp_budget": 0.00288,
+      "pct_gdp_net_target": 0.00231,
+      "pct_gdp_net_budget": 0.00196,
+      "gdp_uplift_multiplier_yi": 6977.9,
+      "gdp_uplift_total_yi": 10689.3,
+      "gdp_uplift_total_budget_yi": 9085.9,
+      "pct_fiscal_target": 0.01789,
+      "pct_fiscal_budget": 0.01521,
+      "pct_fiscal_net_target": 0.01219,
+      "pct_fiscal_net_budget": 0.01036,
+      "pct_fiscal_four_target": 0.01074,
+      "pct_fiscal_four_net_target": 0.00731,
+      "u3_by_age": [
+        {
+          "age": 0,
+          "population_m": 6.71,
+          "takeup": 0.242,
+          "participants_m": 1.62,
+          "cost_yi": 450.8
+        },
+        {
+          "age": 1,
+          "population_m": 6.91,
+          "takeup": 0.302,
+          "participants_m": 2.09,
+          "cost_yi": 580.0
+        },
+        {
+          "age": 2,
+          "population_m": 7.25,
+          "takeup": 0.362,
+          "participants_m": 2.63,
+          "cost_yi": 730.8
+        }
+      ],
+      "school_by_age": [
+        {
+          "age": 6,
+          "population_m": 8.88,
+          "term_rate": 0.65,
+          "vac_rate": 0.5,
+          "term_participants_m": 5.77,
+          "vac_participants_m": 4.44,
+          "cost_yi": 229.9
+        },
+        {
+          "age": 7,
+          "population_m": 9.41,
+          "term_rate": 0.63,
+          "vac_rate": 0.48,
+          "term_participants_m": 5.93,
+          "vac_participants_m": 4.52,
+          "cost_yi": 235.4
+        },
+        {
+          "age": 8,
+          "population_m": 10.45,
+          "term_rate": 0.6,
+          "vac_rate": 0.45,
+          "term_participants_m": 6.27,
+          "vac_participants_m": 4.7,
+          "cost_yi": 247.7
+        },
+        {
+          "age": 9,
+          "population_m": 11.81,
+          "term_rate": 0.54,
+          "vac_rate": 0.38,
+          "term_participants_m": 6.38,
+          "vac_participants_m": 4.49,
+          "cost_yi": 246.6
+        },
+        {
+          "age": 10,
+          "population_m": 14.42,
+          "term_rate": 0.48,
+          "vac_rate": 0.32,
+          "term_participants_m": 6.92,
+          "vac_participants_m": 4.61,
+          "cost_yi": 263.0
+        },
+        {
+          "age": 11,
+          "population_m": 14.99,
+          "term_rate": 0.42,
+          "vac_rate": 0.27,
+          "term_participants_m": 6.29,
+          "vac_participants_m": 4.05,
+          "cost_yi": 236.5
+        },
+        {
+          "age": 12,
+          "population_m": 17.37,
+          "term_rate": 0.34,
+          "vac_rate": 0.18,
+          "term_participants_m": 5.9,
+          "vac_participants_m": 3.13,
+          "cost_yi": 209.8
+        }
+      ]
+    },
+    {
+      "year": 2030,
+      "scenario": "neutral",
+      "stock_m": 122.15,
+      "stock_u3_m": 20.09,
+      "stock_pre_m": 22.75,
+      "stock_sch_m": 79.32,
+      "participants_u3_m": 6.09,
+      "participants_pre_enrolled_m": 20.47,
+      "participants_pre_ext_m": 11.26,
+      "participants_term_m": 39.79,
+      "participants_vac_m": 27.52,
+      "cost_u3_yi": 1693.4,
+      "cost_pre_yi": 1770.7,
+      "cost_pre_tuition_yi": 1433.0,
+      "cost_pre_ext_yi": 337.8,
+      "cost_sch_yi": 1530.0,
+      "cost_target_yi": 4994.1,
+      "ramp": 1.0,
+      "cost_budget_yi": 4994.1,
+      "cost_per_child_yuan": 4088.0,
+      "jobs_m": 3.496,
+      "jobs_wan": 350.0,
+      "female_new_workers_wan": 192.0,
+      "female_gdp_yi": 3460.7,
+      "tax_female_yi": 553.7,
+      "tax_spending_yi": 1038.8,
+      "tax_offset_yi": 1592.5,
+      "net_cost_target_yi": 3401.6,
+      "jobs_budget_wan": 350.0,
+      "female_new_workers_budget_wan": 192.0,
+      "tax_offset_budget_yi": 1592.5,
+      "net_cost_budget_yi": 3401.6,
+      "gdp_yi": 164.3,
+      "pct_gdp_target": 0.00304,
+      "pct_gdp_budget": 0.00304,
+      "pct_gdp_net_target": 0.00207,
+      "pct_gdp_net_budget": 0.00207,
+      "gdp_uplift_multiplier_yi": 6492.3,
+      "gdp_uplift_total_yi": 9953.0,
+      "gdp_uplift_total_budget_yi": 9953.0,
+      "pct_fiscal_target": 0.01665,
+      "pct_fiscal_budget": 0.01665,
+      "pct_fiscal_net_target": 0.01134,
+      "pct_fiscal_net_budget": 0.01134,
+      "pct_fiscal_four_target": 0.00999,
+      "pct_fiscal_four_net_target": 0.0068,
+      "u3_by_age": [
+        {
+          "age": 0,
+          "population_m": 6.5,
+          "takeup": 0.242,
+          "participants_m": 1.57,
+          "cost_yi": 436.6
+        },
+        {
+          "age": 1,
+          "population_m": 6.68,
+          "takeup": 0.302,
+          "participants_m": 2.02,
+          "cost_yi": 561.0
+        },
+        {
+          "age": 2,
+          "population_m": 6.91,
+          "takeup": 0.362,
+          "participants_m": 2.5,
+          "cost_yi": 695.8
+        }
+      ],
+      "school_by_age": [
+        {
+          "age": 6,
+          "population_m": 9.39,
+          "term_rate": 0.65,
+          "vac_rate": 0.5,
+          "term_participants_m": 6.1,
+          "vac_participants_m": 4.69,
+          "cost_yi": 243.1
+        },
+        {
+          "age": 7,
+          "population_m": 8.87,
+          "term_rate": 0.63,
+          "vac_rate": 0.48,
+          "term_participants_m": 5.59,
+          "vac_participants_m": 4.26,
+          "cost_yi": 222.0
+        },
+        {
+          "age": 8,
+          "population_m": 9.41,
+          "term_rate": 0.6,
+          "vac_rate": 0.45,
+          "term_participants_m": 5.64,
+          "vac_participants_m": 4.23,
+          "cost_yi": 222.9
+        },
+        {
+          "age": 9,
+          "population_m": 10.45,
+          "term_rate": 0.54,
+          "vac_rate": 0.38,
+          "term_participants_m": 5.64,
+          "vac_participants_m": 3.97,
+          "cost_yi": 218.2
+        },
+        {
+          "age": 10,
+          "population_m": 11.81,
+          "term_rate": 0.48,
+          "vac_rate": 0.32,
+          "term_participants_m": 5.67,
+          "vac_participants_m": 3.78,
+          "cost_yi": 215.3
+        },
+        {
+          "age": 11,
+          "population_m": 14.41,
+          "term_rate": 0.42,
+          "vac_rate": 0.27,
+          "term_participants_m": 6.05,
+          "vac_participants_m": 3.89,
+          "cost_yi": 227.4
+        },
+        {
+          "age": 12,
+          "population_m": 14.98,
+          "term_rate": 0.34,
+          "vac_rate": 0.18,
+          "term_participants_m": 5.09,
+          "vac_participants_m": 2.7,
+          "cost_yi": 181.0
+        }
+      ]
+    },
+    {
+      "year": 2031,
+      "scenario": "neutral",
+      "stock_m": 113.42,
+      "stock_u3_m": 19.46,
+      "stock_pre_m": 21.89,
+      "stock_sch_m": 72.08,
+      "participants_u3_m": 5.9,
+      "participants_pre_enrolled_m": 19.7,
+      "participants_pre_ext_m": 10.84,
+      "participants_term_m": 36.23,
+      "participants_vac_m": 25.07,
+      "cost_u3_yi": 1639.9,
+      "cost_pre_yi": 1704.1,
+      "cost_pre_tuition_yi": 1379.0,
+      "cost_pre_ext_yi": 325.1,
+      "cost_sch_yi": 1393.2,
+      "cost_target_yi": 4737.1,
+      "ramp": 1.0,
+      "cost_budget_yi": 4737.1,
+      "cost_per_child_yuan": 4177.0,
+      "jobs_m": 3.304,
+      "jobs_wan": 330.0,
+      "female_new_workers_wan": 181.0,
+      "female_gdp_yi": 3258.6,
+      "tax_female_yi": 521.4,
+      "tax_spending_yi": 985.3,
+      "tax_offset_yi": 1506.7,
+      "net_cost_target_yi": 3230.4,
+      "jobs_budget_wan": 330.0,
+      "female_new_workers_budget_wan": 181.0,
+      "tax_offset_budget_yi": 1506.7,
+      "net_cost_budget_yi": 3230.4,
+      "gdp_yi": 170.0,
+      "pct_gdp_target": 0.00279,
+      "pct_gdp_budget": 0.00279,
+      "pct_gdp_net_target": 0.0019,
+      "pct_gdp_net_budget": 0.0019,
+      "gdp_uplift_multiplier_yi": 6158.3,
+      "gdp_uplift_total_yi": 9416.9,
+      "gdp_uplift_total_budget_yi": 9416.9,
+      "pct_fiscal_target": 0.01579,
+      "pct_fiscal_budget": 0.01579,
+      "pct_fiscal_net_target": 0.01077,
+      "pct_fiscal_net_budget": 0.01077,
+      "pct_fiscal_four_target": 0.00947,
+      "pct_fiscal_four_net_target": 0.00646,
+      "u3_by_age": [
+        {
+          "age": 0,
+          "population_m": 6.31,
+          "takeup": 0.242,
+          "participants_m": 1.52,
+          "cost_yi": 423.5
+        },
+        {
+          "age": 1,
+          "population_m": 6.47,
+          "takeup": 0.302,
+          "participants_m": 1.95,
+          "cost_yi": 543.3
+        },
+        {
+          "age": 2,
+          "population_m": 6.68,
+          "takeup": 0.362,
+          "participants_m": 2.42,
+          "cost_yi": 673.0
+        }
+      ],
+      "school_by_age": [
+        {
+          "age": 6,
+          "population_m": 7.76,
+          "term_rate": 0.65,
+          "vac_rate": 0.5,
+          "term_participants_m": 5.04,
+          "vac_participants_m": 3.88,
+          "cost_yi": 200.9
+        },
+        {
+          "age": 7,
+          "population_m": 9.38,
+          "term_rate": 0.63,
+          "vac_rate": 0.48,
+          "term_participants_m": 5.91,
+          "vac_participants_m": 4.5,
+          "cost_yi": 234.8
+        },
+        {
+          "age": 8,
+          "population_m": 8.87,
+          "term_rate": 0.6,
+          "vac_rate": 0.45,
+          "term_participants_m": 5.32,
+          "vac_participants_m": 3.99,
+          "cost_yi": 210.3
+        },
+        {
+          "age": 9,
+          "population_m": 9.4,
+          "term_rate": 0.54,
+          "vac_rate": 0.38,
+          "term_participants_m": 5.08,
+          "vac_participants_m": 3.57,
+          "cost_yi": 196.3
+        },
+        {
+          "age": 10,
+          "population_m": 10.45,
+          "term_rate": 0.48,
+          "vac_rate": 0.32,
+          "term_participants_m": 5.01,
+          "vac_participants_m": 3.34,
+          "cost_yi": 190.5
+        },
+        {
+          "age": 11,
+          "population_m": 11.8,
+          "term_rate": 0.42,
+          "vac_rate": 0.27,
+          "term_participants_m": 4.96,
+          "vac_participants_m": 3.19,
+          "cost_yi": 186.3
+        },
+        {
+          "age": 12,
+          "population_m": 14.41,
+          "term_rate": 0.34,
+          "vac_rate": 0.18,
+          "term_participants_m": 4.9,
+          "vac_participants_m": 2.59,
+          "cost_yi": 174.1
+        }
+      ]
+    },
+    {
+      "year": 2032,
+      "scenario": "neutral",
+      "stock_m": 105.09,
+      "stock_u3_m": 18.88,
+      "stock_pre_m": 20.83,
+      "stock_sch_m": 65.39,
+      "participants_u3_m": 5.72,
+      "participants_pre_enrolled_m": 18.75,
+      "participants_pre_ext_m": 10.31,
+      "participants_term_m": 33.24,
+      "participants_vac_m": 23.13,
+      "cost_u3_yi": 1590.6,
+      "cost_pre_yi": 1621.7,
+      "cost_pre_tuition_yi": 1312.4,
+      "cost_pre_ext_yi": 309.3,
+      "cost_sch_yi": 1280.7,
+      "cost_target_yi": 4493.0,
+      "ramp": 1.0,
+      "cost_budget_yi": 4493.0,
+      "cost_per_child_yuan": 4275.0,
+      "jobs_m": 3.132,
+      "jobs_wan": 313.0,
+      "female_new_workers_wan": 171.0,
+      "female_gdp_yi": 3077.9,
+      "tax_female_yi": 492.5,
+      "tax_spending_yi": 934.5,
+      "tax_offset_yi": 1427.0,
+      "net_cost_target_yi": 3066.0,
+      "jobs_budget_wan": 313.0,
+      "female_new_workers_budget_wan": 171.0,
+      "tax_offset_budget_yi": 1427.0,
+      "net_cost_budget_yi": 3066.0,
+      "gdp_yi": 175.8,
+      "pct_gdp_target": 0.00256,
+      "pct_gdp_budget": 0.00256,
+      "pct_gdp_net_target": 0.00174,
+      "pct_gdp_net_budget": 0.00174,
+      "gdp_uplift_multiplier_yi": 5840.9,
+      "gdp_uplift_total_yi": 8918.8,
+      "gdp_uplift_total_budget_yi": 8918.8,
+      "pct_fiscal_target": 0.01498,
+      "pct_fiscal_budget": 0.01498,
+      "pct_fiscal_net_target": 0.01022,
+      "pct_fiscal_net_budget": 0.01022,
+      "pct_fiscal_four_target": 0.00899,
+      "pct_fiscal_four_net_target": 0.00613,
+      "u3_by_age": [
+        {
+          "age": 0,
+          "population_m": 6.13,
+          "takeup": 0.242,
+          "participants_m": 1.48,
+          "cost_yi": 411.6
+        },
+        {
+          "age": 1,
+          "population_m": 6.28,
+          "takeup": 0.302,
+          "participants_m": 1.9,
+          "cost_yi": 527.1
+        },
+        {
+          "age": 2,
+          "population_m": 6.47,
+          "takeup": 0.362,
+          "participants_m": 2.34,
+          "cost_yi": 651.9
+        }
+      ],
+      "school_by_age": [
+        {
+          "age": 6,
+          "population_m": 7.73,
+          "term_rate": 0.65,
+          "vac_rate": 0.5,
+          "term_participants_m": 5.03,
+          "vac_participants_m": 3.87,
+          "cost_yi": 200.3
+        },
+        {
+          "age": 7,
+          "population_m": 7.75,
+          "term_rate": 0.63,
+          "vac_rate": 0.48,
+          "term_participants_m": 4.89,
+          "vac_participants_m": 3.72,
+          "cost_yi": 194.0
+        },
+        {
+          "age": 8,
+          "population_m": 9.38,
+          "term_rate": 0.6,
+          "vac_rate": 0.45,
+          "term_participants_m": 5.63,
+          "vac_participants_m": 4.22,
+          "cost_yi": 222.4
+        },
+        {
+          "age": 9,
+          "population_m": 8.87,
+          "term_rate": 0.54,
+          "vac_rate": 0.38,
+          "term_participants_m": 4.79,
+          "vac_participants_m": 3.37,
+          "cost_yi": 185.2
+        },
+        {
+          "age": 10,
+          "population_m": 9.4,
+          "term_rate": 0.48,
+          "vac_rate": 0.32,
+          "term_participants_m": 4.51,
+          "vac_participants_m": 3.01,
+          "cost_yi": 171.5
+        },
+        {
+          "age": 11,
+          "population_m": 10.44,
+          "term_rate": 0.42,
+          "vac_rate": 0.27,
+          "term_participants_m": 4.39,
+          "vac_participants_m": 2.82,
+          "cost_yi": 164.8
+        },
+        {
+          "age": 12,
+          "population_m": 11.8,
+          "term_rate": 0.34,
+          "vac_rate": 0.18,
+          "term_participants_m": 4.01,
+          "vac_participants_m": 2.12,
+          "cost_yi": 142.6
+        }
+      ]
+    },
+    {
+      "year": 2033,
+      "scenario": "neutral",
+      "stock_m": 99.22,
+      "stock_u3_m": 18.35,
+      "stock_pre_m": 20.05,
+      "stock_sch_m": 60.82,
+      "participants_u3_m": 5.56,
+      "participants_pre_enrolled_m": 18.04,
+      "participants_pre_ext_m": 9.92,
+      "participants_term_m": 31.05,
+      "participants_vac_m": 21.64,
+      "cost_u3_yi": 1545.6,
+      "cost_pre_yi": 1560.8,
+      "cost_pre_tuition_yi": 1263.1,
+      "cost_pre_ext_yi": 297.7,
+      "cost_sch_yi": 1196.9,
+      "cost_target_yi": 4303.3,
+      "ramp": 1.0,
+      "cost_budget_yi": 4303.3,
+      "cost_per_child_yuan": 4337.0,
+      "jobs_m": 2.996,
+      "jobs_wan": 300.0,
+      "female_new_workers_wan": 163.0,
+      "female_gdp_yi": 2937.7,
+      "tax_female_yi": 470.0,
+      "tax_spending_yi": 895.1,
+      "tax_offset_yi": 1365.1,
+      "net_cost_target_yi": 2938.2,
+      "jobs_budget_wan": 300.0,
+      "female_new_workers_budget_wan": 163.0,
+      "tax_offset_budget_yi": 1365.1,
+      "net_cost_budget_yi": 2938.2,
+      "gdp_yi": 181.6,
+      "pct_gdp_target": 0.00237,
+      "pct_gdp_budget": 0.00237,
+      "pct_gdp_net_target": 0.00162,
+      "pct_gdp_net_budget": 0.00162,
+      "gdp_uplift_multiplier_yi": 5594.3,
+      "gdp_uplift_total_yi": 8532.0,
+      "gdp_uplift_total_budget_yi": 8532.0,
+      "pct_fiscal_target": 0.01434,
+      "pct_fiscal_budget": 0.01434,
+      "pct_fiscal_net_target": 0.00979,
+      "pct_fiscal_net_budget": 0.00979,
+      "pct_fiscal_four_target": 0.00861,
+      "pct_fiscal_four_net_target": 0.00588,
+      "u3_by_age": [
+        {
+          "age": 0,
+          "population_m": 5.97,
+          "takeup": 0.242,
+          "participants_m": 1.44,
+          "cost_yi": 400.9
+        },
+        {
+          "age": 1,
+          "population_m": 6.1,
+          "takeup": 0.302,
+          "participants_m": 1.84,
+          "cost_yi": 512.3
+        },
+        {
+          "age": 2,
+          "population_m": 6.28,
+          "takeup": 0.362,
+          "participants_m": 2.27,
+          "cost_yi": 632.4
+        }
+      ],
+      "school_by_age": [
+        {
+          "age": 6,
+          "population_m": 7.25,
+          "term_rate": 0.65,
+          "vac_rate": 0.5,
+          "term_participants_m": 4.71,
+          "vac_participants_m": 3.62,
+          "cost_yi": 187.7
+        },
+        {
+          "age": 7,
+          "population_m": 7.73,
+          "term_rate": 0.63,
+          "vac_rate": 0.48,
+          "term_participants_m": 4.87,
+          "vac_participants_m": 3.71,
+          "cost_yi": 193.4
+        },
+        {
+          "age": 8,
+          "population_m": 7.75,
+          "term_rate": 0.6,
+          "vac_rate": 0.45,
+          "term_participants_m": 4.65,
+          "vac_participants_m": 3.49,
+          "cost_yi": 183.7
+        },
+        {
+          "age": 9,
+          "population_m": 9.38,
+          "term_rate": 0.54,
+          "vac_rate": 0.38,
+          "term_participants_m": 5.07,
+          "vac_participants_m": 3.56,
+          "cost_yi": 195.9
+        },
+        {
+          "age": 10,
+          "population_m": 8.87,
+          "term_rate": 0.48,
+          "vac_rate": 0.32,
+          "term_participants_m": 4.26,
+          "vac_participants_m": 2.84,
+          "cost_yi": 161.8
+        },
+        {
+          "age": 11,
+          "population_m": 9.4,
+          "term_rate": 0.42,
+          "vac_rate": 0.27,
+          "term_participants_m": 3.95,
+          "vac_participants_m": 2.54,
+          "cost_yi": 148.3
+        },
+        {
+          "age": 12,
+          "population_m": 10.44,
+          "term_rate": 0.34,
+          "vac_rate": 0.18,
+          "term_participants_m": 3.55,
+          "vac_participants_m": 1.88,
+          "cost_yi": 126.1
+        }
+      ]
+    },
+    {
+      "year": 2034,
+      "scenario": "neutral",
+      "stock_m": 94.56,
+      "stock_u3_m": 17.88,
+      "stock_pre_m": 19.42,
+      "stock_sch_m": 57.27,
+      "participants_u3_m": 5.41,
+      "participants_pre_enrolled_m": 17.48,
+      "participants_pre_ext_m": 9.61,
+      "participants_term_m": 29.29,
+      "participants_vac_m": 20.44,
+      "cost_u3_yi": 1505.3,
+      "cost_pre_yi": 1511.8,
+      "cost_pre_tuition_yi": 1223.4,
+      "cost_pre_ext_yi": 288.4,
+      "cost_sch_yi": 1129.5,
+      "cost_target_yi": 4146.6,
+      "ramp": 1.0,
+      "cost_budget_yi": 4146.6,
+      "cost_per_child_yuan": 4385.0,
+      "jobs_m": 2.884,
+      "jobs_wan": 288.0,
+      "female_new_workers_wan": 157.0,
+      "female_gdp_yi": 2821.7,
+      "tax_female_yi": 451.5,
+      "tax_spending_yi": 862.5,
+      "tax_offset_yi": 1314.0,
+      "net_cost_target_yi": 2832.7,
+      "jobs_budget_wan": 288.0,
+      "female_new_workers_budget_wan": 157.0,
+      "tax_offset_budget_yi": 1314.0,
+      "net_cost_budget_yi": 2832.7,
+      "gdp_yi": 187.4,
+      "pct_gdp_target": 0.00221,
+      "pct_gdp_budget": 0.00221,
+      "pct_gdp_net_target": 0.00151,
+      "pct_gdp_net_budget": 0.00151,
+      "gdp_uplift_multiplier_yi": 5390.6,
+      "gdp_uplift_total_yi": 8212.4,
+      "gdp_uplift_total_budget_yi": 8212.4,
+      "pct_fiscal_target": 0.01382,
+      "pct_fiscal_budget": 0.01382,
+      "pct_fiscal_net_target": 0.00944,
+      "pct_fiscal_net_budget": 0.00944,
+      "pct_fiscal_four_target": 0.00829,
+      "pct_fiscal_four_net_target": 0.00567,
+      "u3_by_age": [
+        {
+          "age": 0,
+          "population_m": 5.83,
+          "takeup": 0.242,
+          "participants_m": 1.41,
+          "cost_yi": 391.6
+        },
+        {
+          "age": 1,
+          "population_m": 5.94,
+          "takeup": 0.302,
+          "participants_m": 1.8,
+          "cost_yi": 499.0
+        },
+        {
+          "age": 2,
+          "population_m": 6.1,
+          "takeup": 0.362,
+          "participants_m": 2.21,
+          "cost_yi": 614.6
+        }
+      ],
+      "school_by_age": [
+        {
+          "age": 6,
+          "population_m": 6.9,
+          "term_rate": 0.65,
+          "vac_rate": 0.5,
+          "term_participants_m": 4.49,
+          "vac_participants_m": 3.45,
+          "cost_yi": 178.7
+        },
+        {
+          "age": 7,
+          "population_m": 7.25,
+          "term_rate": 0.63,
+          "vac_rate": 0.48,
+          "term_participants_m": 4.56,
+          "vac_participants_m": 3.48,
+          "cost_yi": 181.3
+        },
+        {
+          "age": 8,
+          "population_m": 7.73,
+          "term_rate": 0.6,
+          "vac_rate": 0.45,
+          "term_participants_m": 4.64,
+          "vac_participants_m": 3.48,
+          "cost_yi": 183.2
+        },
+        {
+          "age": 9,
+          "population_m": 7.75,
+          "term_rate": 0.54,
+          "vac_rate": 0.38,
+          "term_participants_m": 4.19,
+          "vac_participants_m": 2.95,
+          "cost_yi": 161.8
+        },
+        {
+          "age": 10,
+          "population_m": 9.38,
+          "term_rate": 0.48,
+          "vac_rate": 0.32,
+          "term_participants_m": 4.5,
+          "vac_participants_m": 3.0,
+          "cost_yi": 171.1
+        },
+        {
+          "age": 11,
+          "population_m": 8.87,
+          "term_rate": 0.42,
+          "vac_rate": 0.27,
+          "term_participants_m": 3.72,
+          "vac_participants_m": 2.39,
+          "cost_yi": 139.9
+        },
+        {
+          "age": 12,
+          "population_m": 9.4,
+          "term_rate": 0.34,
+          "vac_rate": 0.18,
+          "term_participants_m": 3.2,
+          "vac_participants_m": 1.69,
+          "cost_yi": 113.5
+        }
+      ]
+    },
+    {
+      "year": 2035,
+      "scenario": "neutral",
+      "stock_m": 90.84,
+      "stock_u3_m": 17.47,
+      "stock_pre_m": 18.84,
+      "stock_sch_m": 54.54,
+      "participants_u3_m": 5.29,
+      "participants_pre_enrolled_m": 16.96,
+      "participants_pre_ext_m": 9.33,
+      "participants_term_m": 27.88,
+      "participants_vac_m": 19.45,
+      "cost_u3_yi": 1470.1,
+      "cost_pre_yi": 1466.7,
+      "cost_pre_tuition_yi": 1186.9,
+      "cost_pre_ext_yi": 279.8,
+      "cost_sch_yi": 1074.9,
+      "cost_target_yi": 4011.8,
+      "ramp": 1.0,
+      "cost_budget_yi": 4011.8,
+      "cost_per_child_yuan": 4416.0,
+      "jobs_m": 2.788,
+      "jobs_wan": 279.0,
+      "female_new_workers_wan": 151.0,
+      "female_gdp_yi": 2724.1,
+      "tax_female_yi": 435.9,
+      "tax_spending_yi": 834.4,
+      "tax_offset_yi": 1270.3,
+      "net_cost_target_yi": 2741.5,
+      "jobs_budget_wan": 279.0,
+      "female_new_workers_budget_wan": 151.0,
+      "tax_offset_budget_yi": 1270.3,
+      "net_cost_budget_yi": 2741.5,
+      "gdp_yi": 193.2,
+      "pct_gdp_target": 0.00208,
+      "pct_gdp_budget": 0.00208,
+      "pct_gdp_net_target": 0.00142,
+      "pct_gdp_net_budget": 0.00142,
+      "gdp_uplift_multiplier_yi": 5215.3,
+      "gdp_uplift_total_yi": 7939.4,
+      "gdp_uplift_total_budget_yi": 7939.4,
+      "pct_fiscal_target": 0.01337,
+      "pct_fiscal_budget": 0.01337,
+      "pct_fiscal_net_target": 0.00914,
+      "pct_fiscal_net_budget": 0.00914,
+      "pct_fiscal_four_target": 0.00802,
+      "pct_fiscal_four_net_target": 0.00548,
+      "u3_by_age": [
+        {
+          "age": 0,
+          "population_m": 5.72,
+          "takeup": 0.242,
+          "participants_m": 1.38,
+          "cost_yi": 383.9
+        },
+        {
+          "age": 1,
+          "population_m": 5.81,
+          "takeup": 0.302,
+          "participants_m": 1.75,
+          "cost_yi": 487.5
+        },
+        {
+          "age": 2,
+          "population_m": 5.94,
+          "takeup": 0.362,
+          "participants_m": 2.15,
+          "cost_yi": 598.7
+        }
+      ],
+      "school_by_age": [
+        {
+          "age": 6,
+          "population_m": 6.67,
+          "term_rate": 0.65,
+          "vac_rate": 0.5,
+          "term_participants_m": 4.34,
+          "vac_participants_m": 3.34,
+          "cost_yi": 172.9
+        },
+        {
+          "age": 7,
+          "population_m": 6.9,
+          "term_rate": 0.63,
+          "vac_rate": 0.48,
+          "term_participants_m": 4.35,
+          "vac_participants_m": 3.31,
+          "cost_yi": 172.6
+        },
+        {
+          "age": 8,
+          "population_m": 7.24,
+          "term_rate": 0.6,
+          "vac_rate": 0.45,
+          "term_participants_m": 4.35,
+          "vac_participants_m": 3.26,
+          "cost_yi": 171.7
+        },
+        {
+          "age": 9,
+          "population_m": 7.73,
+          "term_rate": 0.54,
+          "vac_rate": 0.38,
+          "term_participants_m": 4.17,
+          "vac_participants_m": 2.94,
+          "cost_yi": 161.3
+        },
+        {
+          "age": 10,
+          "population_m": 7.75,
+          "term_rate": 0.48,
+          "vac_rate": 0.32,
+          "term_participants_m": 3.72,
+          "vac_participants_m": 2.48,
+          "cost_yi": 141.4
+        },
+        {
+          "age": 11,
+          "population_m": 9.38,
+          "term_rate": 0.42,
+          "vac_rate": 0.27,
+          "term_participants_m": 3.94,
+          "vac_participants_m": 2.53,
+          "cost_yi": 148.0
+        },
+        {
+          "age": 12,
+          "population_m": 8.86,
+          "term_rate": 0.34,
+          "vac_rate": 0.18,
+          "term_participants_m": 3.01,
+          "vac_participants_m": 1.6,
+          "cost_yi": 107.1
+        }
+      ]
+    },
+    {
+      "year": 2036,
+      "scenario": "neutral",
+      "stock_m": 87.56,
+      "stock_u3_m": 17.12,
+      "stock_pre_m": 18.31,
+      "stock_sch_m": 52.13,
+      "participants_u3_m": 5.18,
+      "participants_pre_enrolled_m": 16.48,
+      "participants_pre_ext_m": 9.06,
+      "participants_term_m": 26.61,
+      "participants_vac_m": 18.54,
+      "cost_u3_yi": 1440.6,
+      "cost_pre_yi": 1425.7,
+      "cost_pre_tuition_yi": 1153.7,
+      "cost_pre_ext_yi": 271.9,
+      "cost_sch_yi": 1025.5,
+      "cost_target_yi": 3891.8,
+      "ramp": 1.0,
+      "cost_budget_yi": 3891.8,
+      "cost_per_child_yuan": 4445.0,
+      "jobs_m": 2.704,
+      "jobs_wan": 270.0,
+      "female_new_workers_wan": 147.0,
+      "female_gdp_yi": 2637.7,
+      "tax_female_yi": 422.0,
+      "tax_spending_yi": 809.5,
+      "tax_offset_yi": 1231.5,
+      "net_cost_target_yi": 2660.2,
+      "jobs_budget_wan": 270.0,
+      "female_new_workers_budget_wan": 147.0,
+      "tax_offset_budget_yi": 1231.5,
+      "net_cost_budget_yi": 2660.2,
+      "gdp_yi": 199.0,
+      "pct_gdp_target": 0.00196,
+      "pct_gdp_budget": 0.00196,
+      "pct_gdp_net_target": 0.00134,
+      "pct_gdp_net_budget": 0.00134,
+      "gdp_uplift_multiplier_yi": 5059.3,
+      "gdp_uplift_total_yi": 7697.0,
+      "gdp_uplift_total_budget_yi": 7697.0,
+      "pct_fiscal_target": 0.01297,
+      "pct_fiscal_budget": 0.01297,
+      "pct_fiscal_net_target": 0.00887,
+      "pct_fiscal_net_budget": 0.00887,
+      "pct_fiscal_four_target": 0.00778,
+      "pct_fiscal_four_net_target": 0.00532,
+      "u3_by_age": [
+        {
+          "age": 0,
+          "population_m": 5.62,
+          "takeup": 0.242,
+          "participants_m": 1.36,
+          "cost_yi": 377.8
+        },
+        {
+          "age": 1,
+          "population_m": 5.69,
+          "takeup": 0.302,
+          "participants_m": 1.72,
+          "cost_yi": 477.9
+        },
+        {
+          "age": 2,
+          "population_m": 5.81,
+          "takeup": 0.362,
+          "participants_m": 2.1,
+          "cost_yi": 584.9
+        }
+      ],
+      "school_by_age": [
+        {
+          "age": 6,
+          "population_m": 6.46,
+          "term_rate": 0.65,
+          "vac_rate": 0.5,
+          "term_participants_m": 4.2,
+          "vac_participants_m": 3.23,
+          "cost_yi": 167.4
+        },
+        {
+          "age": 7,
+          "population_m": 6.67,
+          "term_rate": 0.63,
+          "vac_rate": 0.48,
+          "term_participants_m": 4.2,
+          "vac_participants_m": 3.2,
+          "cost_yi": 167.0
+        },
+        {
+          "age": 8,
+          "population_m": 6.9,
+          "term_rate": 0.6,
+          "vac_rate": 0.45,
+          "term_participants_m": 4.14,
+          "vac_participants_m": 3.1,
+          "cost_yi": 163.5
+        },
+        {
+          "age": 9,
+          "population_m": 7.24,
+          "term_rate": 0.54,
+          "vac_rate": 0.38,
+          "term_participants_m": 3.91,
+          "vac_participants_m": 2.75,
+          "cost_yi": 151.2
+        },
+        {
+          "age": 10,
+          "population_m": 7.73,
+          "term_rate": 0.48,
+          "vac_rate": 0.32,
+          "term_participants_m": 3.71,
+          "vac_participants_m": 2.47,
+          "cost_yi": 140.9
+        },
+        {
+          "age": 11,
+          "population_m": 7.75,
+          "term_rate": 0.42,
+          "vac_rate": 0.27,
+          "term_participants_m": 3.25,
+          "vac_participants_m": 2.09,
+          "cost_yi": 122.3
+        },
+        {
+          "age": 12,
+          "population_m": 9.37,
+          "term_rate": 0.34,
+          "vac_rate": 0.18,
+          "term_participants_m": 3.19,
+          "vac_participants_m": 1.69,
+          "cost_yi": 113.2
+        }
+      ]
+    },
+    {
+      "year": 2037,
+      "scenario": "neutral",
+      "stock_m": 83.7,
+      "stock_u3_m": 16.85,
+      "stock_pre_m": 17.84,
+      "stock_sch_m": 49.02,
+      "participants_u3_m": 5.1,
+      "participants_pre_enrolled_m": 16.06,
+      "participants_pre_ext_m": 8.83,
+      "participants_term_m": 25.23,
+      "participants_vac_m": 17.66,
+      "cost_u3_yi": 1416.8,
+      "cost_pre_yi": 1389.0,
+      "cost_pre_tuition_yi": 1124.0,
+      "cost_pre_ext_yi": 265.0,
+      "cost_sch_yi": 973.8,
+      "cost_target_yi": 3779.6,
+      "ramp": 1.0,
+      "cost_budget_yi": 3779.6,
+      "cost_per_child_yuan": 4515.0,
+      "jobs_m": 2.624,
+      "jobs_wan": 262.0,
+      "female_new_workers_wan": 142.0,
+      "female_gdp_yi": 2554.1,
+      "tax_female_yi": 408.6,
+      "tax_spending_yi": 786.1,
+      "tax_offset_yi": 1194.8,
+      "net_cost_target_yi": 2584.8,
+      "jobs_budget_wan": 262.0,
+      "female_new_workers_budget_wan": 142.0,
+      "tax_offset_budget_yi": 1194.8,
+      "net_cost_budget_yi": 2584.8,
+      "gdp_yi": 204.8,
+      "pct_gdp_target": 0.00185,
+      "pct_gdp_budget": 0.00185,
+      "pct_gdp_net_target": 0.00126,
+      "pct_gdp_net_budget": 0.00126,
+      "gdp_uplift_multiplier_yi": 4913.4,
+      "gdp_uplift_total_yi": 7467.5,
+      "gdp_uplift_total_budget_yi": 7467.5,
+      "pct_fiscal_target": 0.0126,
+      "pct_fiscal_budget": 0.0126,
+      "pct_fiscal_net_target": 0.00862,
+      "pct_fiscal_net_budget": 0.00862,
+      "pct_fiscal_four_target": 0.00756,
+      "pct_fiscal_four_net_target": 0.00517,
+      "u3_by_age": [
+        {
+          "age": 0,
+          "population_m": 5.56,
+          "takeup": 0.242,
+          "participants_m": 1.34,
+          "cost_yi": 373.1
+        },
+        {
+          "age": 1,
+          "population_m": 5.6,
+          "takeup": 0.302,
+          "participants_m": 1.69,
+          "cost_yi": 470.3
+        },
+        {
+          "age": 2,
+          "population_m": 5.69,
+          "takeup": 0.362,
+          "participants_m": 2.06,
+          "cost_yi": 573.4
+        }
+      ],
+      "school_by_age": [
+        {
+          "age": 6,
+          "population_m": 6.27,
+          "term_rate": 0.65,
+          "vac_rate": 0.5,
+          "term_participants_m": 4.08,
+          "vac_participants_m": 3.14,
+          "cost_yi": 162.4
+        },
+        {
+          "age": 7,
+          "population_m": 6.46,
+          "term_rate": 0.63,
+          "vac_rate": 0.48,
+          "term_participants_m": 4.07,
+          "vac_participants_m": 3.1,
+          "cost_yi": 161.7
+        },
+        {
+          "age": 8,
+          "population_m": 6.67,
+          "term_rate": 0.6,
+          "vac_rate": 0.45,
+          "term_participants_m": 4.0,
+          "vac_participants_m": 3.0,
+          "cost_yi": 158.1
+        },
+        {
+          "age": 9,
+          "population_m": 6.9,
+          "term_rate": 0.54,
+          "vac_rate": 0.38,
+          "term_participants_m": 3.72,
+          "vac_participants_m": 2.62,
+          "cost_yi": 144.0
+        },
+        {
+          "age": 10,
+          "population_m": 7.24,
+          "term_rate": 0.48,
+          "vac_rate": 0.32,
+          "term_participants_m": 3.48,
+          "vac_participants_m": 2.32,
+          "cost_yi": 132.1
+        },
+        {
+          "age": 11,
+          "population_m": 7.72,
+          "term_rate": 0.42,
+          "vac_rate": 0.27,
+          "term_participants_m": 3.24,
+          "vac_participants_m": 2.09,
+          "cost_yi": 121.9
+        },
+        {
+          "age": 12,
+          "population_m": 7.75,
+          "term_rate": 0.34,
+          "vac_rate": 0.18,
+          "term_participants_m": 2.63,
+          "vac_participants_m": 1.39,
+          "cost_yi": 93.6
+        }
+      ]
+    },
+    {
+      "year": 2038,
+      "scenario": "neutral",
+      "stock_m": 81.43,
+      "stock_u3_m": 16.64,
+      "stock_pre_m": 17.43,
+      "stock_sch_m": 47.36,
+      "participants_u3_m": 5.03,
+      "participants_pre_enrolled_m": 15.69,
+      "participants_pre_ext_m": 8.63,
+      "participants_term_m": 24.37,
+      "participants_vac_m": 17.05,
+      "cost_u3_yi": 1398.6,
+      "cost_pre_yi": 1357.1,
+      "cost_pre_tuition_yi": 1098.3,
+      "cost_pre_ext_yi": 258.9,
+      "cost_sch_yi": 940.5,
+      "cost_target_yi": 3696.2,
+      "ramp": 1.0,
+      "cost_budget_yi": 3696.2,
+      "cost_per_child_yuan": 4539.0,
+      "jobs_m": 2.568,
+      "jobs_wan": 257.0,
+      "female_new_workers_wan": 139.0,
+      "female_gdp_yi": 2495.6,
+      "tax_female_yi": 399.3,
+      "tax_spending_yi": 768.8,
+      "tax_offset_yi": 1168.1,
+      "net_cost_target_yi": 2528.1,
+      "jobs_budget_wan": 257.0,
+      "female_new_workers_budget_wan": 139.0,
+      "tax_offset_budget_yi": 1168.1,
+      "net_cost_budget_yi": 2528.1,
+      "gdp_yi": 210.5,
+      "pct_gdp_target": 0.00176,
+      "pct_gdp_budget": 0.00176,
+      "pct_gdp_net_target": 0.0012,
+      "pct_gdp_net_budget": 0.0012,
+      "gdp_uplift_multiplier_yi": 4805.0,
+      "gdp_uplift_total_yi": 7300.7,
+      "gdp_uplift_total_budget_yi": 7300.7,
+      "pct_fiscal_target": 0.01232,
+      "pct_fiscal_budget": 0.01232,
+      "pct_fiscal_net_target": 0.00843,
+      "pct_fiscal_net_budget": 0.00843,
+      "pct_fiscal_four_target": 0.00739,
+      "pct_fiscal_four_net_target": 0.00506,
+      "u3_by_age": [
+        {
+          "age": 0,
+          "population_m": 5.51,
+          "takeup": 0.242,
+          "participants_m": 1.33,
+          "cost_yi": 369.8
+        },
+        {
+          "age": 1,
+          "population_m": 5.53,
+          "takeup": 0.302,
+          "participants_m": 1.67,
+          "cost_yi": 464.5
+        },
+        {
+          "age": 2,
+          "population_m": 5.6,
+          "takeup": 0.362,
+          "participants_m": 2.03,
+          "cost_yi": 564.2
+        }
+      ],
+      "school_by_age": [
+        {
+          "age": 6,
+          "population_m": 6.1,
+          "term_rate": 0.65,
+          "vac_rate": 0.5,
+          "term_participants_m": 3.96,
+          "vac_participants_m": 3.05,
+          "cost_yi": 157.9
+        },
+        {
+          "age": 7,
+          "population_m": 6.27,
+          "term_rate": 0.63,
+          "vac_rate": 0.48,
+          "term_participants_m": 3.95,
+          "vac_participants_m": 3.01,
+          "cost_yi": 156.9
+        },
+        {
+          "age": 8,
+          "population_m": 6.46,
+          "term_rate": 0.6,
+          "vac_rate": 0.45,
+          "term_participants_m": 3.88,
+          "vac_participants_m": 2.91,
+          "cost_yi": 153.2
+        },
+        {
+          "age": 9,
+          "population_m": 6.67,
+          "term_rate": 0.54,
+          "vac_rate": 0.38,
+          "term_participants_m": 3.6,
+          "vac_participants_m": 2.53,
+          "cost_yi": 139.3
+        },
+        {
+          "age": 10,
+          "population_m": 6.89,
+          "term_rate": 0.48,
+          "vac_rate": 0.32,
+          "term_participants_m": 3.31,
+          "vac_participants_m": 2.21,
+          "cost_yi": 125.8
+        },
+        {
+          "age": 11,
+          "population_m": 7.24,
+          "term_rate": 0.42,
+          "vac_rate": 0.27,
+          "term_participants_m": 3.04,
+          "vac_participants_m": 1.95,
+          "cost_yi": 114.2
+        },
+        {
+          "age": 12,
+          "population_m": 7.72,
+          "term_rate": 0.34,
+          "vac_rate": 0.18,
+          "term_participants_m": 2.63,
+          "vac_participants_m": 1.39,
+          "cost_yi": 93.3
+        }
+      ]
+    },
+    {
+      "year": 2039,
+      "scenario": "neutral",
+      "stock_m": 79.14,
+      "stock_u3_m": 16.49,
+      "stock_pre_m": 17.09,
+      "stock_sch_m": 45.56,
+      "participants_u3_m": 4.98,
+      "participants_pre_enrolled_m": 15.38,
+      "participants_pre_ext_m": 8.46,
+      "participants_term_m": 23.51,
+      "participants_vac_m": 16.47,
+      "cost_u3_yi": 1385.4,
+      "cost_pre_yi": 1330.5,
+      "cost_pre_tuition_yi": 1076.7,
+      "cost_pre_ext_yi": 253.8,
+      "cost_sch_yi": 907.6,
+      "cost_target_yi": 3623.6,
+      "ramp": 1.0,
+      "cost_budget_yi": 3623.6,
+      "cost_per_child_yuan": 4578.0,
+      "jobs_m": 2.518,
+      "jobs_wan": 252.0,
+      "female_new_workers_wan": 136.0,
+      "female_gdp_yi": 2443.1,
+      "tax_female_yi": 390.9,
+      "tax_spending_yi": 753.7,
+      "tax_offset_yi": 1144.6,
+      "net_cost_target_yi": 2479.0,
+      "jobs_budget_wan": 252.0,
+      "female_new_workers_budget_wan": 136.0,
+      "tax_offset_budget_yi": 1144.6,
+      "net_cost_budget_yi": 2479.0,
+      "gdp_yi": 216.4,
+      "pct_gdp_target": 0.00167,
+      "pct_gdp_budget": 0.00167,
+      "pct_gdp_net_target": 0.00115,
+      "pct_gdp_net_budget": 0.00115,
+      "gdp_uplift_multiplier_yi": 4710.6,
+      "gdp_uplift_total_yi": 7153.8,
+      "gdp_uplift_total_budget_yi": 7153.8,
+      "pct_fiscal_target": 0.01208,
+      "pct_fiscal_budget": 0.01208,
+      "pct_fiscal_net_target": 0.00826,
+      "pct_fiscal_net_budget": 0.00826,
+      "pct_fiscal_four_target": 0.00725,
+      "pct_fiscal_four_net_target": 0.00496,
+      "u3_by_age": [
+        {
+          "age": 0,
+          "population_m": 5.47,
+          "takeup": 0.242,
+          "participants_m": 1.32,
+          "cost_yi": 367.7
+        },
+        {
+          "age": 1,
+          "population_m": 5.48,
+          "takeup": 0.302,
+          "participants_m": 1.66,
+          "cost_yi": 460.4
+        },
+        {
+          "age": 2,
+          "population_m": 5.53,
+          "takeup": 0.362,
+          "participants_m": 2.0,
+          "cost_yi": 557.3
+        }
+      ],
+      "school_by_age": [
+        {
+          "age": 6,
+          "population_m": 5.94,
+          "term_rate": 0.65,
+          "vac_rate": 0.5,
+          "term_participants_m": 3.86,
+          "vac_participants_m": 2.97,
+          "cost_yi": 153.8
+        },
+        {
+          "age": 7,
+          "population_m": 6.09,
+          "term_rate": 0.63,
+          "vac_rate": 0.48,
+          "term_participants_m": 3.84,
+          "vac_participants_m": 2.93,
+          "cost_yi": 152.5
+        },
+        {
+          "age": 8,
+          "population_m": 6.27,
+          "term_rate": 0.6,
+          "vac_rate": 0.45,
+          "term_participants_m": 3.76,
+          "vac_participants_m": 2.82,
+          "cost_yi": 148.6
+        },
+        {
+          "age": 9,
+          "population_m": 6.46,
+          "term_rate": 0.54,
+          "vac_rate": 0.38,
+          "term_participants_m": 3.49,
+          "vac_participants_m": 2.46,
+          "cost_yi": 134.9
+        },
+        {
+          "age": 10,
+          "population_m": 6.67,
+          "term_rate": 0.48,
+          "vac_rate": 0.32,
+          "term_participants_m": 3.2,
+          "vac_participants_m": 2.13,
+          "cost_yi": 121.6
+        },
+        {
+          "age": 11,
+          "population_m": 6.89,
+          "term_rate": 0.42,
+          "vac_rate": 0.27,
+          "term_participants_m": 2.9,
+          "vac_participants_m": 1.86,
+          "cost_yi": 108.8
+        },
+        {
+          "age": 12,
+          "population_m": 7.24,
+          "term_rate": 0.34,
+          "vac_rate": 0.18,
+          "term_participants_m": 2.46,
+          "vac_participants_m": 1.3,
+          "cost_yi": 87.4
+        }
+      ]
+    },
+    {
+      "year": 2040,
+      "scenario": "neutral",
+      "stock_m": 77.33,
+      "stock_u3_m": 16.39,
+      "stock_pre_m": 16.82,
+      "stock_sch_m": 44.12,
+      "participants_u3_m": 4.95,
+      "participants_pre_enrolled_m": 15.13,
+      "participants_pre_ext_m": 8.32,
+      "participants_term_m": 22.8,
+      "participants_vac_m": 15.98,
+      "cost_u3_yi": 1376.6,
+      "cost_pre_yi": 1309.2,
+      "cost_pre_tuition_yi": 1059.4,
+      "cost_pre_ext_yi": 249.7,
+      "cost_sch_yi": 880.4,
+      "cost_target_yi": 3566.2,
+      "ramp": 1.0,
+      "cost_budget_yi": 3566.2,
+      "cost_per_child_yuan": 4612.0,
+      "jobs_m": 2.479,
+      "jobs_wan": 248.0,
+      "female_new_workers_wan": 133.0,
+      "female_gdp_yi": 2401.6,
+      "tax_female_yi": 384.2,
+      "tax_spending_yi": 741.8,
+      "tax_offset_yi": 1126.0,
+      "net_cost_target_yi": 2440.2,
+      "jobs_budget_wan": 248.0,
+      "female_new_workers_budget_wan": 133.0,
+      "tax_offset_budget_yi": 1126.0,
+      "net_cost_budget_yi": 2440.2,
+      "gdp_yi": 222.5,
+      "pct_gdp_target": 0.0016,
+      "pct_gdp_budget": 0.0016,
+      "pct_gdp_net_target": 0.0011,
+      "pct_gdp_net_budget": 0.0011,
+      "gdp_uplift_multiplier_yi": 4636.0,
+      "gdp_uplift_total_yi": 7037.6,
+      "gdp_uplift_total_budget_yi": 7037.6,
+      "pct_fiscal_target": 0.01189,
+      "pct_fiscal_budget": 0.01189,
+      "pct_fiscal_net_target": 0.00813,
+      "pct_fiscal_net_budget": 0.00813,
+      "pct_fiscal_four_target": 0.00713,
+      "pct_fiscal_four_net_target": 0.00488,
+      "u3_by_age": [
+        {
+          "age": 0,
+          "population_m": 5.46,
+          "takeup": 0.242,
+          "participants_m": 1.32,
+          "cost_yi": 366.4
+        },
+        {
+          "age": 1,
+          "population_m": 5.45,
+          "takeup": 0.302,
+          "participants_m": 1.65,
+          "cost_yi": 457.8
+        },
+        {
+          "age": 2,
+          "population_m": 5.48,
+          "takeup": 0.362,
+          "participants_m": 1.99,
+          "cost_yi": 552.4
+        }
+      ],
+      "school_by_age": [
+        {
+          "age": 6,
+          "population_m": 5.8,
+          "term_rate": 0.65,
+          "vac_rate": 0.5,
+          "term_participants_m": 3.77,
+          "vac_participants_m": 2.9,
+          "cost_yi": 150.2
+        },
+        {
+          "age": 7,
+          "population_m": 5.94,
+          "term_rate": 0.63,
+          "vac_rate": 0.48,
+          "term_participants_m": 3.74,
+          "vac_participants_m": 2.85,
+          "cost_yi": 148.5
+        },
+        {
+          "age": 8,
+          "population_m": 6.09,
+          "term_rate": 0.6,
+          "vac_rate": 0.45,
+          "term_participants_m": 3.66,
+          "vac_participants_m": 2.74,
+          "cost_yi": 144.4
+        },
+        {
+          "age": 9,
+          "population_m": 6.27,
+          "term_rate": 0.54,
+          "vac_rate": 0.38,
+          "term_participants_m": 3.38,
+          "vac_participants_m": 2.38,
+          "cost_yi": 130.9
+        },
+        {
+          "age": 10,
+          "population_m": 6.46,
+          "term_rate": 0.48,
+          "vac_rate": 0.32,
+          "term_participants_m": 3.1,
+          "vac_participants_m": 2.07,
+          "cost_yi": 117.8
+        },
+        {
+          "age": 11,
+          "population_m": 6.67,
+          "term_rate": 0.42,
+          "vac_rate": 0.27,
+          "term_participants_m": 2.8,
+          "vac_participants_m": 1.8,
+          "cost_yi": 105.2
+        },
+        {
+          "age": 12,
+          "population_m": 6.89,
+          "term_rate": 0.34,
+          "vac_rate": 0.18,
+          "term_participants_m": 2.34,
+          "vac_participants_m": 1.24,
+          "cost_yi": 83.3
+        }
+      ]
+    },
+    {
+      "year": 2041,
+      "scenario": "neutral",
+      "stock_m": 75.85,
+      "stock_u3_m": 16.33,
+      "stock_pre_m": 16.61,
+      "stock_sch_m": 42.91,
+      "participants_u3_m": 4.93,
+      "participants_pre_enrolled_m": 14.95,
+      "participants_pre_ext_m": 8.22,
+      "participants_term_m": 22.19,
+      "participants_vac_m": 15.56,
+      "cost_u3_yi": 1371.2,
+      "cost_pre_yi": 1293.0,
+      "cost_pre_tuition_yi": 1046.4,
+      "cost_pre_ext_yi": 246.6,
+      "cost_sch_yi": 857.0,
+      "cost_target_yi": 3521.2,
+      "ramp": 1.0,
+      "cost_budget_yi": 3521.2,
+      "cost_per_child_yuan": 4643.0,
+      "jobs_m": 2.448,
+      "jobs_wan": 245.0,
+      "female_new_workers_wan": 132.0,
+      "female_gdp_yi": 2368.3,
+      "tax_female_yi": 378.9,
+      "tax_spending_yi": 732.4,
+      "tax_offset_yi": 1111.3,
+      "net_cost_target_yi": 2409.9,
+      "jobs_budget_wan": 245.0,
+      "female_new_workers_budget_wan": 132.0,
+      "tax_offset_budget_yi": 1111.3,
+      "net_cost_budget_yi": 2409.9,
+      "gdp_yi": 228.5,
+      "pct_gdp_target": 0.00154,
+      "pct_gdp_budget": 0.00154,
+      "pct_gdp_net_target": 0.00105,
+      "pct_gdp_net_budget": 0.00105,
+      "gdp_uplift_multiplier_yi": 4577.6,
+      "gdp_uplift_total_yi": 6945.9,
+      "gdp_uplift_total_budget_yi": 6945.9,
+      "pct_fiscal_target": 0.01174,
+      "pct_fiscal_budget": 0.01174,
+      "pct_fiscal_net_target": 0.00803,
+      "pct_fiscal_net_budget": 0.00803,
+      "pct_fiscal_four_target": 0.00704,
+      "pct_fiscal_four_net_target": 0.00482,
+      "u3_by_age": [
+        {
+          "age": 0,
+          "population_m": 5.44,
+          "takeup": 0.242,
+          "participants_m": 1.32,
+          "cost_yi": 365.7
+        },
+        {
+          "age": 1,
+          "population_m": 5.43,
+          "takeup": 0.302,
+          "participants_m": 1.64,
+          "cost_yi": 456.2
+        },
+        {
+          "age": 2,
+          "population_m": 5.45,
+          "takeup": 0.362,
+          "participants_m": 1.98,
+          "cost_yi": 549.3
+        }
+      ],
+      "school_by_age": [
+        {
+          "age": 6,
+          "population_m": 5.69,
+          "term_rate": 0.65,
+          "vac_rate": 0.5,
+          "term_participants_m": 3.7,
+          "vac_participants_m": 2.84,
+          "cost_yi": 147.3
+        },
+        {
+          "age": 7,
+          "population_m": 5.8,
+          "term_rate": 0.63,
+          "vac_rate": 0.48,
+          "term_participants_m": 3.65,
+          "vac_participants_m": 2.78,
+          "cost_yi": 145.1
+        },
+        {
+          "age": 8,
+          "population_m": 5.94,
+          "term_rate": 0.6,
+          "vac_rate": 0.45,
+          "term_participants_m": 3.56,
+          "vac_participants_m": 2.67,
+          "cost_yi": 140.7
+        },
+        {
+          "age": 9,
+          "population_m": 6.09,
+          "term_rate": 0.54,
+          "vac_rate": 0.38,
+          "term_participants_m": 3.29,
+          "vac_participants_m": 2.31,
+          "cost_yi": 127.2
+        },
+        {
+          "age": 10,
+          "population_m": 6.27,
+          "term_rate": 0.48,
+          "vac_rate": 0.32,
+          "term_participants_m": 3.01,
+          "vac_participants_m": 2.01,
+          "cost_yi": 114.3
+        },
+        {
+          "age": 11,
+          "population_m": 6.46,
+          "term_rate": 0.42,
+          "vac_rate": 0.27,
+          "term_participants_m": 2.71,
+          "vac_participants_m": 1.74,
+          "cost_yi": 101.9
+        },
+        {
+          "age": 12,
+          "population_m": 6.67,
+          "term_rate": 0.34,
+          "vac_rate": 0.18,
+          "term_participants_m": 2.27,
+          "vac_participants_m": 1.2,
+          "cost_yi": 80.5
+        }
+      ]
+    },
+    {
+      "year": 2042,
+      "scenario": "neutral",
+      "stock_m": 74.58,
+      "stock_u3_m": 16.29,
+      "stock_pre_m": 16.46,
+      "stock_sch_m": 41.83,
+      "participants_u3_m": 4.92,
+      "participants_pre_enrolled_m": 14.81,
+      "participants_pre_ext_m": 8.15,
+      "participants_term_m": 21.65,
+      "participants_vac_m": 15.19,
+      "cost_u3_yi": 1367.8,
+      "cost_pre_yi": 1281.4,
+      "cost_pre_tuition_yi": 1037.0,
+      "cost_pre_ext_yi": 244.4,
+      "cost_sch_yi": 836.5,
+      "cost_target_yi": 3485.8,
+      "ramp": 1.0,
+      "cost_budget_yi": 3485.8,
+      "cost_per_child_yuan": 4674.0,
+      "jobs_m": 2.423,
+      "jobs_wan": 242.0,
+      "female_new_workers_wan": 130.0,
+      "female_gdp_yi": 2341.1,
+      "tax_female_yi": 374.6,
+      "tax_spending_yi": 725.0,
+      "tax_offset_yi": 1099.6,
+      "net_cost_target_yi": 2386.2,
+      "jobs_budget_wan": 242.0,
+      "female_new_workers_budget_wan": 130.0,
+      "tax_offset_budget_yi": 1099.6,
+      "net_cost_budget_yi": 2386.2,
+      "gdp_yi": 234.6,
+      "pct_gdp_target": 0.00149,
+      "pct_gdp_budget": 0.00149,
+      "pct_gdp_net_target": 0.00102,
+      "pct_gdp_net_budget": 0.00102,
+      "gdp_uplift_multiplier_yi": 4531.5,
+      "gdp_uplift_total_yi": 6872.6,
+      "gdp_uplift_total_budget_yi": 6872.6,
+      "pct_fiscal_target": 0.01162,
+      "pct_fiscal_budget": 0.01162,
+      "pct_fiscal_net_target": 0.00795,
+      "pct_fiscal_net_budget": 0.00795,
+      "pct_fiscal_four_target": 0.00697,
+      "pct_fiscal_four_net_target": 0.00477,
+      "u3_by_age": [
+        {
+          "age": 0,
+          "population_m": 5.44,
+          "takeup": 0.242,
+          "participants_m": 1.31,
+          "cost_yi": 365.1
+        },
+        {
+          "age": 1,
+          "population_m": 5.42,
+          "takeup": 0.302,
+          "participants_m": 1.64,
+          "cost_yi": 455.4
+        },
+        {
+          "age": 2,
+          "population_m": 5.43,
+          "takeup": 0.362,
+          "participants_m": 1.97,
+          "cost_yi": 547.4
+        }
+      ],
+      "school_by_age": [
+        {
+          "age": 6,
+          "population_m": 5.6,
+          "term_rate": 0.65,
+          "vac_rate": 0.5,
+          "term_participants_m": 3.64,
+          "vac_participants_m": 2.8,
+          "cost_yi": 144.9
+        },
+        {
+          "age": 7,
+          "population_m": 5.69,
+          "term_rate": 0.63,
+          "vac_rate": 0.48,
+          "term_participants_m": 3.58,
+          "vac_participants_m": 2.73,
+          "cost_yi": 142.3
+        },
+        {
+          "age": 8,
+          "population_m": 5.8,
+          "term_rate": 0.6,
+          "vac_rate": 0.45,
+          "term_participants_m": 3.48,
+          "vac_participants_m": 2.61,
+          "cost_yi": 137.4
+        },
+        {
+          "age": 9,
+          "population_m": 5.93,
+          "term_rate": 0.54,
+          "vac_rate": 0.38,
+          "term_participants_m": 3.2,
+          "vac_participants_m": 2.26,
+          "cost_yi": 123.9
+        },
+        {
+          "age": 10,
+          "population_m": 6.09,
+          "term_rate": 0.48,
+          "vac_rate": 0.32,
+          "term_participants_m": 2.92,
+          "vac_participants_m": 1.95,
+          "cost_yi": 111.1
+        },
+        {
+          "age": 11,
+          "population_m": 6.27,
+          "term_rate": 0.42,
+          "vac_rate": 0.27,
+          "term_participants_m": 2.63,
+          "vac_participants_m": 1.69,
+          "cost_yi": 98.9
+        },
+        {
+          "age": 12,
+          "population_m": 6.46,
+          "term_rate": 0.34,
+          "vac_rate": 0.18,
+          "term_participants_m": 2.2,
+          "vac_participants_m": 1.16,
+          "cost_yi": 78.0
+        }
+      ]
+    },
+    {
+      "year": 2043,
+      "scenario": "neutral",
+      "stock_m": 73.52,
+      "stock_u3_m": 16.26,
+      "stock_pre_m": 16.36,
+      "stock_sch_m": 40.89,
+      "participants_u3_m": 4.91,
+      "participants_pre_enrolled_m": 14.73,
+      "participants_pre_ext_m": 8.1,
+      "participants_term_m": 21.19,
+      "participants_vac_m": 14.88,
+      "cost_u3_yi": 1365.3,
+      "cost_pre_yi": 1273.8,
+      "cost_pre_tuition_yi": 1030.8,
+      "cost_pre_ext_yi": 243.0,
+      "cost_sch_yi": 818.9,
+      "cost_target_yi": 3458.0,
+      "ramp": 1.0,
+      "cost_budget_yi": 3458.0,
+      "cost_per_child_yuan": 4704.0,
+      "jobs_m": 2.403,
+      "jobs_wan": 240.0,
+      "female_new_workers_wan": 129.0,
+      "female_gdp_yi": 2318.8,
+      "tax_female_yi": 371.0,
+      "tax_spending_yi": 719.3,
+      "tax_offset_yi": 1090.3,
+      "net_cost_target_yi": 2367.7,
+      "jobs_budget_wan": 240.0,
+      "female_new_workers_budget_wan": 129.0,
+      "tax_offset_budget_yi": 1090.3,
+      "net_cost_budget_yi": 2367.7,
+      "gdp_yi": 240.6,
+      "pct_gdp_target": 0.00144,
+      "pct_gdp_budget": 0.00144,
+      "pct_gdp_net_target": 0.00098,
+      "pct_gdp_net_budget": 0.00098,
+      "gdp_uplift_multiplier_yi": 4495.4,
+      "gdp_uplift_total_yi": 6814.1,
+      "gdp_uplift_total_budget_yi": 6814.1,
+      "pct_fiscal_target": 0.01153,
+      "pct_fiscal_budget": 0.01153,
+      "pct_fiscal_net_target": 0.00789,
+      "pct_fiscal_net_budget": 0.00789,
+      "pct_fiscal_four_target": 0.00692,
+      "pct_fiscal_four_net_target": 0.00474,
+      "u3_by_age": [
+        {
+          "age": 0,
+          "population_m": 5.42,
+          "takeup": 0.242,
+          "participants_m": 1.31,
+          "cost_yi": 364.3
+        },
+        {
+          "age": 1,
+          "population_m": 5.42,
+          "takeup": 0.302,
+          "participants_m": 1.64,
+          "cost_yi": 454.7
+        },
+        {
+          "age": 2,
+          "population_m": 5.42,
+          "takeup": 0.362,
+          "participants_m": 1.97,
+          "cost_yi": 546.3
+        }
+      ],
+      "school_by_age": [
+        {
+          "age": 6,
+          "population_m": 5.53,
+          "term_rate": 0.65,
+          "vac_rate": 0.5,
+          "term_participants_m": 3.59,
+          "vac_participants_m": 2.76,
+          "cost_yi": 143.2
+        },
+        {
+          "age": 7,
+          "population_m": 5.6,
+          "term_rate": 0.63,
+          "vac_rate": 0.48,
+          "term_participants_m": 3.52,
+          "vac_participants_m": 2.69,
+          "cost_yi": 140.0
+        },
+        {
+          "age": 8,
+          "population_m": 5.68,
+          "term_rate": 0.6,
+          "vac_rate": 0.45,
+          "term_participants_m": 3.41,
+          "vac_participants_m": 2.56,
+          "cost_yi": 134.7
+        },
+        {
+          "age": 9,
+          "population_m": 5.8,
+          "term_rate": 0.54,
+          "vac_rate": 0.38,
+          "term_participants_m": 3.13,
+          "vac_participants_m": 2.2,
+          "cost_yi": 121.1
+        },
+        {
+          "age": 10,
+          "population_m": 5.93,
+          "term_rate": 0.48,
+          "vac_rate": 0.32,
+          "term_participants_m": 2.85,
+          "vac_participants_m": 1.9,
+          "cost_yi": 108.2
+        },
+        {
+          "age": 11,
+          "population_m": 6.09,
+          "term_rate": 0.42,
+          "vac_rate": 0.27,
+          "term_participants_m": 2.56,
+          "vac_participants_m": 1.64,
+          "cost_yi": 96.1
+        },
+        {
+          "age": 12,
+          "population_m": 6.26,
+          "term_rate": 0.34,
+          "vac_rate": 0.18,
+          "term_participants_m": 2.13,
+          "vac_participants_m": 1.13,
+          "cost_yi": 75.7
+        }
+      ]
+    },
+    {
+      "year": 2044,
+      "scenario": "neutral",
+      "stock_m": 72.62,
+      "stock_u3_m": 16.22,
+      "stock_pre_m": 16.3,
+      "stock_sch_m": 40.1,
+      "participants_u3_m": 4.9,
+      "participants_pre_enrolled_m": 14.67,
+      "participants_pre_ext_m": 8.07,
+      "participants_term_m": 20.81,
+      "participants_vac_m": 14.62,
+      "cost_u3_yi": 1361.9,
+      "cost_pre_yi": 1269.1,
+      "cost_pre_tuition_yi": 1027.0,
+      "cost_pre_ext_yi": 242.1,
+      "cost_sch_yi": 804.3,
+      "cost_target_yi": 3435.3,
+      "ramp": 1.0,
+      "cost_budget_yi": 3435.3,
+      "cost_per_child_yuan": 4730.0,
+      "jobs_m": 2.385,
+      "jobs_wan": 239.0,
+      "female_new_workers_wan": 128.0,
+      "female_gdp_yi": 2299.8,
+      "tax_female_yi": 368.0,
+      "tax_spending_yi": 714.5,
+      "tax_offset_yi": 1082.5,
+      "net_cost_target_yi": 2352.8,
+      "jobs_budget_wan": 239.0,
+      "female_new_workers_budget_wan": 128.0,
+      "tax_offset_budget_yi": 1082.5,
+      "net_cost_budget_yi": 2352.8,
+      "gdp_yi": 246.6,
+      "pct_gdp_target": 0.00139,
+      "pct_gdp_budget": 0.00139,
+      "pct_gdp_net_target": 0.00095,
+      "pct_gdp_net_budget": 0.00095,
+      "gdp_uplift_multiplier_yi": 4465.8,
+      "gdp_uplift_total_yi": 6765.7,
+      "gdp_uplift_total_budget_yi": 6765.7,
+      "pct_fiscal_target": 0.01145,
+      "pct_fiscal_budget": 0.01145,
+      "pct_fiscal_net_target": 0.00784,
+      "pct_fiscal_net_budget": 0.00784,
+      "pct_fiscal_four_target": 0.00687,
+      "pct_fiscal_four_net_target": 0.00471,
+      "u3_by_age": [
+        {
+          "age": 0,
+          "population_m": 5.4,
+          "takeup": 0.242,
+          "participants_m": 1.3,
+          "cost_yi": 362.7
+        },
+        {
+          "age": 1,
+          "population_m": 5.4,
+          "takeup": 0.302,
+          "participants_m": 1.63,
+          "cost_yi": 453.7
+        },
+        {
+          "age": 2,
+          "population_m": 5.41,
+          "takeup": 0.362,
+          "participants_m": 1.96,
+          "cost_yi": 545.5
+        }
+      ],
+      "school_by_age": [
+        {
+          "age": 6,
+          "population_m": 5.48,
+          "term_rate": 0.65,
+          "vac_rate": 0.5,
+          "term_participants_m": 3.56,
+          "vac_participants_m": 2.74,
+          "cost_yi": 141.9
+        },
+        {
+          "age": 7,
+          "population_m": 5.53,
+          "term_rate": 0.63,
+          "vac_rate": 0.48,
+          "term_participants_m": 3.48,
+          "vac_participants_m": 2.65,
+          "cost_yi": 138.3
+        },
+        {
+          "age": 8,
+          "population_m": 5.59,
+          "term_rate": 0.6,
+          "vac_rate": 0.45,
+          "term_participants_m": 3.36,
+          "vac_participants_m": 2.52,
+          "cost_yi": 132.6
+        },
+        {
+          "age": 9,
+          "population_m": 5.68,
+          "term_rate": 0.54,
+          "vac_rate": 0.38,
+          "term_participants_m": 3.07,
+          "vac_participants_m": 2.16,
+          "cost_yi": 118.7
+        },
+        {
+          "age": 10,
+          "population_m": 5.8,
+          "term_rate": 0.48,
+          "vac_rate": 0.32,
+          "term_participants_m": 2.78,
+          "vac_participants_m": 1.85,
+          "cost_yi": 105.7
+        },
+        {
+          "age": 11,
+          "population_m": 5.93,
+          "term_rate": 0.42,
+          "vac_rate": 0.27,
+          "term_participants_m": 2.49,
+          "vac_participants_m": 1.6,
+          "cost_yi": 93.6
+        },
+        {
+          "age": 12,
+          "population_m": 6.09,
+          "term_rate": 0.34,
+          "vac_rate": 0.18,
+          "term_participants_m": 2.07,
+          "vac_participants_m": 1.1,
+          "cost_yi": 73.5
+        }
+      ]
+    },
+    {
+      "year": 2045,
+      "scenario": "neutral",
+      "stock_m": 71.86,
+      "stock_u3_m": 16.14,
+      "stock_pre_m": 16.26,
+      "stock_sch_m": 39.45,
+      "participants_u3_m": 4.88,
+      "participants_pre_enrolled_m": 14.64,
+      "participants_pre_ext_m": 8.05,
+      "participants_term_m": 20.51,
+      "participants_vac_m": 14.42,
+      "cost_u3_yi": 1356.0,
+      "cost_pre_yi": 1266.2,
+      "cost_pre_tuition_yi": 1024.6,
+      "cost_pre_ext_yi": 241.5,
+      "cost_sch_yi": 792.6,
+      "cost_target_yi": 3414.8,
+      "ramp": 1.0,
+      "cost_budget_yi": 3414.8,
+      "cost_per_child_yuan": 4752.0,
+      "jobs_m": 2.369,
+      "jobs_wan": 237.0,
+      "female_new_workers_wan": 127.0,
+      "female_gdp_yi": 2282.5,
+      "tax_female_yi": 365.2,
+      "tax_spending_yi": 710.3,
+      "tax_offset_yi": 1075.5,
+      "net_cost_target_yi": 2339.3,
+      "jobs_budget_wan": 237.0,
+      "female_new_workers_budget_wan": 127.0,
+      "tax_offset_budget_yi": 1075.5,
+      "net_cost_budget_yi": 2339.3,
+      "gdp_yi": 252.5,
+      "pct_gdp_target": 0.00135,
+      "pct_gdp_budget": 0.00135,
+      "pct_gdp_net_target": 0.00093,
+      "pct_gdp_net_budget": 0.00093,
+      "gdp_uplift_multiplier_yi": 4439.2,
+      "gdp_uplift_total_yi": 6721.7,
+      "gdp_uplift_total_budget_yi": 6721.7,
+      "pct_fiscal_target": 0.01138,
+      "pct_fiscal_budget": 0.01138,
+      "pct_fiscal_net_target": 0.0078,
+      "pct_fiscal_net_budget": 0.0078,
+      "pct_fiscal_four_target": 0.00683,
+      "pct_fiscal_four_net_target": 0.00468,
+      "u3_by_age": [
+        {
+          "age": 0,
+          "population_m": 5.36,
+          "takeup": 0.242,
+          "participants_m": 1.29,
+          "cost_yi": 360.0
+        },
+        {
+          "age": 1,
+          "population_m": 5.38,
+          "takeup": 0.302,
+          "participants_m": 1.62,
+          "cost_yi": 451.7
+        },
+        {
+          "age": 2,
+          "population_m": 5.4,
+          "takeup": 0.362,
+          "participants_m": 1.96,
+          "cost_yi": 544.3
+        }
+      ],
+      "school_by_age": [
+        {
+          "age": 6,
+          "population_m": 5.45,
+          "term_rate": 0.65,
+          "vac_rate": 0.5,
+          "term_participants_m": 3.54,
+          "vac_participants_m": 2.72,
+          "cost_yi": 141.1
+        },
+        {
+          "age": 7,
+          "population_m": 5.48,
+          "term_rate": 0.63,
+          "vac_rate": 0.48,
+          "term_participants_m": 3.45,
+          "vac_participants_m": 2.63,
+          "cost_yi": 137.1
+        },
+        {
+          "age": 8,
+          "population_m": 5.53,
+          "term_rate": 0.6,
+          "vac_rate": 0.45,
+          "term_participants_m": 3.32,
+          "vac_participants_m": 2.49,
+          "cost_yi": 131.0
+        },
+        {
+          "age": 9,
+          "population_m": 5.59,
+          "term_rate": 0.54,
+          "vac_rate": 0.38,
+          "term_participants_m": 3.02,
+          "vac_participants_m": 2.13,
+          "cost_yi": 116.8
+        },
+        {
+          "age": 10,
+          "population_m": 5.68,
+          "term_rate": 0.48,
+          "vac_rate": 0.32,
+          "term_participants_m": 2.73,
+          "vac_participants_m": 1.82,
+          "cost_yi": 103.6
+        },
+        {
+          "age": 11,
+          "population_m": 5.8,
+          "term_rate": 0.42,
+          "vac_rate": 0.27,
+          "term_participants_m": 2.43,
+          "vac_participants_m": 1.56,
+          "cost_yi": 91.5
+        },
+        {
+          "age": 12,
+          "population_m": 5.93,
+          "term_rate": 0.34,
+          "vac_rate": 0.18,
+          "term_participants_m": 2.02,
+          "vac_participants_m": 1.07,
+          "cost_yi": 71.6
+        }
+      ]
+    },
+    {
+      "year": 2046,
+      "scenario": "neutral",
+      "stock_m": 71.19,
+      "stock_u3_m": 16.01,
+      "stock_pre_m": 16.23,
+      "stock_sch_m": 38.95,
+      "participants_u3_m": 4.84,
+      "participants_pre_enrolled_m": 14.61,
+      "participants_pre_ext_m": 8.04,
+      "participants_term_m": 20.27,
+      "participants_vac_m": 14.26,
+      "cost_u3_yi": 1345.9,
+      "cost_pre_yi": 1263.8,
+      "cost_pre_tuition_yi": 1022.7,
+      "cost_pre_ext_yi": 241.1,
+      "cost_sch_yi": 783.7,
+      "cost_target_yi": 3393.4,
+      "ramp": 1.0,
+      "cost_budget_yi": 3393.4,
+      "cost_per_child_yuan": 4766.0,
+      "jobs_m": 2.35,
+      "jobs_wan": 235.0,
+      "female_new_workers_wan": 126.0,
+      "female_gdp_yi": 2264.8,
+      "tax_female_yi": 362.4,
+      "tax_spending_yi": 705.8,
+      "tax_offset_yi": 1068.2,
+      "net_cost_target_yi": 2325.2,
+      "jobs_budget_wan": 235.0,
+      "female_new_workers_budget_wan": 126.0,
+      "tax_offset_budget_yi": 1068.2,
+      "net_cost_budget_yi": 2325.2,
+      "gdp_yi": 258.3,
+      "pct_gdp_target": 0.00131,
+      "pct_gdp_budget": 0.00131,
+      "pct_gdp_net_target": 0.0009,
+      "pct_gdp_net_budget": 0.0009,
+      "gdp_uplift_multiplier_yi": 4411.4,
+      "gdp_uplift_total_yi": 6676.2,
+      "gdp_uplift_total_budget_yi": 6676.2,
+      "pct_fiscal_target": 0.01131,
+      "pct_fiscal_budget": 0.01131,
+      "pct_fiscal_net_target": 0.00775,
+      "pct_fiscal_net_budget": 0.00775,
+      "pct_fiscal_four_target": 0.00679,
+      "pct_fiscal_four_net_target": 0.00465,
+      "u3_by_age": [
+        {
+          "age": 0,
+          "population_m": 5.29,
+          "takeup": 0.242,
+          "participants_m": 1.28,
+          "cost_yi": 355.6
+        },
+        {
+          "age": 1,
+          "population_m": 5.34,
+          "takeup": 0.302,
+          "participants_m": 1.61,
+          "cost_yi": 448.3
+        },
+        {
+          "age": 2,
+          "population_m": 5.38,
+          "takeup": 0.362,
+          "participants_m": 1.95,
+          "cost_yi": 542.0
+        }
+      ],
+      "school_by_age": [
+        {
+          "age": 6,
+          "population_m": 5.43,
+          "term_rate": 0.65,
+          "vac_rate": 0.5,
+          "term_participants_m": 3.53,
+          "vac_participants_m": 2.71,
+          "cost_yi": 140.6
+        },
+        {
+          "age": 7,
+          "population_m": 5.45,
+          "term_rate": 0.63,
+          "vac_rate": 0.48,
+          "term_participants_m": 3.43,
+          "vac_participants_m": 2.61,
+          "cost_yi": 136.3
+        },
+        {
+          "age": 8,
+          "population_m": 5.48,
+          "term_rate": 0.6,
+          "vac_rate": 0.45,
+          "term_participants_m": 3.29,
+          "vac_participants_m": 2.46,
+          "cost_yi": 129.8
+        },
+        {
+          "age": 9,
+          "population_m": 5.52,
+          "term_rate": 0.54,
+          "vac_rate": 0.38,
+          "term_participants_m": 2.98,
+          "vac_participants_m": 2.1,
+          "cost_yi": 115.3
+        },
+        {
+          "age": 10,
+          "population_m": 5.59,
+          "term_rate": 0.48,
+          "vac_rate": 0.32,
+          "term_participants_m": 2.68,
+          "vac_participants_m": 1.79,
+          "cost_yi": 102.0
+        },
+        {
+          "age": 11,
+          "population_m": 5.68,
+          "term_rate": 0.42,
+          "vac_rate": 0.27,
+          "term_participants_m": 2.39,
+          "vac_participants_m": 1.53,
+          "cost_yi": 89.6
+        },
+        {
+          "age": 12,
+          "population_m": 5.79,
+          "term_rate": 0.34,
+          "vac_rate": 0.18,
+          "term_participants_m": 1.97,
+          "vac_participants_m": 1.04,
+          "cost_yi": 70.0
+        }
+      ]
+    },
+    {
+      "year": 2047,
+      "scenario": "neutral",
+      "stock_m": 70.57,
+      "stock_u3_m": 15.82,
+      "stock_pre_m": 16.19,
+      "stock_sch_m": 38.56,
+      "participants_u3_m": 4.78,
+      "participants_pre_enrolled_m": 14.57,
+      "participants_pre_ext_m": 8.01,
+      "participants_term_m": 20.1,
+      "participants_vac_m": 14.15,
+      "cost_u3_yi": 1330.1,
+      "cost_pre_yi": 1260.4,
+      "cost_pre_tuition_yi": 1020.0,
+      "cost_pre_ext_yi": 240.4,
+      "cost_sch_yi": 777.1,
+      "cost_target_yi": 3367.7,
+      "ramp": 1.0,
+      "cost_budget_yi": 3367.7,
+      "cost_per_child_yuan": 4772.0,
+      "jobs_m": 2.329,
+      "jobs_wan": 233.0,
+      "female_new_workers_wan": 125.0,
+      "female_gdp_yi": 2244.7,
+      "tax_female_yi": 359.2,
+      "tax_spending_yi": 700.5,
+      "tax_offset_yi": 1059.6,
+      "net_cost_target_yi": 2308.1,
+      "jobs_budget_wan": 233.0,
+      "female_new_workers_budget_wan": 125.0,
+      "tax_offset_budget_yi": 1059.6,
+      "net_cost_budget_yi": 2308.1,
+      "gdp_yi": 264.1,
+      "pct_gdp_target": 0.00128,
+      "pct_gdp_budget": 0.00128,
+      "pct_gdp_net_target": 0.00087,
+      "pct_gdp_net_budget": 0.00087,
+      "gdp_uplift_multiplier_yi": 4378.0,
+      "gdp_uplift_total_yi": 6622.8,
+      "gdp_uplift_total_budget_yi": 6622.8,
+      "pct_fiscal_target": 0.01123,
+      "pct_fiscal_budget": 0.01123,
+      "pct_fiscal_net_target": 0.00769,
+      "pct_fiscal_net_budget": 0.00769,
+      "pct_fiscal_four_target": 0.00674,
+      "pct_fiscal_four_net_target": 0.00462,
+      "u3_by_age": [
+        {
+          "age": 0,
+          "population_m": 5.2,
+          "takeup": 0.242,
+          "participants_m": 1.26,
+          "cost_yi": 349.3
+        },
+        {
+          "age": 1,
+          "population_m": 5.28,
+          "takeup": 0.302,
+          "participants_m": 1.59,
+          "cost_yi": 442.9
+        },
+        {
+          "age": 2,
+          "population_m": 5.34,
+          "takeup": 0.362,
+          "participants_m": 1.93,
+          "cost_yi": 537.9
+        }
+      ],
+      "school_by_age": [
+        {
+          "age": 6,
+          "population_m": 5.42,
+          "term_rate": 0.65,
+          "vac_rate": 0.5,
+          "term_participants_m": 3.52,
+          "vac_participants_m": 2.71,
+          "cost_yi": 140.3
+        },
+        {
+          "age": 7,
+          "population_m": 5.43,
+          "term_rate": 0.63,
+          "vac_rate": 0.48,
+          "term_participants_m": 3.42,
+          "vac_participants_m": 2.61,
+          "cost_yi": 135.8
+        },
+        {
+          "age": 8,
+          "population_m": 5.45,
+          "term_rate": 0.6,
+          "vac_rate": 0.45,
+          "term_participants_m": 3.27,
+          "vac_participants_m": 2.45,
+          "cost_yi": 129.1
+        },
+        {
+          "age": 9,
+          "population_m": 5.48,
+          "term_rate": 0.54,
+          "vac_rate": 0.38,
+          "term_participants_m": 2.96,
+          "vac_participants_m": 2.08,
+          "cost_yi": 114.3
+        },
+        {
+          "age": 10,
+          "population_m": 5.52,
+          "term_rate": 0.48,
+          "vac_rate": 0.32,
+          "term_participants_m": 2.65,
+          "vac_participants_m": 1.77,
+          "cost_yi": 100.7
+        },
+        {
+          "age": 11,
+          "population_m": 5.59,
+          "term_rate": 0.42,
+          "vac_rate": 0.27,
+          "term_participants_m": 2.35,
+          "vac_participants_m": 1.51,
+          "cost_yi": 88.2
+        },
+        {
+          "age": 12,
+          "population_m": 5.68,
+          "term_rate": 0.34,
+          "vac_rate": 0.18,
+          "term_participants_m": 1.93,
+          "vac_participants_m": 1.02,
+          "cost_yi": 68.6
+        }
+      ]
+    },
+    {
+      "year": 2048,
+      "scenario": "neutral",
+      "stock_m": 69.94,
+      "stock_u3_m": 15.54,
+      "stock_pre_m": 16.12,
+      "stock_sch_m": 38.29,
+      "participants_u3_m": 4.7,
+      "participants_pre_enrolled_m": 14.5,
+      "participants_pre_ext_m": 7.98,
+      "participants_term_m": 19.97,
+      "participants_vac_m": 14.07,
+      "cost_u3_yi": 1307.6,
+      "cost_pre_yi": 1254.6,
+      "cost_pre_tuition_yi": 1015.3,
+      "cost_pre_ext_yi": 239.3,
+      "cost_sch_yi": 772.5,
+      "cost_target_yi": 3334.7,
+      "ramp": 1.0,
+      "cost_budget_yi": 3334.7,
+      "cost_per_child_yuan": 4768.0,
+      "jobs_m": 2.302,
+      "jobs_wan": 230.0,
+      "female_new_workers_wan": 123.0,
+      "female_gdp_yi": 2220.5,
+      "tax_female_yi": 355.3,
+      "tax_spending_yi": 693.6,
+      "tax_offset_yi": 1048.9,
+      "net_cost_target_yi": 2285.8,
+      "jobs_budget_wan": 230.0,
+      "female_new_workers_budget_wan": 123.0,
+      "tax_offset_budget_yi": 1048.9,
+      "net_cost_budget_yi": 2285.8,
+      "gdp_yi": 269.8,
+      "pct_gdp_target": 0.00124,
+      "pct_gdp_budget": 0.00124,
+      "pct_gdp_net_target": 0.00085,
+      "pct_gdp_net_budget": 0.00085,
+      "gdp_uplift_multiplier_yi": 4335.1,
+      "gdp_uplift_total_yi": 6555.6,
+      "gdp_uplift_total_budget_yi": 6555.6,
+      "pct_fiscal_target": 0.01112,
+      "pct_fiscal_budget": 0.01112,
+      "pct_fiscal_net_target": 0.00762,
+      "pct_fiscal_net_budget": 0.00762,
+      "pct_fiscal_four_target": 0.00667,
+      "pct_fiscal_four_net_target": 0.00457,
+      "u3_by_age": [
+        {
+          "age": 0,
+          "population_m": 5.08,
+          "takeup": 0.242,
+          "participants_m": 1.23,
+          "cost_yi": 341.0
+        },
+        {
+          "age": 1,
+          "population_m": 5.18,
+          "takeup": 0.302,
+          "participants_m": 1.57,
+          "cost_yi": 435.1
+        },
+        {
+          "age": 2,
+          "population_m": 5.27,
+          "takeup": 0.362,
+          "participants_m": 1.91,
+          "cost_yi": 531.4
+        }
+      ],
+      "school_by_age": [
+        {
+          "age": 6,
+          "population_m": 5.41,
+          "term_rate": 0.65,
+          "vac_rate": 0.5,
+          "term_participants_m": 3.52,
+          "vac_participants_m": 2.71,
+          "cost_yi": 140.1
+        },
+        {
+          "age": 7,
+          "population_m": 5.42,
+          "term_rate": 0.63,
+          "vac_rate": 0.48,
+          "term_participants_m": 3.41,
+          "vac_participants_m": 2.6,
+          "cost_yi": 135.6
+        },
+        {
+          "age": 8,
+          "population_m": 5.43,
+          "term_rate": 0.6,
+          "vac_rate": 0.45,
+          "term_participants_m": 3.26,
+          "vac_participants_m": 2.44,
+          "cost_yi": 128.6
+        },
+        {
+          "age": 9,
+          "population_m": 5.44,
+          "term_rate": 0.54,
+          "vac_rate": 0.38,
+          "term_participants_m": 2.94,
+          "vac_participants_m": 2.07,
+          "cost_yi": 113.7
+        },
+        {
+          "age": 10,
+          "population_m": 5.48,
+          "term_rate": 0.48,
+          "vac_rate": 0.32,
+          "term_participants_m": 2.63,
+          "vac_participants_m": 1.75,
+          "cost_yi": 99.9
+        },
+        {
+          "age": 11,
+          "population_m": 5.52,
+          "term_rate": 0.42,
+          "vac_rate": 0.27,
+          "term_participants_m": 2.32,
+          "vac_participants_m": 1.49,
+          "cost_yi": 87.1
+        },
+        {
+          "age": 12,
+          "population_m": 5.59,
+          "term_rate": 0.34,
+          "vac_rate": 0.18,
+          "term_participants_m": 1.9,
+          "vac_participants_m": 1.01,
+          "cost_yi": 67.5
+        }
+      ]
+    },
+    {
+      "year": 2049,
+      "scenario": "neutral",
+      "stock_m": 69.24,
+      "stock_u3_m": 15.17,
+      "stock_pre_m": 15.99,
+      "stock_sch_m": 38.09,
+      "participants_u3_m": 4.6,
+      "participants_pre_enrolled_m": 14.39,
+      "participants_pre_ext_m": 7.91,
+      "participants_term_m": 19.89,
+      "participants_vac_m": 14.01,
+      "cost_u3_yi": 1277.6,
+      "cost_pre_yi": 1244.6,
+      "cost_pre_tuition_yi": 1007.2,
+      "cost_pre_ext_yi": 237.4,
+      "cost_sch_yi": 769.2,
+      "cost_target_yi": 3291.4,
+      "ramp": 1.0,
+      "cost_budget_yi": 3291.4,
+      "cost_per_child_yuan": 4753.0,
+      "jobs_m": 2.267,
+      "jobs_wan": 227.0,
+      "female_new_workers_wan": 122.0,
+      "female_gdp_yi": 2190.4,
+      "tax_female_yi": 350.5,
+      "tax_spending_yi": 684.6,
+      "tax_offset_yi": 1035.1,
+      "net_cost_target_yi": 2256.4,
+      "jobs_budget_wan": 227.0,
+      "female_new_workers_budget_wan": 122.0,
+      "tax_offset_budget_yi": 1035.1,
+      "net_cost_budget_yi": 2256.4,
+      "gdp_yi": 275.4,
+      "pct_gdp_target": 0.0012,
+      "pct_gdp_budget": 0.0012,
+      "pct_gdp_net_target": 0.00082,
+      "pct_gdp_net_budget": 0.00082,
+      "gdp_uplift_multiplier_yi": 4278.9,
+      "gdp_uplift_total_yi": 6469.3,
+      "gdp_uplift_total_budget_yi": 6469.3,
+      "pct_fiscal_target": 0.01097,
+      "pct_fiscal_budget": 0.01097,
+      "pct_fiscal_net_target": 0.00752,
+      "pct_fiscal_net_budget": 0.00752,
+      "pct_fiscal_four_target": 0.00658,
+      "pct_fiscal_four_net_target": 0.00451,
+      "u3_by_age": [
+        {
+          "age": 0,
+          "population_m": 4.92,
+          "takeup": 0.242,
+          "participants_m": 1.19,
+          "cost_yi": 330.7
+        },
+        {
+          "age": 1,
+          "population_m": 5.06,
+          "takeup": 0.302,
+          "participants_m": 1.53,
+          "cost_yi": 424.8
+        },
+        {
+          "age": 2,
+          "population_m": 5.18,
+          "takeup": 0.362,
+          "participants_m": 1.88,
+          "cost_yi": 522.1
+        }
+      ],
+      "school_by_age": [
+        {
+          "age": 6,
+          "population_m": 5.4,
+          "term_rate": 0.65,
+          "vac_rate": 0.5,
+          "term_participants_m": 3.51,
+          "vac_participants_m": 2.7,
+          "cost_yi": 139.8
+        },
+        {
+          "age": 7,
+          "population_m": 5.41,
+          "term_rate": 0.63,
+          "vac_rate": 0.48,
+          "term_participants_m": 3.41,
+          "vac_participants_m": 2.6,
+          "cost_yi": 135.3
+        },
+        {
+          "age": 8,
+          "population_m": 5.42,
+          "term_rate": 0.6,
+          "vac_rate": 0.45,
+          "term_participants_m": 3.25,
+          "vac_participants_m": 2.44,
+          "cost_yi": 128.4
+        },
+        {
+          "age": 9,
+          "population_m": 5.43,
+          "term_rate": 0.54,
+          "vac_rate": 0.38,
+          "term_participants_m": 2.93,
+          "vac_participants_m": 2.06,
+          "cost_yi": 113.3
+        },
+        {
+          "age": 10,
+          "population_m": 5.44,
+          "term_rate": 0.48,
+          "vac_rate": 0.32,
+          "term_participants_m": 2.61,
+          "vac_participants_m": 1.74,
+          "cost_yi": 99.3
+        },
+        {
+          "age": 11,
+          "population_m": 5.47,
+          "term_rate": 0.42,
+          "vac_rate": 0.27,
+          "term_participants_m": 2.3,
+          "vac_participants_m": 1.48,
+          "cost_yi": 86.4
+        },
+        {
+          "age": 12,
+          "population_m": 5.52,
+          "term_rate": 0.34,
+          "vac_rate": 0.18,
+          "term_participants_m": 1.88,
+          "vac_participants_m": 0.99,
+          "cost_yi": 66.7
+        }
+      ]
+    },
+    {
+      "year": 2050,
+      "scenario": "neutral",
+      "stock_m": 68.44,
+      "stock_u3_m": 14.71,
+      "stock_pre_m": 15.79,
+      "stock_sch_m": 37.94,
+      "participants_u3_m": 4.46,
+      "participants_pre_enrolled_m": 14.21,
+      "participants_pre_ext_m": 7.82,
+      "participants_term_m": 19.82,
+      "participants_vac_m": 13.96,
+      "cost_u3_yi": 1240.1,
+      "cost_pre_yi": 1229.2,
+      "cost_pre_tuition_yi": 994.8,
+      "cost_pre_ext_yi": 234.5,
+      "cost_sch_yi": 766.5,
+      "cost_target_yi": 3235.9,
+      "ramp": 1.0,
+      "cost_budget_yi": 3235.9,
+      "cost_per_child_yuan": 4728.0,
+      "jobs_m": 2.225,
+      "jobs_wan": 222.0,
+      "female_new_workers_wan": 120.0,
+      "female_gdp_yi": 2153.3,
+      "tax_female_yi": 344.5,
+      "tax_spending_yi": 673.1,
+      "tax_offset_yi": 1017.6,
+      "net_cost_target_yi": 2218.3,
+      "jobs_budget_wan": 222.0,
+      "female_new_workers_budget_wan": 120.0,
+      "tax_offset_budget_yi": 1017.6,
+      "net_cost_budget_yi": 2218.3,
+      "gdp_yi": 280.9,
+      "pct_gdp_target": 0.00115,
+      "pct_gdp_budget": 0.00115,
+      "pct_gdp_net_target": 0.00079,
+      "pct_gdp_net_budget": 0.00079,
+      "gdp_uplift_multiplier_yi": 4206.6,
+      "gdp_uplift_total_yi": 6359.9,
+      "gdp_uplift_total_budget_yi": 6359.9,
+      "pct_fiscal_target": 0.01079,
+      "pct_fiscal_budget": 0.01079,
+      "pct_fiscal_net_target": 0.00739,
+      "pct_fiscal_net_budget": 0.00739,
+      "pct_fiscal_four_target": 0.00647,
+      "pct_fiscal_four_net_target": 0.00444,
+      "u3_by_age": [
+        {
+          "age": 0,
+          "population_m": 4.74,
+          "takeup": 0.242,
+          "participants_m": 1.15,
+          "cost_yi": 318.5
+        },
+        {
+          "age": 1,
+          "population_m": 4.91,
+          "takeup": 0.302,
+          "participants_m": 1.48,
+          "cost_yi": 412.0
+        },
+        {
+          "age": 2,
+          "population_m": 5.06,
+          "takeup": 0.362,
+          "participants_m": 1.83,
+          "cost_yi": 509.7
+        }
+      ],
+      "school_by_age": [
+        {
+          "age": 6,
+          "population_m": 5.38,
+          "term_rate": 0.65,
+          "vac_rate": 0.5,
+          "term_participants_m": 3.49,
+          "vac_participants_m": 2.69,
+          "cost_yi": 139.2
+        },
+        {
+          "age": 7,
+          "population_m": 5.4,
+          "term_rate": 0.63,
+          "vac_rate": 0.48,
+          "term_participants_m": 3.4,
+          "vac_participants_m": 2.59,
+          "cost_yi": 135.0
+        },
+        {
+          "age": 8,
+          "population_m": 5.41,
+          "term_rate": 0.6,
+          "vac_rate": 0.45,
+          "term_participants_m": 3.25,
+          "vac_participants_m": 2.43,
+          "cost_yi": 128.2
+        },
+        {
+          "age": 9,
+          "population_m": 5.42,
+          "term_rate": 0.54,
+          "vac_rate": 0.38,
+          "term_participants_m": 2.92,
+          "vac_participants_m": 2.06,
+          "cost_yi": 113.1
+        },
+        {
+          "age": 10,
+          "population_m": 5.43,
+          "term_rate": 0.48,
+          "vac_rate": 0.32,
+          "term_participants_m": 2.6,
+          "vac_participants_m": 1.74,
+          "cost_yi": 99.0
+        },
+        {
+          "age": 11,
+          "population_m": 5.44,
+          "term_rate": 0.42,
+          "vac_rate": 0.27,
+          "term_participants_m": 2.29,
+          "vac_participants_m": 1.47,
+          "cost_yi": 85.9
+        },
+        {
+          "age": 12,
+          "population_m": 5.47,
+          "term_rate": 0.34,
+          "vac_rate": 0.18,
+          "term_participants_m": 1.86,
+          "vac_participants_m": 0.99,
+          "cost_yi": 66.1
+        }
+      ]
+    }
+  ],
+  "policy_loop": [
+    {
+      "year": 2026,
+      "extra_births_m": 0.52,
+      "cost_base_budget_yi": 1969.5,
+      "cost_policy_budget_yi": 1979.9,
+      "extra_cost_budget_yi": 10.4
+    },
+    {
+      "year": 2027,
+      "extra_births_m": 0.62,
+      "cost_base_budget_yi": 3052.4,
+      "cost_policy_budget_yi": 3095.1,
+      "extra_cost_budget_yi": 42.7
+    },
+    {
+      "year": 2028,
+      "extra_births_m": 0.73,
+      "cost_base_budget_yi": 4017.3,
+      "cost_policy_budget_yi": 4124.2,
+      "extra_cost_budget_yi": 107.0
+    },
+    {
+      "year": 2029,
+      "extra_births_m": 0.8,
+      "cost_base_budget_yi": 4562.5,
+      "cost_policy_budget_yi": 4746.9,
+      "extra_cost_budget_yi": 184.4
+    },
+    {
+      "year": 2030,
+      "extra_births_m": 0.87,
+      "cost_base_budget_yi": 4994.1,
+      "cost_policy_budget_yi": 5280.1,
+      "extra_cost_budget_yi": 286.0
+    },
+    {
+      "year": 2031,
+      "extra_births_m": 0.93,
+      "cost_base_budget_yi": 4737.1,
+      "cost_policy_budget_yi": 5096.5,
+      "extra_cost_budget_yi": 359.4
+    },
+    {
+      "year": 2032,
+      "extra_births_m": 0.98,
+      "cost_base_budget_yi": 4493.0,
+      "cost_policy_budget_yi": 4902.8,
+      "extra_cost_budget_yi": 409.8
+    },
+    {
+      "year": 2033,
+      "extra_births_m": 1.03,
+      "cost_base_budget_yi": 4303.3,
+      "cost_policy_budget_yi": 4760.9,
+      "extra_cost_budget_yi": 457.6
+    },
+    {
+      "year": 2034,
+      "extra_births_m": 1.08,
+      "cost_base_budget_yi": 4146.6,
+      "cost_policy_budget_yi": 4649.8,
+      "extra_cost_budget_yi": 503.2
+    },
+    {
+      "year": 2035,
+      "extra_births_m": 1.12,
+      "cost_base_budget_yi": 4011.8,
+      "cost_policy_budget_yi": 4558.1,
+      "extra_cost_budget_yi": 546.3
+    },
+    {
+      "year": 2036,
+      "extra_births_m": 1.16,
+      "cost_base_budget_yi": 3891.8,
+      "cost_policy_budget_yi": 4479.3,
+      "extra_cost_budget_yi": 587.5
+    },
+    {
+      "year": 2037,
+      "extra_births_m": 1.2,
+      "cost_base_budget_yi": 3779.6,
+      "cost_policy_budget_yi": 4406.6,
+      "extra_cost_budget_yi": 627.0
+    },
+    {
+      "year": 2038,
+      "extra_births_m": 1.25,
+      "cost_base_budget_yi": 3696.2,
+      "cost_policy_budget_yi": 4360.5,
+      "extra_cost_budget_yi": 664.3
+    },
+    {
+      "year": 2039,
+      "extra_births_m": 1.28,
+      "cost_base_budget_yi": 3623.6,
+      "cost_policy_budget_yi": 4318.2,
+      "extra_cost_budget_yi": 694.6
+    },
+    {
+      "year": 2040,
+      "extra_births_m": 1.32,
+      "cost_base_budget_yi": 3566.2,
+      "cost_policy_budget_yi": 4289.2,
+      "extra_cost_budget_yi": 723.0
+    },
+    {
+      "year": 2041,
+      "extra_births_m": 1.35,
+      "cost_base_budget_yi": 3521.2,
+      "cost_policy_budget_yi": 4270.4,
+      "extra_cost_budget_yi": 749.2
+    },
+    {
+      "year": 2042,
+      "extra_births_m": 1.36,
+      "cost_base_budget_yi": 3485.8,
+      "cost_policy_budget_yi": 4258.6,
+      "extra_cost_budget_yi": 772.8
+    },
+    {
+      "year": 2043,
+      "extra_births_m": 1.38,
+      "cost_base_budget_yi": 3458.0,
+      "cost_policy_budget_yi": 4251.3,
+      "extra_cost_budget_yi": 793.3
+    },
+    {
+      "year": 2044,
+      "extra_births_m": 1.37,
+      "cost_base_budget_yi": 3435.3,
+      "cost_policy_budget_yi": 4245.2,
+      "extra_cost_budget_yi": 809.9
+    },
+    {
+      "year": 2045,
+      "extra_births_m": 1.36,
+      "cost_base_budget_yi": 3414.8,
+      "cost_policy_budget_yi": 4236.8,
+      "extra_cost_budget_yi": 822.0
+    },
+    {
+      "year": 2046,
+      "extra_births_m": 1.34,
+      "cost_base_budget_yi": 3393.4,
+      "cost_policy_budget_yi": 4222.2,
+      "extra_cost_budget_yi": 828.8
+    },
+    {
+      "year": 2047,
+      "extra_births_m": 1.29,
+      "cost_base_budget_yi": 3367.7,
+      "cost_policy_budget_yi": 4197.6,
+      "extra_cost_budget_yi": 829.9
+    },
+    {
+      "year": 2048,
+      "extra_births_m": 1.24,
+      "cost_base_budget_yi": 3334.7,
+      "cost_policy_budget_yi": 4159.6,
+      "extra_cost_budget_yi": 824.9
+    },
+    {
+      "year": 2049,
+      "extra_births_m": 1.2,
+      "cost_base_budget_yi": 3291.4,
+      "cost_policy_budget_yi": 4105.6,
+      "extra_cost_budget_yi": 814.2
+    },
+    {
+      "year": 2050,
+      "extra_births_m": 1.14,
+      "cost_base_budget_yi": 3235.9,
+      "cost_policy_budget_yi": 4033.8,
+      "extra_cost_budget_yi": 797.9
+    }
+  ],
+  "lifetime": {
+    "u3_per_birth_wan": 2.52,
+    "preschool_per_birth_wan": 2.34,
+    "school_per_birth_wan": 1.42,
+    "total_per_birth_wan": 6.27,
+    "lifetime_tax_undiscounted_wan": 86.4,
+    "lifetime_tax_pv_wan": 24.6,
+    "cover_ratio_undiscounted": 13.8,
+    "cover_ratio_pv": 3.9,
+    "extra_births_2026_2050_m": 27.92,
+    "incremental_cost_per_extra_birth_wan": 5.1,
+    "cumulative_budget_2026_2050_yi": 92783.2,
+    "cumulative_net_budget_2026_2050_yi": 63408.0
+  },
+  "benefit_scenarios": [
+    {
+      "label": "中性满覆盖（2026）",
+      "cost_yi": 6565.0,
+      "pct_gdp": 0.00466,
+      "pct_fiscal": 0.02188,
+      "pct_fiscal_four": 0.01313,
+      "jobs_wan": 464.0,
+      "female_workers_wan": 257.0,
+      "female_gdp_yi": 4629.6,
+      "multiplier_gdp_mid_yi": 8534.5,
+      "multiplier_gdp_range_yi": [
+        7221.5,
+        9847.5
+      ],
+      "total_gdp_uplift_mid_yi": 13164.1,
+      "total_gdp_uplift_range_yi": [
+        11851.1,
+        14477.1
+      ],
+      "gdp_uplift_x_cost_mid": 2.01,
+      "tax_offset_mid_yi": 2106.3,
+      "tax_offset_range_yi": [
+        1896.2,
+        2316.3
+      ],
+      "net_cost_mid_yi": 4458.7,
+      "net_cost_range_yi": [
+        4248.7,
+        4668.8
+      ],
+      "pct_fiscal_net_mid": 0.01486,
+      "pct_gdp_net_mid": 0.00316
+    },
+    {
+      "label": "中性达产峰值（2030）",
+      "cost_yi": 4994.1,
+      "pct_gdp": 0.00304,
+      "pct_fiscal": 0.01665,
+      "pct_fiscal_four": 0.00999,
+      "jobs_wan": 350.0,
+      "female_workers_wan": 192.0,
+      "female_gdp_yi": 3460.7,
+      "multiplier_gdp_mid_yi": 6492.3,
+      "multiplier_gdp_range_yi": [
+        5493.5,
+        7491.2
+      ],
+      "total_gdp_uplift_mid_yi": 9953.0,
+      "total_gdp_uplift_range_yi": [
+        8954.2,
+        10951.9
+      ],
+      "gdp_uplift_x_cost_mid": 1.99,
+      "tax_offset_mid_yi": 1592.5,
+      "tax_offset_range_yi": [
+        1432.7,
+        1752.3
+      ],
+      "net_cost_mid_yi": 3401.6,
+      "net_cost_range_yi": [
+        3241.8,
+        3561.4
+      ],
+      "pct_fiscal_net_mid": 0.01134,
+      "pct_gdp_net_mid": 0.00207
+    },
+    {
+      "label": "高覆盖对标（2026）",
+      "cost_yi": 8146.0,
+      "pct_gdp": 0.00578,
+      "pct_fiscal": 0.02715,
+      "pct_fiscal_four": 0.01629,
+      "jobs_wan": 611.0,
+      "female_workers_wan": 338.0,
+      "female_gdp_yi": 6079.1,
+      "multiplier_gdp_mid_yi": 10589.8,
+      "multiplier_gdp_range_yi": [
+        8960.6,
+        12219.0
+      ],
+      "total_gdp_uplift_mid_yi": 16668.9,
+      "total_gdp_uplift_range_yi": [
+        15039.7,
+        18298.1
+      ],
+      "gdp_uplift_x_cost_mid": 2.05,
+      "tax_offset_mid_yi": 2667.0,
+      "tax_offset_range_yi": [
+        2406.4,
+        2927.7
+      ],
+      "net_cost_mid_yi": 5479.0,
+      "net_cost_range_yi": [
+        5218.3,
+        5739.6
+      ],
+      "pct_fiscal_net_mid": 0.01826,
+      "pct_gdp_net_mid": 0.00389
+    },
+    {
+      "label": "1 万亿元上限（中性结构线性放大，对照 2025 GDP）",
+      "cost_yi": 10000.0,
+      "pct_gdp": 0.00741,
+      "pct_fiscal": 0.03333,
+      "pct_fiscal_four": 0.02,
+      "jobs_wan": 707.0,
+      "female_workers_wan": 391.0,
+      "female_gdp_yi": 7051.9,
+      "multiplier_gdp_mid_yi": 13000.0,
+      "multiplier_gdp_range_yi": [
+        11000.0,
+        15000.0
+      ],
+      "total_gdp_uplift_mid_yi": 20051.9,
+      "total_gdp_uplift_range_yi": [
+        18051.9,
+        22051.9
+      ],
+      "gdp_uplift_x_cost_mid": 2.01,
+      "tax_offset_mid_yi": 3208.3,
+      "tax_offset_range_yi": [
+        2888.3,
+        3528.3
+      ],
+      "net_cost_mid_yi": 6791.7,
+      "net_cost_range_yi": [
+        6471.7,
+        7111.7
+      ],
+      "pct_fiscal_net_mid": 0.02264,
+      "pct_gdp_net_mid": 0.00503
+    }
+  ],
+  "fiscal_reference": {
+    "general_public_budget_yi": 300000.0,
+    "four_accounts_yi": 500000.0,
+    "gdp_2025_yi": 1349000.0,
+    "multiplier_range": [
+      1.1,
+      1.5
+    ],
+    "tax_gdp_ratio": 0.16,
+    "basis": "2025 年全国一般公共预算支出约 30 万亿元（静态口径）"
+  },
+  "y2026": {
+    "year": 2026,
+    "scenario": "neutral",
+    "stock_m": 165.77,
+    "stock_u3_m": 24.94,
+    "stock_pre_m": 28.75,
+    "stock_sch_m": 112.08,
+    "participants_u3_m": 7.63,
+    "participants_pre_enrolled_m": 25.88,
+    "participants_pre_ext_m": 14.23,
+    "participants_term_m": 57.23,
+    "participants_vac_m": 39.87,
+    "cost_u3_yi": 2120.7,
+    "cost_pre_yi": 2238.6,
+    "cost_pre_tuition_yi": 1811.6,
+    "cost_pre_ext_yi": 427.0,
+    "cost_sch_yi": 2205.8,
+    "cost_target_yi": 6565.0,
+    "ramp": 0.3,
+    "cost_budget_yi": 1969.5,
+    "cost_per_child_yuan": 3960.0,
+    "jobs_m": 4.641,
+    "jobs_wan": 464.0,
+    "female_new_workers_wan": 257.0,
+    "female_gdp_yi": 4629.6,
+    "tax_female_yi": 740.7,
+    "tax_spending_yi": 1365.5,
+    "tax_offset_yi": 2106.3,
+    "net_cost_target_yi": 4458.8,
+    "jobs_budget_wan": 139.0,
+    "female_new_workers_budget_wan": 77.0,
+    "tax_offset_budget_yi": 631.9,
+    "net_cost_budget_yi": 1337.6,
+    "gdp_yi": 141.0,
+    "pct_gdp_target": 0.00466,
+    "pct_gdp_budget": 0.0014,
+    "pct_gdp_net_target": 0.00316,
+    "pct_gdp_net_budget": 0.00095,
+    "gdp_uplift_multiplier_yi": 8534.6,
+    "gdp_uplift_total_yi": 13164.1,
+    "gdp_uplift_total_budget_yi": 3949.2,
+    "pct_fiscal_target": 0.02188,
+    "pct_fiscal_budget": 0.00657,
+    "pct_fiscal_net_target": 0.01486,
+    "pct_fiscal_net_budget": 0.00446,
+    "pct_fiscal_four_target": 0.01313,
+    "pct_fiscal_four_net_target": 0.00892,
+    "u3_by_age": [
+      {
+        "age": 0,
+        "population_m": 7.78,
+        "takeup": 0.242,
+        "participants_m": 1.88,
+        "cost_yi": 522.3
+      },
+      {
+        "age": 1,
+        "population_m": 7.76,
+        "takeup": 0.302,
+        "participants_m": 2.35,
+        "cost_yi": 651.9
+      },
+      {
+        "age": 2,
+        "population_m": 9.39,
+        "takeup": 0.362,
+        "participants_m": 3.4,
+        "cost_yi": 946.5
+      }
+    ],
+    "school_by_age": [
+      {
+        "age": 6,
+        "population_m": 11.82,
+        "term_rate": 0.65,
+        "vac_rate": 0.5,
+        "term_participants_m": 7.68,
+        "vac_participants_m": 5.91,
+        "cost_yi": 306.1
+      },
+      {
+        "age": 7,
+        "population_m": 14.43,
+        "term_rate": 0.63,
+        "vac_rate": 0.48,
+        "term_participants_m": 9.09,
+        "vac_participants_m": 6.92,
+        "cost_yi": 360.9
+      },
+      {
+        "age": 8,
+        "population_m": 15.0,
+        "term_rate": 0.6,
+        "vac_rate": 0.45,
+        "term_participants_m": 9.0,
+        "vac_participants_m": 6.75,
+        "cost_yi": 355.4
+      },
+      {
+        "age": 9,
+        "population_m": 17.38,
+        "term_rate": 0.54,
+        "vac_rate": 0.38,
+        "term_participants_m": 9.38,
+        "vac_participants_m": 6.6,
+        "cost_yi": 362.9
+      },
+      {
+        "age": 10,
+        "population_m": 18.54,
+        "term_rate": 0.48,
+        "vac_rate": 0.32,
+        "term_participants_m": 8.9,
+        "vac_participants_m": 5.93,
+        "cost_yi": 338.1
+      },
+      {
+        "age": 11,
+        "population_m": 16.34,
+        "term_rate": 0.42,
+        "vac_rate": 0.27,
+        "term_participants_m": 6.86,
+        "vac_participants_m": 4.41,
+        "cost_yi": 257.8
+      },
+      {
+        "age": 12,
+        "population_m": 18.59,
+        "term_rate": 0.34,
+        "vac_rate": 0.18,
+        "term_participants_m": 6.32,
+        "vac_participants_m": 3.35,
+        "cost_yi": 224.6
+      }
+    ]
+  }
+}
