@@ -667,8 +667,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   <section class="section-card">
     <div class="section-head">
       <div>
-        <h2>普惠公托（0–12 岁）的意义、成本与社会价值测算</h2>
-        <p>相比单纯发小额现金，把看护转为“0–3 岁公托 + 3–6 岁免费学前延时 + 6–12 岁课后/寒暑假托管”兼具就业乘数与人口缓冲价值。</p>
+        <h2>普惠公托（0–12 岁）精细化队列成本测算与社会价值</h2>
+        <p>基于 2014–2050 年真实分龄存量队列 + 三档真实入托率 + 扣除既有学前拨款（~0.8 万/年），测算 2026–2050 年纯新增财政净成本。</p>
       </div>
     </div>
 
@@ -676,50 +676,70 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       <table class="data-table">
         <thead>
           <tr>
-            <th>年龄段</th>
-            <th>核心服务内容</th>
-            <th>综合师生比</th>
-            <th>单孩年成本（全国均值）</th>
-            <th>阶段累计（全国均值）</th>
+            <th>年份</th>
+            <th>0–2 / 3–5 / 6–11 岁存量</th>
+            <th>0–11 岁合计</th>
+            <th>保守普及纯新增<br><span style="font-size:10px;font-weight:500;">(30% / 80% / 45%)</span></th>
+            <th>中性主流纯新增<br><span style="font-size:10px;font-weight:500;">(45% / 90% / 60%)</span></th>
+            <th>高覆盖纯新增<br><span style="font-size:10px;font-weight:500;">(65% / 95% / 75%)</span></th>
+            <th>中性吸纳岗位</th>
           </tr>
         </thead>
         <tbody>
-          <tr>
-            <td>0–3 岁（3 年）</td>
-            <td>全日制公托（含餐食 / 场地 / 保健医护）</td>
-            <td>~1 : 4.5</td>
-            <td>2.5–3.2 万元/年</td>
-            <td><strong>7.5–9.6 万元</strong></td>
-          </tr>
-          <tr>
-            <td>3–6 岁（3 年）</td>
-            <td>免费公办园 + 延时托管至 18:30</td>
-            <td>~1 : 9</td>
-            <td>1.2–1.8 万元/年</td>
-            <td><strong>3.6–5.4 万元</strong></td>
-          </tr>
-          <tr>
-            <td>6–12 岁（6 年）</td>
-            <td>小学课后托管（16:00–19:00）+ 寒暑假托管（复用校园）</td>
-            <td>~1 : 18</td>
-            <td>0.3–0.6 万元/年（增量）</td>
-            <td><strong>1.8–3.6 万元</strong></td>
-          </tr>
           <tr class="curr-row">
-            <td>合计（0–12 岁）</td>
-            <td>0–6 岁全口径约 11–15 万；含 6–12 岁托管增量</td>
-            <td>—</td>
-            <td>一二线城市约 ×1.5–1.8</td>
-            <td><strong>13–19 万元/孩</strong></td>
+            <td>2026（起步峰）</td>
+            <td>2,510 / 2,902 / <strong>9,439 万</strong></td>
+            <td>1.49 亿</td>
+            <td>5,645 亿</td>
+            <td><strong>7,540 亿</strong> <span style="font-size:11px;color:var(--muted);">(毛 9,629 亿)</span></td>
+            <td>9,684 亿</td>
+            <td><strong>~860 万</strong></td>
+          </tr>
+          <tr>
+            <td>2030</td>
+            <td>2,007 / 2,288 / 6,500 万</td>
+            <td>1.08 亿</td>
+            <td>4,283 亿</td>
+            <td><strong>5,725 亿</strong> <span style="font-size:11px;color:var(--muted);">(毛 7,373 亿)</span></td>
+            <td>7,368 亿</td>
+            <td>~650 万</td>
+          </tr>
+          <tr>
+            <td>2035</td>
+            <td>1,744 / 1,886 / 4,596 万</td>
+            <td>8,226 万</td>
+            <td>3,452 亿</td>
+            <td><strong>4,627 亿</strong> <span style="font-size:11px;color:var(--muted);">(毛 5,985 亿)</span></td>
+            <td>5,980 亿</td>
+            <td>~520 万</td>
+          </tr>
+          <tr>
+            <td>2040</td>
+            <td>1,638 / 1,684 / 3,729 万</td>
+            <td>7,051 万</td>
+            <td>3,074 亿</td>
+            <td><strong>4,132 亿</strong> <span style="font-size:11px;color:var(--muted);">(毛 5,344 亿)</span></td>
+            <td>5,360 亿</td>
+            <td>~460 万</td>
+          </tr>
+          <tr>
+            <td>2050</td>
+            <td>1,468 / 1,578 / 3,250 万</td>
+            <td>6,297 万</td>
+            <td>2,775 亿</td>
+            <td><strong>3,722 亿</strong> <span style="font-size:11px;color:var(--muted);">(毛 4,858 亿)</span></td>
+            <td>4,819 亿</td>
+            <td>~410 万</td>
           </tr>
         </tbody>
       </table>
     </div>
+    <p style="font-size:11.8px;color:var(--muted);margin-top:8px;">单孩年均成本参数（全国均值）：0–2 岁全日制公托 <strong>2.8 万/年</strong>（纯新增）、3–5 岁免费公幼+延时 <strong>1.5 万/年</strong>（纯新增 0.7 万/年）、6–11 岁课后+寒暑假托管 <strong>0.45 万/年</strong>（纯新增）；一二线城市约 ×1.5–1.8。</p>
 
     <div class="factor-grid" style="margin-top:16px;grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
       <div class="factor-item" style="border-left:4px solid #0F766E;">
         <h4 style="color:#0F766E;">① 财政乘数（类“以工代赈”）</h4>
-        <p style="font-size:12.6px;line-height:1.58;">按 2025 年 792 万新生儿稳态粗算，全国年总盘子约 <strong>1.0–1.5 万亿元（GDP 的 0.7%–1.1%）</strong>。资金直接转化为保育员、幼教、餐饮后勤就业与居民收入，同时盘活少子化闲置校舍。</p>
+        <p style="font-size:12.6px;line-height:1.58;">2026 起步峰中性纯新增仅 <strong>~7,540 亿元（GDP 的 ~0.55%）</strong>，2040 年随少子队列自然降至 <strong>~4,132 亿元</strong>；资金直接转化为保育员、幼教与后勤就业，并吸纳少子化冗余师资。</p>
       </div>
       <div class="factor-item" style="border-left:4px solid #1D5B9B;">
         <h4 style="color:#1D5B9B;">② 解放双职工劳动力</h4>
