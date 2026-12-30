@@ -379,7 +379,10 @@ def simulate_china(scenario):
             "women_20_34_m": round(sum(female[a] for a in range(20, 35)), 2) if y == 2025 else None,
             "never_married_pct": 18.0 if y == 2025 else None,
             "marital_fert": 1.28 if y == 2025 else None,
+            "non_marital": 0.03 if y == 2025 else None,
             "mac": 29.6 if y == 2025 else None,
+            "tempo_factor": 0.908 if y == 2025 else None,
+            "quantum_tfr": 1.08 if y == 2025 else None,
             "e0": round(calc_e0(base_mult), 1) if y == 2025 else None,
         }
 
@@ -396,7 +399,7 @@ def simulate_china(scenario):
         elif scenario == "un_wpp2024":
             # Calibrated to UN WPP 2024 Medium Variant (2030: ~1.39B, 2050: ~1.26B, 2100: ~610-633M; TFR rises toward 1.38)
             tfr = 1.02 + 0.37 * (1.0 - math.exp(-0.028 * t))
-            U, M, B_non, mean_mac = 0.16, 1.55, 0.05, 29.6 + 2.0 * (1.0 - math.exp(-0.06 * t))
+            U, M, B_non, mean_mac, tempo = 0.16, 1.55, 0.05, 29.6 + 2.0 * (1.0 - math.exp(-0.06 * t)), 1.0
             net_mig_m = -0.31 * math.exp(-0.008 * t)
             mort_mult *= 1.04
         else:
@@ -470,7 +473,10 @@ def simulate_china(scenario):
             "women_20_34_m": round(w20_34, 2),
             "never_married_pct": round(U * 100.0, 1),
             "marital_fert": round(M, 2),
+            "non_marital": round(B_non, 3),
             "mac": round(mean_mac, 2),
+            "tempo_factor": round(tempo, 3),
+            "quantum_tfr": round((1.0 - U) * M + B_non, 3),
             "e0": round(calc_e0(mort_mult), 1),
         }
     return results

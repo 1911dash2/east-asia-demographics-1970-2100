@@ -534,7 +534,131 @@ def build_chart2():
     return out_p
 
 
+def build_chart3():
+    W, H = 1520, 920
+    el = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" style="width:100%;height:auto;max-width:{W}px;display:block;margin:0 auto;" font-family="{FONT_STACK}">',
+        f'<rect width="{W}" height="{H}" fill="{C["bg"]}"/>',
+        f'<text x="36" y="36" font-size="22" font-weight="800" fill="{C["text"]}">V2 总和生育率（TFR）底层因子三情景拆解曲线（2025–2075）</text>',
+        f'<text x="36" y="59" font-size="12.6" fill="{C["sub"]}">公式：TFR(t) = [ (1 − U(t)) × M(t) + B_non(t) ] × Tempo(t) + Pulse_2026(t) —— 基准（主航道）、乐观（政策托底）、悲观（深度压力）三档情景在每个子因子上均有独立轨迹。</text>',
+    ]
+
+    leg3 = [
+        (C["chn"], "solid", "基准 / 主航道（U→30%, M→1.13, MAC→32.2 → TFR 0.82）"),
+        (C["chn_hi"], "dash", "乐观 / 政策托底（U→22%, M→1.28, MAC→31.4 → TFR 1.05）"),
+        (C["chn_lo"], "dot", "悲观 / 深度压力（U→38%, M→1.00, MAC→32.8 → TFR 0.65）"),
+        (C["cdr"], "dash", "无推迟折扣的终身生育率 Quantum TFR（仅基准参照）"),
+    ]
+    lx = 36
+    for col, st, txt in leg3:
+        dsh = ' stroke-dasharray="6,4"' if st == "dash" else (' stroke-dasharray="2,3"' if st == "dot" else "")
+        el.append(f'<line x1="{lx}" y1="84" x2="{lx+22}" y2="84" stroke="{col}" stroke-width="2.6"{dsh}/>')
+        el.append(f'<text x="{lx+27}" y="88" font-size="11.0" font-weight="600" fill="{C["text"]}">{esc(txt)}</text>')
+        lx += 362 if lx < 1000 else 320
+
+    def plot_3scen(p, field, scale=1.0, band_color=C["chn"], show_quantum=False, labels_fmt=None):
+        xs_l, y_lo = series_slice("CHN_low", field, 2025, 2075)
+        _, y_hi = series_slice("CHN_high", field, 2025, 2075)
+        _, y_b = series_slice("CHN_baseline", field, 2025, 2075)
+        y_lo = [v * scale for v in y_lo]
+        y_hi = [v * scale for v in y_hi]
+        y_b = [v * scale for v in y_b]
+        # Build polygon regardless of which scenario is higher/lower numerically
+        poly_lo = [min(a, b) for a, b in zip(y_lo, y_hi)]
+        poly_hi = [max(a, b) for a, b in zip(y_lo, y_hi)]
+        el.append(p.band(xs_l, poly_lo, poly_hi, band_color, 0.14))
+        if show_quantum:
+            xq, yq = series_slice("CHN_baseline", "quantum_tfr", 2025, 2075)
+            el.append(p.polyline(xq, yq, C["cdr"], 1.8, "5,4", 0.9))
+        el.append(p.polyline(xs_l, y_b, C["chn"], 2.9))
+        el.append(p.polyline(xs_l, y_hi, C["chn_hi"], 2.0, "6,4"))
+        el.append(p.polyline(xs_l, y_lo, C["chn_lo"], 2.0, "2,3"))
+        # 2025 anchor dot
+        el.append(f'<circle cx="{p.px(2025):.1f}" cy="{p.py(y_b[0]):.1f}" r="3.8" fill="{C["chn"]}" stroke="#FFF" stroke-width="1.2"/>')
+        if labels_fmt:
+            place_right_labels(el, p, [
+                (y_hi[-1], labels_fmt("乐观", y_hi[-1]), C["chn_hi"]),
+                (y_b[-1], labels_fmt("基准", y_b[-1]), C["chn"]),
+                (y_lo[-1], labels_fmt("悲观", y_lo[-1]), C["chn_lo"]),
+            ], min_gap=14.0)
+
+    # Panel A (Top Left): Lifelong Never-Married Rate U(t)
+    pa = Panel(96, 152, 555, 300, 2025, 2075, 0, 45)
+    draw_frame(
+        el, pa,
+        "A. 终身不婚率 U(t)：双侧婚恋收缩核心变量（%）",
+        "女性经济独立 + 男性婚房/彩礼前置成本与离婚风险预期（2025 起点 18.0%）",
+        [(y, str(y)) for y in range(2025, 2076, 10)],
+        [(v, f"{v}%") for v in range(0, 46, 10)],
+        "年份（2025–2075）",
+        "终身不婚率 U（%，零基线）",
+        forecast_x=None,
+    )
+    plot_3scen(pa, "never_married_pct", labels_fmt=lambda nm, v: f"{nm} {v:.1f}%")
+    callout(el, pa, 2035, 25.8, -16, 46, ["2035 基准 25.8%", "(悲观 31.7% / 乐观 20.3%)"], C["chn"])
+
+    # Panel B (Top Right): Completed Fertility of Ever-Married Women M(t)
+    pb = Panel(835, 152, 555, 300, 2025, 2075, 0.8, 1.5)
+    draw_frame(
+        el, pb,
+        "B. 已婚女性平均生育数 M(t)：成本与有效婚期约束",
+        "房价/教育内卷/养育成本与离结比压缩二孩意愿（2025 起点 1.28）",
+        [(y, str(y)) for y in range(2025, 2076, 10)],
+        [(v, f"{v:.1f}") for v in [0.8, 0.9, 1.0, 1.1, 1.2, 1.3, 1.4, 1.5]],
+        "年份（2025–2075）",
+        "已婚平均生育数 M（子/已婚妇女）",
+        forecast_x=None,
+    )
+    el.append(f'<line x1="{pb.x}" y1="{pb.py(1.0):.1f}" x2="{pb.x + pb.w}" y2="{pb.py(1.0):.1f}" stroke="#94A3B8" stroke-width="1.0" stroke-dasharray="4,3"/>')
+    el.append(f'<text x="{pb.x + 8}" y="{pb.py(1.0) - 5:.1f}" font-size="10.0" fill="#64748B">独生子女参考线 M = 1.00</text>')
+    plot_3scen(pb, "marital_fert", labels_fmt=lambda nm, v: f"{nm} {v:.2f}")
+    callout(el, pb, 2035, 1.18, 16, -42, ["2035 基准 1.18", "(政策托底稳守 1.28)"], C["chn"])
+
+    # Panel C (Bottom Left): Tempo Discount Factor Tempo(t) & MAC annotations
+    pc = Panel(96, 560, 555, 290, 2025, 2075, 0.80, 1.04)
+    draw_frame(
+        el, pc,
+        "C. Bongaarts–Feeney 推迟折扣因子 Tempo(t) = 1 − 0.55·dMAC/dt",
+        "平均生育年龄后移期间压低时期 TFR；2055 后 MAC 逼近天花板，折扣收敛至 1.00",
+        [(y, str(y)) for y in range(2025, 2076, 10)],
+        [(v, f"{v:.2f}") for v in [0.80, 0.85, 0.90, 0.95, 1.00]],
+        "年份（2025–2075）",
+        "Tempo 折扣系数（1.00 = 无推迟扭曲）",
+        forecast_x=None,
+    )
+    el.append(f'<line x1="{pc.x}" y1="{pc.py(1.0):.1f}" x2="{pc.x + pc.w}" y2="{pc.py(1.0):.1f}" stroke="#16A34A" stroke-width="1.2" stroke-dasharray="5,4"/>')
+    el.append(f'<text x="{pc.x + 8}" y="{pc.py(1.0) - 6:.1f}" font-size="10.0" font-weight="600" fill="#15803D">1.00（MAC 停止后移，扭曲消退）</text>')
+    plot_3scen(pc, "tempo_factor", labels_fmt=lambda nm, v: f"{nm} {v:.3f}")
+    callout(el, pc, 2026, 0.882, 26, 22, ["2026–2035 初育推迟最快", "MAC: 29.6→31.1–31.6岁 (折减6%–15%)"], C["chn"])
+
+    # Panel D (Bottom Right): Synthesized TFR(t) vs Quantum TFR
+    pd = Panel(835, 560, 555, 290, 2025, 2075, 0.4, 1.3)
+    draw_frame(
+        el, pd,
+        "D. 合成结果：时期总和生育率 TFR(t) 与 Quantum TFR 对照",
+        "灰虚线为基准无推迟折扣值；2026 微凸起为 2025 结婚登记 +10.8% 短期缓冲脉冲",
+        [(y, str(y)) for y in range(2025, 2076, 10)],
+        [(v, f"{v:.1f}") for v in [0.4, 0.6, 0.8, 1.0, 1.2]],
+        "年份（2025–2075）",
+        "总和生育率 TFR（子/妇女）",
+        forecast_x=None,
+    )
+    el.append(f'<line x1="{pd.x}" y1="{pd.py(1.0):.1f}" x2="{pd.x + pd.w}" y2="{pd.py(1.0):.1f}" stroke="#DC2626" stroke-width="1.0" stroke-dasharray="2,3"/>')
+    el.append(f'<text x="{pd.x + 8}" y="{pd.py(1.0) - 5:.1f}" font-size="9.8" fill="#B91C1C">超低生育线 TFR = 1.00</text>')
+    plot_3scen(pd, "tfr", show_quantum=True, labels_fmt=lambda nm, v: f"{nm} {v:.2f}")
+    callout(el, pd, 2026, 0.971, 20, -40, ["2026 结婚反弹脉冲", "短期缓降至 0.97"], C["chn"])
+
+    el.append(f'<text x="36" y="896" font-size="11" fill="{C["muted"]}">说明：非婚生育贡献 B_non(t) 在东亚长期极低（基准与悲观维持 0.03，政策托底升至 0.05），图中未单列。2075–2100 年各子因子已基本进入稳态平台（U 变化 &lt;0.1pp）。</text>')
+    el.append("</svg>")
+
+    out_p = os.path.join(OUT_DIR, "chart3_tfr_factor_decomposition_2025_2075.svg")
+    with open(out_p, "w", encoding="utf-8") as f:
+        f.write("\n".join(el))
+    return out_p
+
+
 if __name__ == "__main__":
     p1 = build_chart1()
     p2 = build_chart2()
-    print("Generated SVGs:", p1, p2)
+    p3 = build_chart3()
+    print("Generated SVGs:", p1, p2, p3)

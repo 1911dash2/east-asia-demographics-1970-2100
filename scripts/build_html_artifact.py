@@ -457,6 +457,32 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     </div>
   </section>
 
+  <!-- CHART 3: V2 TFR SUB-FACTOR DECOMPOSITION -->
+  <section class="section-card">
+    <div class="section-head">
+      <div>
+        <h2>图三：V2 TFR 公式底层因子三情景拆解曲线（2025–2075）</h2>
+        <p>基准（主航道）、乐观（政策托底）、悲观（深度压力）三档情景在每个子因子上均独立演进，并与上方紫色沙盘滑块实时联动。</p>
+      </div>
+      <div class="toolbar">
+        <div class="seg-group" id="facModeGroup">
+          <button class="seg-btn active" data-mode="never_married_pct">① 终身不婚率 U(t)</button>
+          <button class="seg-btn" data-mode="marital_fert">② 已婚平均生育数 M(t)</button>
+          <button class="seg-btn" data-mode="tempo_factor">③ 推迟折扣 Tempo(t)</button>
+          <button class="seg-btn" data-mode="mac">④ 平均生育年龄 MAC(t)</button>
+          <button class="seg-btn" data-mode="tfr_quantum">⑤ 合成 TFR vs Quantum</button>
+        </div>
+        <button class="dl-btn" onclick="downloadCanvas('chartFactor', 'V2_TFR因子拆解曲线.png')">导出 PNG</button>
+      </div>
+    </div>
+
+    <div class="coord-callout" id="facCoordNote"></div>
+    <div class="canvas-wrap" style="height: 360px;">
+      <canvas id="chartFactor"></canvas>
+      <div class="tooltip" id="ttFactor"></div>
+    </div>
+  </section>
+
   <!-- STRUCTURAL DRIVERS & MILESTONE TABLE -->
   <section class="section-card">
     <div class="section-head">
@@ -545,6 +571,7 @@ const VIS = {
 
 let cbrMode = 'cbr_full';
 let popMode = 'peak_idx';
+let facMode = 'never_married_pct';
 let customSeries = [];
 let customByYear = {};
 
@@ -664,7 +691,13 @@ function runCustomSimulation(uPct, mTarget, bNonTarget, macShift) {
       tfr: tfr,
       births_m: births,
       deaths_m: deaths,
-      share_65: (pop65 / curPop) * 100.0
+      share_65: (pop65 / curPop) * 100.0,
+      never_married_pct: U * 100.0,
+      marital_fert: M,
+      non_marital: Bnon,
+      mac: meanMac,
+      tempo_factor: tempo,
+      quantum_tfr: (1.0 - U) * M + Bnon
     });
   }
   return out;
@@ -1280,6 +1313,7 @@ function onSandboxChange() {
   buildLegends();
   drawCBR();
   drawPop();
+  drawFactor();
 }
 
 function applyPreset(uPct, mVal, bNon, mac) {
@@ -1339,12 +1373,215 @@ document.getElementById('popModeGroup').addEventListener('click', e => {
   drawPop();
 });
 
-window.addEventListener('resize', () => { drawCBR(); drawPop(); });
+// ============================================================================
+// Chart 3: V2 TFR Sub-Factor Decomposition (2025 - 2075)
+// ============================================================================
+const FAC_META = {
+  never_married_pct: {
+    title: '终身不婚率 U(t)（%）', y0: 0, y1: 48, step: 10, field: 'never_married_pct',
+    fmt: v => `${v.toFixed(1)}%`, tickFmt: v => `${v}%`,
+    note: '<strong>① 终身不婚率 U(t)（双侧婚恋收缩核心变量）：</strong>2025 起点 18.0%；基准(主航道) → <strong>30.0%</strong>，乐观(政策托底) → <strong>22.0%</strong>，悲观(深度压力) → <strong>38.0%</strong>。零基线直观反映不同婚恋与离婚风险预期下的终生单身占比。'
+  },
+  marital_fert: {
+    title: '已婚平均生育数 M(t)（子/已婚妇女）', y0: 0.8, y1: 1.9, step: 0.2, field: 'marital_fert',
+    fmt: v => v.toFixed(2), tickFmt: v => v.toFixed(1), refY: 1.0, refTxt: '独生子女参考线 M = 1.00',
+    note: '<strong>② 已婚平均生育数 M(t)（成本与有效婚期约束）：</strong>2025 起点 1.28；基准 → <strong>1.13</strong>（高房价/养育成本与离结比压缩二孩），乐观 → <strong>1.28</strong>（强补贴稳住二孩），悲观 → <strong>1.00</strong>（独生为主）。'
+  },
+  tempo_factor: {
+    title: 'Bongaarts–Feeney 推迟折扣 Tempo(t)', y0: 0.80, y1: 1.04, step: 0.05, field: 'tempo_factor',
+    fmt: v => v.toFixed(3), tickFmt: v => v.toFixed(2), refY: 1.0, refTxt: '1.00（MAC 停止后移，扭曲消退）',
+    note: '<strong>③ 推迟折扣因子 Tempo(t) = 1 − 0.55·dMAC/dt：</strong>只要平均生育年龄还在后移，时期 TFR 就会被额外折减 5%–15%（2026–2040 年最显著）；2055 年后 MAC 逼近天花板，折扣系数收敛回 <strong>1.00</strong>。'
+  },
+  mac: {
+    title: '平均生育年龄 MAC(t)（岁）', y0: 29.0, y1: 34.0, step: 1.0, field: 'mac',
+    fmt: v => `${v.toFixed(2)} 岁`, tickFmt: v => `${v.toFixed(0)}岁`,
+    note: '<strong>④ 平均生育年龄 MAC(t)：</strong>2025 起点 29.6 岁；基准 → <strong>32.2 岁</strong>，乐观 → <strong>31.4 岁</strong>，悲观 → <strong>32.8 岁</strong>（其年度斜率 dMAC/dt 直接驱动 ③ 中的 Tempo 折扣）。'
+  },
+  tfr_quantum: {
+    title: '合成 TFR(t) 与 Quantum TFR 对照', y0: 0.4, y1: 1.5, step: 0.2, field: 'tfr',
+    fmt: v => v.toFixed(3), tickFmt: v => v.toFixed(1), refY: 1.0, refTxt: '超低生育陷阱线 TFR = 1.00',
+    note: '<strong>⑤ 合成结果 TFR(t) vs 无推迟折扣的终身生育率 Quantum TFR（灰虚线为基准 Quantum）：</strong>清晰对比 2025–2045 年间 Tempo 推迟效应如何把时期 TFR 压在终身水平之下，以及 2026 结婚反弹(+10.8%)带来的短期缓冲。'
+  }
+};
+
+let facState = null;
+function drawFactor(hoverYear = null) {
+  const meta = FAC_META[facMode];
+  document.getElementById('facCoordNote').innerHTML = meta.note;
+  const canvas = document.getElementById('chartFactor');
+  const { ctx, w, h } = setupCanvas(canvas);
+  const pad = { l: 64, r: 128, t: 22, b: 38 };
+  const pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
+  const x0 = 2025, x1 = 2075;
+  const y0 = meta.y0, y1 = meta.y1;
+  const px = xv => pad.l + (xv - x0) / (x1 - x0) * pw;
+  const py = yv => pad.t + ph - (yv - y0) / (y1 - y0) * ph;
+
+  ctx.fillStyle = '#FFFFFF';
+  ctx.fillRect(0, 0, w, h);
+
+  // Horizontal grid
+  ctx.font = '12px PingFang SC, sans-serif';
+  ctx.textAlign = 'right';
+  ctx.textBaseline = 'middle';
+  for (let v = y0; v <= y1 + 1e-6; v += meta.step) {
+    const yy = py(v);
+    ctx.strokeStyle = '#E2E8F0'; ctx.lineWidth = 1; ctx.setLineDash([]);
+    ctx.beginPath(); ctx.moveTo(pad.l, yy); ctx.lineTo(pad.l + pw, yy); ctx.stroke();
+    ctx.fillStyle = '#475569';
+    ctx.fillText(meta.tickFmt(v), pad.l - 8, yy);
+  }
+  // Vertical grid
+  ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+  for (let yr = 2025; yr <= 2075; yr += 10) {
+    const xx = px(yr);
+    ctx.strokeStyle = '#EDF2F7'; ctx.setLineDash([2, 3]);
+    ctx.beginPath(); ctx.moveTo(xx, pad.t); ctx.lineTo(xx, pad.t + ph); ctx.stroke();
+    ctx.fillStyle = '#475569';
+    ctx.fillText(String(yr), xx, pad.t + ph + 8);
+  }
+
+  // Reference line
+  if (meta.refY !== undefined) {
+    const ry = py(meta.refY);
+    ctx.strokeStyle = meta.refY === 1.0 && facMode === 'tempo_factor' ? '#16A34A' : '#94A3B8';
+    ctx.lineWidth = 1.2; ctx.setLineDash([5, 4]);
+    ctx.beginPath(); ctx.moveTo(pad.l, ry); ctx.lineTo(pad.l + pw, ry); ctx.stroke();
+    ctx.fillStyle = meta.refY === 1.0 && facMode === 'tempo_factor' ? '#15803D' : '#475569';
+    ctx.textAlign = 'left'; ctx.textBaseline = 'bottom'; ctx.font = '600 11px PingFang SC, sans-serif';
+    ctx.fillText(meta.refTxt, pad.l + 8, ry - 4);
+  }
+
+  const f = meta.field;
+  // Shaded envelope between high and low
+  ctx.fillStyle = 'rgba(200, 29, 37, 0.11)';
+  ctx.beginPath();
+  for (let y = x0; y <= x1; y++) {
+    const v = Math.max(BY_YEAR.CHN_high[y][f], BY_YEAR.CHN_low[y][f]);
+    if (y === x0) ctx.moveTo(px(y), py(v)); else ctx.lineTo(px(y), py(v));
+  }
+  for (let y = x1; y >= x0; y--) {
+    const v = Math.min(BY_YEAR.CHN_high[y][f], BY_YEAR.CHN_low[y][f]);
+    ctx.lineTo(px(y), py(v));
+  }
+  ctx.closePath(); ctx.fill();
+
+  // Baseline Quantum TFR reference on tfr_quantum tab
+  if (facMode === 'tfr_quantum') {
+    ctx.strokeStyle = '#64748B'; ctx.lineWidth = 1.8; ctx.setLineDash([5, 4]);
+    ctx.beginPath();
+    for (let y = x0; y <= x1; y++) {
+      const yy = py(BY_YEAR.CHN_baseline[y].quantum_tfr);
+      if (y === x0) ctx.moveTo(px(y), yy); else ctx.lineTo(px(y), yy);
+    }
+    ctx.stroke();
+  }
+
+  const showCustom = document.getElementById('toggleCustom').checked;
+  const fSeries = [
+    { label: '基准(主航道)', map: BY_YEAR.CHN_baseline, color: '#C81D25', w: 2.8, dash: [] },
+    { label: '乐观(政策托底)', map: BY_YEAR.CHN_high, color: '#E06D53', w: 2.0, dash: [6, 4] },
+    { label: '悲观(深度压力)', map: BY_YEAR.CHN_low, color: '#7A1C24', w: 2.0, dash: [2.5, 3.5] },
+  ];
+  if (showCustom && customByYear[2075]) {
+    fSeries.push({ label: '结构沙盘', map: customByYear, color: '#7C3AED', w: 2.4, dash: [] });
+  }
+
+  const labels = [];
+  for (const s of fSeries) {
+    ctx.strokeStyle = s.color; ctx.lineWidth = s.w; ctx.setLineDash(s.dash);
+    ctx.beginPath();
+    for (let y = x0; y <= x1; y++) {
+      const val = s.map[y][f];
+      if (val == null) continue;
+      const yy = py(Math.min(y1, Math.max(y0, val)));
+      if (y === x0) ctx.moveTo(px(y), yy); else ctx.lineTo(px(y), yy);
+    }
+    ctx.stroke();
+    const endV = s.map[x1][f];
+    labels.push({ yPx: py(Math.min(y1, Math.max(y0, endV))), color: s.color, text: `${s.label} ${meta.fmt(endV)}` });
+  }
+
+  // Right-margin anti-collision labels
+  ctx.setLineDash([]);
+  labels.sort((a, b) => a.yPx - b.yPx);
+  for (let i = 1; i < labels.length; i++) {
+    if (labels[i].yPx - labels[i - 1].yPx < 15) labels[i].yPx = labels[i - 1].yPx + 15;
+  }
+  ctx.font = '700 11px PingFang SC, sans-serif';
+  ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  for (const lb of labels) {
+    ctx.fillStyle = lb.color;
+    ctx.fillText(lb.text, pad.l + pw + 7, Math.min(pad.t + ph, Math.max(pad.t, lb.yPx)));
+  }
+
+  // Axes
+  ctx.strokeStyle = '#94A3B8'; ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.moveTo(pad.l, pad.t); ctx.lineTo(pad.l, pad.t + ph); ctx.lineTo(pad.l + pw, pad.t + ph); ctx.stroke();
+
+  if (hoverYear !== null && hoverYear >= x0 && hoverYear <= x1) {
+    const hx = px(hoverYear);
+    ctx.strokeStyle = '#0F172A'; ctx.lineWidth = 1; ctx.setLineDash([3, 3]);
+    ctx.beginPath(); ctx.moveTo(hx, pad.t); ctx.lineTo(hx, pad.t + ph); ctx.stroke();
+    ctx.setLineDash([]);
+  }
+  facState = { pad, pw, ph, x0, x1, meta };
+}
+
+function attachFactorHover() {
+  const canvas = document.getElementById('chartFactor');
+  const tt = document.getElementById('ttFactor');
+  canvas.addEventListener('mousemove', e => {
+    const rect = canvas.getBoundingClientRect();
+    const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+    if (!facState || mx < facState.pad.l || mx > facState.pad.l + facState.pw || my < facState.pad.t || my > facState.pad.t + facState.ph) {
+      tt.style.display = 'none';
+      drawFactor(null);
+      return;
+    }
+    const yr = Math.round(facState.x0 + (mx - facState.pad.l) / facState.pw * (facState.x1 - facState.x0));
+    drawFactor(yr);
+    const { meta } = facState;
+    const f = meta.field;
+    const showCustom = document.getElementById('toggleCustom').checked && customByYear[yr];
+    let rows = `
+      <div class="tt-row"><span class="tt-lbl"><i class="tt-dot" style="background:#E06D53"></i>乐观(政策托底)</span><span class="tt-val">${meta.fmt(BY_YEAR.CHN_high[yr][f])}</span></div>
+      <div class="tt-row"><span class="tt-lbl"><i class="tt-dot" style="background:#C81D25"></i>基准(主航道)</span><span class="tt-val">${meta.fmt(BY_YEAR.CHN_baseline[yr][f])}</span></div>
+      <div class="tt-row"><span class="tt-lbl"><i class="tt-dot" style="background:#7A1C24"></i>悲观(深度压力)</span><span class="tt-val">${meta.fmt(BY_YEAR.CHN_low[yr][f])}</span></div>
+    `;
+    if (showCustom) {
+      rows += `<div class="tt-row"><span class="tt-lbl"><i class="tt-dot" style="background:#7C3AED"></i>结构沙盘</span><span class="tt-val">${meta.fmt(customByYear[yr][f])}</span></div>`;
+    }
+    if (facMode === 'tfr_quantum') {
+      rows += `<div class="tt-row"><span class="tt-lbl"><i class="tt-dot" style="background:#64748B"></i>基准 Quantum TFR</span><span class="tt-val">${BY_YEAR.CHN_baseline[yr].quantum_tfr.toFixed(3)}</span></div>`;
+    }
+    tt.innerHTML = `<div class="tt-head"><span>${yr} 年</span><span>${meta.title.split('（')[0]}</span></div>${rows}`;
+    tt.style.display = 'block';
+    tt.style.left = Math.max(8, (mx + 250 < rect.width ? mx + 16 : mx - 246)) + 'px';
+    tt.style.top = Math.max(12, Math.min(rect.height - tt.offsetHeight - 12, my - 20)) + 'px';
+  });
+  canvas.addEventListener('mouseleave', () => {
+    tt.style.display = 'none';
+    drawFactor(null);
+  });
+}
+
+document.getElementById('facModeGroup').addEventListener('click', e => {
+  const btn = e.target.closest('.seg-btn');
+  if (!btn) return;
+  document.querySelectorAll('#facModeGroup .seg-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  facMode = btn.dataset.mode;
+  drawFactor();
+});
+
+window.addEventListener('resize', () => { drawCBR(); drawPop(); drawFactor(); });
 
 // Init
 populateTable();
 attachHover('chartCBR', 'ttCBR', false);
 attachHover('chartPop', 'ttPop', true);
+attachFactorHover();
 onSandboxChange();
 </script>
 </body>
