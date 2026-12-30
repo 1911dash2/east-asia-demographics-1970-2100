@@ -833,9 +833,112 @@ def build_chart4():
     return out_p
 
 
+def build_chart5():
+    W, H = 1520, 960
+    el = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="{FONT_STACK}">',
+        f'<rect width="{W}" height="{H}" fill="{C["bg"]}"/>',
+        f'<text x="36" y="40" font-size="22" font-weight="800" fill="{C["text"]}">图五：中国人口年龄金字塔演变（2025–2100，每 15 年一帧 · 主航道 TFR→0.82）</text>',
+        f'<text x="36" y="62" font-size="12.8" fill="{C["sub"]}">统一按当期总人口占比（%）归一化横轴（±7%），直观呈现“纺锤型（2025）→ 倒梯形（2055）→ 倒锥子型（2085–2100）”结构翻转；虚线标出 15 岁 / 65 岁劳动年龄边界</text>',
+        # Legend strip
+        f'<rect x="36" y="76" width="16" height="11" rx="2" fill="#1D5B9B"/>',
+        f'<text x="58" y="86" font-size="11.5" font-weight="700" fill="{C["text"]}">男性（左）</text>',
+        f'<rect x="136" y="76" width="16" height="11" rx="2" fill="#C81D25"/>',
+        f'<text x="158" y="86" font-size="11.5" font-weight="700" fill="{C["text"]}">女性（右）</text>',
+        f'<line x1="250" y1="81" x2="278" y2="81" stroke="#64748B" stroke-width="1.4" stroke-dasharray="4,3"/>',
+        f'<text x="284" y="86" font-size="11.2" fill="{C["sub"]}">15 岁 / 65 岁分界线</text>',
+        f'<line x1="420" y1="81" x2="448" y2="81" stroke="#7C3AED" stroke-width="2.0"/>',
+        f'<text x="454" y="86" font-size="11.2" fill="#6D28D9">当期中位数年龄位置</text>',
+    ]
+
+    pyr_meta = D["pyramids"]
+    years = pyr_meta["years"]          # [2025, 2040, 2055, 2070, 2085, 2100]
+    age_labels = pyr_meta["age_labels"]
+    base_pyrs = pyr_meta["CHN_baseline"]
+    n_bins = len(age_labels)           # 21 (0-4 .. 95-99, 100+)
+
+    cols, rows = 3, 2
+    card_w, card_h = 468, 392
+    gap_x, gap_y = 22, 22
+    start_x, start_y = 36, 106
+    max_pct = 7.0
+
+    for idx, yr in enumerate(years):
+        r = idx // cols
+        c = idx % cols
+        cx = start_x + c * (card_w + gap_x)
+        cy = start_y + r * (card_h + gap_y)
+
+        rec = S["CHN_baseline"][yr - 1970]
+        p = base_pyrs[str(yr)]
+        male = p["male"]
+        female = p["female"]
+        tot = sum(male) + sum(female)
+        med = rec["median_age"]
+        s65 = rec["share_65"]
+
+        # Card
+        el.append(f'<rect x="{cx}" y="{cy}" width="{card_w}" height="{card_h}" rx="10" fill="{C["card"]}" stroke="#E2E8F0" stroke-width="1"/>')
+        badge_bg = "#FEF2F2" if yr == 2025 else ("#F1F5F9" if yr < 2085 else "#FDF2F8")
+        el.append(f'<rect x="{cx + 14}" y="{cy + 12}" width="66" height="24" rx="5" fill="{badge_bg}"/>')
+        el.append(f'<text x="{cx + 47}" y="{cy + 28}" text-anchor="middle" font-size="14" font-weight="800" fill="{C["chn"] if yr == 2025 else C["text"]}">{yr}</text>')
+        el.append(f'<text x="{cx + 92}" y="{cy + 28}" font-size="11.4" font-weight="700" fill="{C["text"]}">总人口 {tot / 100:.2f} 亿  ·  中位数 {med:.1f} 岁  ·  65+ 占 {s65:.1f}%</text>')
+
+        # Plot box inside card
+        px0 = cx + 52
+        pw = card_w - 72
+        mid_x = px0 + pw / 2.0
+        py0 = cy + 48
+        ph = card_h - 84
+        band_h = ph / n_bins
+
+        # Subtle background gridlines (-6%, -3%, 0, +3%, +6%)
+        for pct in [-6, -3, 0, 3, 6]:
+            gx = mid_x + (pct / max_pct) * (pw / 2.0)
+            sw = "1.2" if pct == 0 else "0.8"
+            sc = "#94A3B8" if pct == 0 else "#E2E8F0"
+            dsh = "" if pct == 0 else ' stroke-dasharray="2,3"'
+            el.append(f'<line x1="{gx:.1f}" y1="{py0}" x2="{gx:.1f}" y2="{py0 + ph}" stroke="{sc}" stroke-width="{sw}"{dsh}/>')
+            el.append(f'<text x="{gx:.1f}" y="{py0 + ph + 16}" text-anchor="middle" font-size="9.5" fill="{C["muted"]}">{abs(pct)}%</text>')
+
+        # Bars (bottom = 0-4, top = 100+)
+        for b in range(n_bins):
+            by = py0 + ph - (b + 1) * band_h + 0.8
+            bh = max(1.0, band_h - 1.6)
+            mp = male[b] / tot * 100.0
+            fp = female[b] / tot * 100.0
+            mw = min(pw / 2.0, (mp / max_pct) * (pw / 2.0))
+            fw = min(pw / 2.0, (fp / max_pct) * (pw / 2.0))
+            el.append(f'<rect x="{mid_x - mw:.2f}" y="{by:.2f}" width="{mw:.2f}" height="{bh:.2f}" fill="#1D5B9B" fill-opacity="0.88"/>')
+            el.append(f'<rect x="{mid_x:.2f}" y="{by:.2f}" width="{fw:.2f}" height="{bh:.2f}" fill="#C81D25" fill-opacity="0.86"/>')
+            # Y-axis age labels every 10 years + 100+
+            if b % 2 == 0 or b == n_bins - 1:
+                lbl = "100+" if b == n_bins - 1 else f"{b * 5}"
+                el.append(f'<text x="{px0 - 6}" y="{by + bh / 2 + 3:.1f}" text-anchor="end" font-size="9.2" fill="{C["sub"]}">{lbl}</text>')
+
+        # Horizontal boundary lines at age 15 (b=3) and 65 (b=13)
+        for age_mark in [15, 65]:
+            ly = py0 + ph - (age_mark / 5.0) * band_h
+            el.append(f'<line x1="{px0}" y1="{ly:.1f}" x2="{px0 + pw}" y2="{ly:.1f}" stroke="#475569" stroke-width="1.0" stroke-dasharray="4,3" stroke-opacity="0.72"/>')
+
+        # Median age line (purple)
+        med_y = py0 + ph - (min(100.0, med) / 5.0) * band_h
+        el.append(f'<line x1="{px0}" y1="{med_y:.1f}" x2="{px0 + pw}" y2="{med_y:.1f}" stroke="#7C3AED" stroke-width="2.0" stroke-opacity="0.92"/>')
+        el.append(f'<text x="{px0 + pw - 2}" y="{med_y - 3:.1f}" text-anchor="end" font-size="9.2" font-weight="700" fill="#6D28D9">中位 {med:.1f}岁</text>')
+
+    el.append(f'<text x="36" y="936" font-size="11" fill="{C["muted"]}">说明：每条横柱代表该 5 岁年龄组单性别占当期总人口的百分比（同一横轴尺度 ±7% 便于跨期对比形状演变）。2100 年顶部 100+ 开放组因预期寿命升至 ~90.5 岁且低龄组极窄而显著抬升。</text>')
+    el.append("</svg>")
+
+    out_p = os.path.join(OUT_DIR, "chart5_population_pyramid_2025_2100.svg")
+    with open(out_p, "w", encoding="utf-8") as f:
+        f.write("\n".join(el))
+    return out_p
+
+
 if __name__ == "__main__":
     p1 = build_chart1()
     p2 = build_chart2()
     p3 = build_chart3()
     p4 = build_chart4()
-    print("Generated SVGs:", p1, p2, p3, p4)
+    p5 = build_chart5()
+    print("Generated SVGs:", p1, p2, p3, p4, p5)

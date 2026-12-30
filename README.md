@@ -22,6 +22,10 @@
 
 ![东亚四地中位数年龄历史轨迹与老龄化深度预估](./charts/chart4_median_age_1970_2100.svg)
 
+### 图五：中国人口年龄金字塔演变（2025–2100，每 15 年一帧）
+
+![中国人口年龄金字塔演变](./charts/chart5_population_pyramid_2025_2100.svg)
+
 > **交互式推演看板**：点击打开 [**在线交互式看板（GitHub Pages）**](https://1911dash2.github.io/east-asia-demographics-1970-2100/)（源码见 [`./docs/index.html`](./docs/index.html)，也可下载后在本地浏览器直接打开），即可在浏览器中进行：
 > - 1970–2100 逐年十字准星悬停比对；
 > - **5 种总人口坐标体系一键切换**（含“线性绝对人数直接共轴”失真反例演示）；
@@ -117,7 +121,8 @@ $$\text{TFR}(t) = \Big[\big(1 - U(t)\big) \cdot M_{\text{married}}(t) + B_{\text
 │   ├── chart1_crude_birth_rate_1970_2100.svg        # 图一：人口出生率历史及多情景预估曲线（SVG）
 │   ├── chart2_total_population_1970_2100.svg        # 图二：总人口跨60倍体量科学坐标预估曲线（SVG）
 │   ├── chart3_tfr_factor_decomposition_2025_2075.svg # 图三：V2 TFR 底层因子三情景拆解曲线（SVG）
-│   └── chart4_median_age_1970_2100.svg              # 图四：东亚四地中位数年龄预估曲线（SVG）
+│   ├── chart4_median_age_1970_2100.svg              # 图四：东亚四地中位数年龄预估曲线（SVG）
+│   └── chart5_population_pyramid_2025_2100.svg      # 图五：中国人口金字塔演变（2025–2100 每15年，SVG）
 ├── data/
 │   ├── east_asia_demographics_1970_2100.csv         # 1970–2100 完整年度序列数据表（CSV）
 │   └── east_asia_demographics_1970_2100.json        # 1970–2100 结构化序列与元数据（JSON）

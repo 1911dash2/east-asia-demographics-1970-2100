@@ -1,0 +1,440 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="960" viewBox="0 0 1520 960" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, sans-serif">
+<rect width="1520" height="960" fill="#F8FAFC"/>
+<text x="36" y="40" font-size="22" font-weight="800" fill="#0F172A">图五：中国人口年龄金字塔演变（2025–2100，每 15 年一帧 · 主航道 TFR→0.82）</text>
+<text x="36" y="62" font-size="12.8" fill="#475569">统一按当期总人口占比（%）归一化横轴（±7%），直观呈现“纺锤型（2025）→ 倒梯形（2055）→ 倒锥子型（2085–2100）”结构翻转；虚线标出 15 岁 / 65 岁劳动年龄边界</text>
+<rect x="36" y="76" width="16" height="11" rx="2" fill="#1D5B9B"/>
+<text x="58" y="86" font-size="11.5" font-weight="700" fill="#0F172A">男性（左）</text>
+<rect x="136" y="76" width="16" height="11" rx="2" fill="#C81D25"/>
+<text x="158" y="86" font-size="11.5" font-weight="700" fill="#0F172A">女性（右）</text>
+<line x1="250" y1="81" x2="278" y2="81" stroke="#64748B" stroke-width="1.4" stroke-dasharray="4,3"/>
+<text x="284" y="86" font-size="11.2" fill="#475569">15 岁 / 65 岁分界线</text>
+<line x1="420" y1="81" x2="448" y2="81" stroke="#7C3AED" stroke-width="2.0"/>
+<text x="454" y="86" font-size="11.2" fill="#6D28D9">当期中位数年龄位置</text>
+<rect x="36" y="106" width="468" height="392" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="50" y="118" width="66" height="24" rx="5" fill="#FEF2F2"/>
+<text x="83" y="134" text-anchor="middle" font-size="14" font-weight="800" fill="#C81D25">2025</text>
+<text x="128" y="134" font-size="11.4" font-weight="700" fill="#0F172A">总人口 14.05 亿  ·  中位数 41.0 岁  ·  65+ 占 15.9%</text>
+<line x1="116.3" y1="154" x2="116.3" y2="462" stroke="#E2E8F0" stroke-width="0.8" stroke-dasharray="2,3"/>
+<text x="116.3" y="478" text-anchor="middle" font-size="9.5" fill="#64748B">6%</text>
+<line x1="201.1" y1="154" x2="201.1" y2="462" stroke="#E2E8F0" stroke-width="0.8" stroke-dasharray="2,3"/>
+<text x="201.1" y="478" text-anchor="middle" font-size="9.5" fill="#64748B">3%</text>
+<line x1="286.0" y1="154" x2="286.0" y2="462" stroke="#94A3B8" stroke-width="1.2"/>
+<text x="286.0" y="478" text-anchor="middle" font-size="9.5" fill="#64748B">0%</text>
+<line x1="370.9" y1="154" x2="370.9" y2="462" stroke="#E2E8F0" stroke-width="0.8" stroke-dasharray="2,3"/>
+<text x="370.9" y="478" text-anchor="middle" font-size="9.5" fill="#64748B">3%</text>
+<line x1="455.7" y1="154" x2="455.7" y2="462" stroke="#E2E8F0" stroke-width="0.8" stroke-dasharray="2,3"/>
+<text x="455.7" y="478" text-anchor="middle" font-size="9.5" fill="#64748B">6%</text>
+<rect x="238.32" y="448.13" width="47.68" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="286.00" y="448.13" width="44.86" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<text x="82" y="457.7" text-anchor="end" font-size="9.2" fill="#475569">0</text>
+<rect x="204.13" y="433.47" width="81.87" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="286.00" y="433.47" width="73.51" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<rect x="189.39" y="418.80" width="96.61" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="286.00" y="418.80" width="83.16" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<text x="82" y="428.3" text-anchor="end" font-size="9.2" fill="#475569">10</text>
+<rect x="200.40" y="404.13" width="85.60" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="286.00" y="404.13" width="71.41" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<rect x="199.17" y="389.47" width="86.83" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="286.00" y="389.47" width="73.17" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<text x="82" y="399.0" text-anchor="end" font-size="9.2" fill="#475569">20</text>
+<rect x="185.11" y="374.80" width="100.89" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="286.00" y="374.80" width="87.86" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<rect x="176.69" y="360.13" width="109.31" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="286.00" y="360.13" width="98.09" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<text x="82" y="369.7" text-anchor="end" font-size="9.2" fill="#475569">30</text>
+<rect x="164.82" y="345.47" width="121.18" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="286.00" y="345.47" width="112.14" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<rect x="183.35" y="330.80" width="102.65" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="286.00" y="330.80" width="97.98" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<text x="82" y="340.3" text-anchor="end" font-size="9.2" fill="#475569">40</text>
+<rect x="203.00" y="316.13" width="83.00" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="286.00" y="316.13" width="80.18" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<rect x="178.31" y="301.47" width="107.69" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="286.00" y="301.47" width="104.78" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<text x="82" y="311.0" text-anchor="end" font-size="9.2" fill="#475569">50</text>
+<rect x="170.82" y="286.80" width="115.18" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="286.00" y="286.80" width="113.24" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<rect x="193.30" y="272.13" width="92.70" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="286.00" y="272.13" width="92.50" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<text x="82" y="281.7" text-anchor="end" font-size="9.2" fill="#475569">60</text>
+<rect x="231.95" y="257.47" width="54.05" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="286.00" y="257.47" width="55.41" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<rect x="234.70" y="242.80" width="51.30" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="286.00" y="242.80" width="54.63" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<text x="82" y="252.3" text-anchor="end" font-size="9.2" fill="#475569">70</text>
+<rect x="245.46" y="228.13" width="40.54" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="286.00" y="228.13" width="45.87" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<rect x="256.42" y="213.47" width="29.58" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="286.00" y="213.47" width="36.88" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<text x="82" y="223.0" text-anchor="end" font-size="9.2" fill="#475569">80</text>
+<rect x="265.62" y="198.80" width="20.38" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="286.00" y="198.80" width="29.57" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<rect x="275.04" y="184.13" width="10.96" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="286.00" y="184.13" width="20.11" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<text x="82" y="193.7" text-anchor="end" font-size="9.2" fill="#475569">90</text>
+<rect x="282.18" y="169.47" width="3.82" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="286.00" y="169.47" width="10.09" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<rect x="285.72" y="154.80" width="0.28" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="286.00" y="154.80" width="1.07" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<text x="82" y="164.3" text-anchor="end" font-size="9.2" fill="#475569">100+</text>
+<line x1="88" y1="418.0" x2="484" y2="418.0" stroke="#475569" stroke-width="1.0" stroke-dasharray="4,3" stroke-opacity="0.72"/>
+<line x1="88" y1="271.3" x2="484" y2="271.3" stroke="#475569" stroke-width="1.0" stroke-dasharray="4,3" stroke-opacity="0.72"/>
+<line x1="88" y1="341.9" x2="484" y2="341.9" stroke="#7C3AED" stroke-width="2.0" stroke-opacity="0.92"/>
+<text x="482" y="338.9" text-anchor="end" font-size="9.2" font-weight="700" fill="#6D28D9">中位 41.0岁</text>
+<rect x="526" y="106" width="468" height="392" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="540" y="118" width="66" height="24" rx="5" fill="#F1F5F9"/>
+<text x="573" y="134" text-anchor="middle" font-size="14" font-weight="800" fill="#0F172A">2040</text>
+<text x="618" y="134" font-size="11.4" font-weight="700" fill="#0F172A">总人口 13.16 亿  ·  中位数 50.3 岁  ·  65+ 占 28.7%</text>
+<line x1="606.3" y1="154" x2="606.3" y2="462" stroke="#E2E8F0" stroke-width="0.8" stroke-dasharray="2,3"/>
+<text x="606.3" y="478" text-anchor="middle" font-size="9.5" fill="#64748B">6%</text>
+<line x1="691.1" y1="154" x2="691.1" y2="462" stroke="#E2E8F0" stroke-width="0.8" stroke-dasharray="2,3"/>
+<text x="691.1" y="478" text-anchor="middle" font-size="9.5" fill="#64748B">3%</text>
+<line x1="776.0" y1="154" x2="776.0" y2="462" stroke="#94A3B8" stroke-width="1.2"/>
+<text x="776.0" y="478" text-anchor="middle" font-size="9.5" fill="#64748B">0%</text>
+<line x1="860.9" y1="154" x2="860.9" y2="462" stroke="#E2E8F0" stroke-width="0.8" stroke-dasharray="2,3"/>
+<text x="860.9" y="478" text-anchor="middle" font-size="9.5" fill="#64748B">3%</text>
+<line x1="945.7" y1="154" x2="945.7" y2="462" stroke="#E2E8F0" stroke-width="0.8" stroke-dasharray="2,3"/>
+<text x="945.7" y="478" text-anchor="middle" font-size="9.5" fill="#64748B">6%</text>
+<rect x="745.75" y="448.13" width="30.25" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="776.00" y="448.13" width="28.91" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<text x="572" y="457.7" text-anchor="end" font-size="9.2" fill="#475569">0</text>
+<rect x="743.25" y="433.47" width="32.75" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="776.00" y="433.47" width="31.28" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<rect x="737.53" y="418.80" width="38.47" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="776.00" y="418.80" width="36.72" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<text x="572" y="428.3" text-anchor="end" font-size="9.2" fill="#475569">10</text>
+<rect x="725.35" y="404.13" width="50.65" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="776.00" y="404.13" width="47.72" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<rect x="689.26" y="389.47" width="86.74" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="776.00" y="389.47" width="78.04" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<text x="572" y="399.0" text-anchor="end" font-size="9.2" fill="#475569">20</text>
+<rect x="674.11" y="374.80" width="101.89" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="776.00" y="374.80" width="87.94" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<rect x="686.26" y="360.13" width="89.74" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="776.00" y="360.13" width="75.07" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<text x="572" y="369.7" text-anchor="end" font-size="9.2" fill="#475569">30</text>
+<rect x="685.26" y="345.47" width="90.74" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="776.00" y="345.47" width="76.74" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<rect x="670.56" y="330.80" width="105.44" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="776.00" y="330.80" width="92.36" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<text x="572" y="340.3" text-anchor="end" font-size="9.2" fill="#475569">40</text>
+<rect x="661.95" y="316.13" width="114.05" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="776.00" y="316.13" width="103.24" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<rect x="650.20" y="301.47" width="125.80" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="776.00" y="301.47" width="117.92" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<text x="572" y="311.0" text-anchor="end" font-size="9.2" fill="#475569">50</text>
+<rect x="670.70" y="286.80" width="105.30" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="776.00" y="286.80" width="102.42" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<rect x="692.68" y="272.13" width="83.32" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="776.00" y="272.13" width="82.81" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<text x="572" y="281.7" text-anchor="end" font-size="9.2" fill="#475569">60</text>
+<rect x="671.71" y="257.47" width="104.29" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="776.00" y="257.47" width="106.05" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<rect x="670.54" y="242.80" width="105.46" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="776.00" y="242.80" width="110.95" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<text x="572" y="252.3" text-anchor="end" font-size="9.2" fill="#475569">70</text>
+<rect x="698.25" y="228.13" width="77.75" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="776.00" y="228.13" width="86.08" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<rect x="737.67" y="213.47" width="38.33" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="776.00" y="213.47" width="46.61" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<text x="572" y="223.0" text-anchor="end" font-size="9.2" fill="#475569">80</text>
+<rect x="747.61" y="198.80" width="28.39" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="776.00" y="198.80" width="39.46" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<rect x="761.11" y="184.13" width="14.89" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="776.00" y="184.13" width="25.59" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<text x="572" y="193.7" text-anchor="end" font-size="9.2" fill="#475569">90</text>
+<rect x="770.43" y="169.47" width="5.57" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="776.00" y="169.47" width="13.34" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<rect x="774.35" y="154.80" width="1.65" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="776.00" y="154.80" width="7.82" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<text x="572" y="164.3" text-anchor="end" font-size="9.2" fill="#475569">100+</text>
+<line x1="578" y1="418.0" x2="974" y2="418.0" stroke="#475569" stroke-width="1.0" stroke-dasharray="4,3" stroke-opacity="0.72"/>
+<line x1="578" y1="271.3" x2="974" y2="271.3" stroke="#475569" stroke-width="1.0" stroke-dasharray="4,3" stroke-opacity="0.72"/>
+<line x1="578" y1="314.4" x2="974" y2="314.4" stroke="#7C3AED" stroke-width="2.0" stroke-opacity="0.92"/>
+<text x="972" y="311.4" text-anchor="end" font-size="9.2" font-weight="700" fill="#6D28D9">中位 50.3岁</text>
+<rect x="1016" y="106" width="468" height="392" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="1030" y="118" width="66" height="24" rx="5" fill="#F1F5F9"/>
+<text x="1063" y="134" text-anchor="middle" font-size="14" font-weight="800" fill="#0F172A">2055</text>
+<text x="1108" y="134" font-size="11.4" font-weight="700" fill="#0F172A">总人口 11.69 亿  ·  中位数 58.5 岁  ·  65+ 占 39.3%</text>
+<line x1="1096.3" y1="154" x2="1096.3" y2="462" stroke="#E2E8F0" stroke-width="0.8" stroke-dasharray="2,3"/>
+<text x="1096.3" y="478" text-anchor="middle" font-size="9.5" fill="#64748B">6%</text>
+<line x1="1181.1" y1="154" x2="1181.1" y2="462" stroke="#E2E8F0" stroke-width="0.8" stroke-dasharray="2,3"/>
+<text x="1181.1" y="478" text-anchor="middle" font-size="9.5" fill="#64748B">3%</text>
+<line x1="1266.0" y1="154" x2="1266.0" y2="462" stroke="#94A3B8" stroke-width="1.2"/>
+<text x="1266.0" y="478" text-anchor="middle" font-size="9.5" fill="#64748B">0%</text>
+<line x1="1350.9" y1="154" x2="1350.9" y2="462" stroke="#E2E8F0" stroke-width="0.8" stroke-dasharray="2,3"/>
+<text x="1350.9" y="478" text-anchor="middle" font-size="9.5" fill="#64748B">3%</text>
+<line x1="1435.7" y1="154" x2="1435.7" y2="462" stroke="#E2E8F0" stroke-width="0.8" stroke-dasharray="2,3"/>
+<text x="1435.7" y="478" text-anchor="middle" font-size="9.5" fill="#64748B">6%</text>
+<rect x="1240.89" y="448.13" width="25.11" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="1266.00" y="448.13" width="24.05" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<text x="1062" y="457.7" text-anchor="end" font-size="9.2" fill="#475569">0</text>
+<rect x="1234.95" y="433.47" width="31.05" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="1266.00" y="433.47" width="29.74" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<rect x="1232.73" y="418.80" width="33.27" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="1266.00" y="418.80" width="31.85" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<text x="1062" y="428.3" text-anchor="end" font-size="9.2" fill="#475569">10</text>
+<rect x="1232.10" y="404.13" width="33.90" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="1266.00" y="404.13" width="32.44" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<rect x="1229.47" y="389.47" width="36.53" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="1266.00" y="389.47" width="34.95" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<text x="1062" y="399.0" text-anchor="end" font-size="9.2" fill="#475569">20</text>
+<rect x="1223.42" y="374.80" width="42.58" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="1266.00" y="374.80" width="40.74" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<rect x="1210.19" y="360.13" width="55.81" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="1266.00" y="360.13" width="52.74" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<text x="1062" y="369.7" text-anchor="end" font-size="9.2" fill="#475569">30</text>
+<rect x="1170.17" y="345.47" width="95.83" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="1266.00" y="345.47" width="86.54" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<rect x="1153.39" y="330.80" width="112.61" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="1266.00" y="330.80" width="97.66" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<text x="1062" y="340.3" text-anchor="end" font-size="9.2" fill="#475569">40</text>
+<rect x="1167.02" y="316.13" width="98.98" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="1266.00" y="316.13" width="83.37" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<rect x="1166.28" y="301.47" width="99.72" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="1266.00" y="301.47" width="85.23" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<text x="1062" y="311.0" text-anchor="end" font-size="9.2" fill="#475569">50</text>
+<rect x="1151.27" y="286.80" width="114.73" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="1266.00" y="286.80" width="102.10" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<rect x="1144.09" y="272.13" width="121.91" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="1266.00" y="272.13" width="113.01" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<text x="1062" y="281.7" text-anchor="end" font-size="9.2" fill="#475569">60</text>
+<rect x="1135.40" y="257.47" width="130.60" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="1266.00" y="257.47" width="126.96" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<rect x="1161.82" y="242.80" width="104.18" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="1266.00" y="242.80" width="107.25" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<text x="1062" y="252.3" text-anchor="end" font-size="9.2" fill="#475569">70</text>
+<rect x="1189.89" y="228.13" width="76.11" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="1266.00" y="228.13" width="82.74" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<rect x="1182.58" y="213.47" width="83.42" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="1266.00" y="213.47" width="97.83" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<text x="1062" y="223.0" text-anchor="end" font-size="9.2" fill="#475569">80</text>
+<rect x="1197.38" y="198.80" width="68.62" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="1266.00" y="198.80" width="90.14" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<rect x="1229.32" y="184.13" width="36.68" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="1266.00" y="184.13" width="57.17" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<text x="1062" y="193.7" text-anchor="end" font-size="9.2" fill="#475569">90</text>
+<rect x="1256.13" y="169.47" width="9.87" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="1266.00" y="169.47" width="20.94" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<rect x="1262.05" y="154.80" width="3.95" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="1266.00" y="154.80" width="15.66" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<text x="1062" y="164.3" text-anchor="end" font-size="9.2" fill="#475569">100+</text>
+<line x1="1068" y1="418.0" x2="1464" y2="418.0" stroke="#475569" stroke-width="1.0" stroke-dasharray="4,3" stroke-opacity="0.72"/>
+<line x1="1068" y1="271.3" x2="1464" y2="271.3" stroke="#475569" stroke-width="1.0" stroke-dasharray="4,3" stroke-opacity="0.72"/>
+<line x1="1068" y1="290.3" x2="1464" y2="290.3" stroke="#7C3AED" stroke-width="2.0" stroke-opacity="0.92"/>
+<text x="1462" y="287.3" text-anchor="end" font-size="9.2" font-weight="700" fill="#6D28D9">中位 58.5岁</text>
+<rect x="36" y="520" width="468" height="392" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="50" y="532" width="66" height="24" rx="5" fill="#F1F5F9"/>
+<text x="83" y="548" text-anchor="middle" font-size="14" font-weight="800" fill="#0F172A">2070</text>
+<text x="128" y="548" font-size="11.4" font-weight="700" fill="#0F172A">总人口 9.43 亿  ·  中位数 64.9 岁  ·  65+ 占 49.8%</text>
+<line x1="116.3" y1="568" x2="116.3" y2="876" stroke="#E2E8F0" stroke-width="0.8" stroke-dasharray="2,3"/>
+<text x="116.3" y="892" text-anchor="middle" font-size="9.5" fill="#64748B">6%</text>
+<line x1="201.1" y1="568" x2="201.1" y2="876" stroke="#E2E8F0" stroke-width="0.8" stroke-dasharray="2,3"/>
+<text x="201.1" y="892" text-anchor="middle" font-size="9.5" fill="#64748B">3%</text>
+<line x1="286.0" y1="568" x2="286.0" y2="876" stroke="#94A3B8" stroke-width="1.2"/>
+<text x="286.0" y="892" text-anchor="middle" font-size="9.5" fill="#64748B">0%</text>
+<line x1="370.9" y1="568" x2="370.9" y2="876" stroke="#E2E8F0" stroke-width="0.8" stroke-dasharray="2,3"/>
+<text x="370.9" y="892" text-anchor="middle" font-size="9.5" fill="#64748B">3%</text>
+<line x1="455.7" y1="568" x2="455.7" y2="876" stroke="#E2E8F0" stroke-width="0.8" stroke-dasharray="2,3"/>
+<text x="455.7" y="892" text-anchor="middle" font-size="9.5" fill="#64748B">6%</text>
+<rect x="270.59" y="862.13" width="15.41" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="286.00" y="862.13" width="14.76" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<text x="82" y="871.7" text-anchor="end" font-size="9.2" fill="#475569">0</text>
+<rect x="268.20" y="847.47" width="17.80" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="286.00" y="847.47" width="17.05" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<rect x="263.09" y="832.80" width="22.91" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="286.00" y="832.80" width="21.95" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<text x="82" y="842.3" text-anchor="end" font-size="9.2" fill="#475569">10</text>
+<rect x="255.00" y="818.13" width="31.00" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="286.00" y="818.13" width="29.72" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<rect x="247.85" y="803.47" width="38.15" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="286.00" y="803.47" width="36.59" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<text x="82" y="813.0" text-anchor="end" font-size="9.2" fill="#475569">20</text>
+<rect x="245.45" y="788.80" width="40.55" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="286.00" y="788.80" width="38.88" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<rect x="245.04" y="774.13" width="40.96" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="286.00" y="774.13" width="39.28" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<text x="82" y="783.7" text-anchor="end" font-size="9.2" fill="#475569">30</text>
+<rect x="242.00" y="759.47" width="44.00" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="286.00" y="759.47" width="42.23" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<rect x="234.50" y="744.80" width="51.50" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="286.00" y="744.80" width="49.49" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<text x="82" y="754.3" text-anchor="end" font-size="9.2" fill="#475569">40</text>
+<rect x="218.22" y="730.13" width="67.78" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="286.00" y="730.13" width="64.45" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<rect x="169.69" y="715.47" width="116.31" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="286.00" y="715.47" width="106.00" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<text x="82" y="725.0" text-anchor="end" font-size="9.2" fill="#475569">50</text>
+<rect x="150.41" y="700.80" width="135.59" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="286.00" y="700.80" width="119.18" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<rect x="168.61" y="686.13" width="117.39" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="286.00" y="686.13" width="100.90" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<text x="82" y="695.7" text-anchor="end" font-size="9.2" fill="#475569">60</text>
+<rect x="170.68" y="671.47" width="115.32" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="286.00" y="671.47" width="101.67" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<rect x="158.77" y="656.80" width="127.23" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="286.00" y="656.80" width="118.89" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<text x="82" y="666.3" text-anchor="end" font-size="9.2" fill="#475569">70</text>
+<rect x="159.62" y="642.13" width="126.38" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="286.00" y="642.13" width="126.47" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<rect x="164.76" y="627.47" width="121.24" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="286.00" y="627.47" width="132.95" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<text x="82" y="637.0" text-anchor="end" font-size="9.2" fill="#475569">80</text>
+<rect x="205.27" y="612.80" width="80.73" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="286.00" y="612.80" width="100.50" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<rect x="242.22" y="598.13" width="43.78" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="286.00" y="598.13" width="64.30" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<text x="82" y="607.7" text-anchor="end" font-size="9.2" fill="#475569">90</text>
+<rect x="256.66" y="583.47" width="29.34" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="286.00" y="583.47" width="55.38" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<rect x="270.74" y="568.80" width="15.26" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="286.00" y="568.80" width="49.26" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<text x="82" y="578.3" text-anchor="end" font-size="9.2" fill="#475569">100+</text>
+<line x1="88" y1="832.0" x2="484" y2="832.0" stroke="#475569" stroke-width="1.0" stroke-dasharray="4,3" stroke-opacity="0.72"/>
+<line x1="88" y1="685.3" x2="484" y2="685.3" stroke="#475569" stroke-width="1.0" stroke-dasharray="4,3" stroke-opacity="0.72"/>
+<line x1="88" y1="685.7" x2="484" y2="685.7" stroke="#7C3AED" stroke-width="2.0" stroke-opacity="0.92"/>
+<text x="482" y="682.7" text-anchor="end" font-size="9.2" font-weight="700" fill="#6D28D9">中位 64.9岁</text>
+<rect x="526" y="520" width="468" height="392" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="540" y="532" width="66" height="24" rx="5" fill="#FDF2F8"/>
+<text x="573" y="548" text-anchor="middle" font-size="14" font-weight="800" fill="#0F172A">2085</text>
+<text x="618" y="548" font-size="11.4" font-weight="700" fill="#0F172A">总人口 7.08 亿  ·  中位数 71.4 岁  ·  65+ 占 63.0%</text>
+<line x1="606.3" y1="568" x2="606.3" y2="876" stroke="#E2E8F0" stroke-width="0.8" stroke-dasharray="2,3"/>
+<text x="606.3" y="892" text-anchor="middle" font-size="9.5" fill="#64748B">6%</text>
+<line x1="691.1" y1="568" x2="691.1" y2="876" stroke="#E2E8F0" stroke-width="0.8" stroke-dasharray="2,3"/>
+<text x="691.1" y="892" text-anchor="middle" font-size="9.5" fill="#64748B">3%</text>
+<line x1="776.0" y1="568" x2="776.0" y2="876" stroke="#94A3B8" stroke-width="1.2"/>
+<text x="776.0" y="892" text-anchor="middle" font-size="9.5" fill="#64748B">0%</text>
+<line x1="860.9" y1="568" x2="860.9" y2="876" stroke="#E2E8F0" stroke-width="0.8" stroke-dasharray="2,3"/>
+<text x="860.9" y="892" text-anchor="middle" font-size="9.5" fill="#64748B">3%</text>
+<line x1="945.7" y1="568" x2="945.7" y2="876" stroke="#E2E8F0" stroke-width="0.8" stroke-dasharray="2,3"/>
+<text x="945.7" y="892" text-anchor="middle" font-size="9.5" fill="#64748B">6%</text>
+<rect x="760.53" y="862.13" width="15.47" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="776.00" y="862.13" width="14.82" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<text x="572" y="871.7" text-anchor="end" font-size="9.2" fill="#475569">0</text>
+<rect x="758.33" y="847.47" width="17.67" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="776.00" y="847.47" width="16.93" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<rect x="757.01" y="832.80" width="18.99" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="776.00" y="832.80" width="18.20" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<text x="572" y="842.3" text-anchor="end" font-size="9.2" fill="#475569">10</text>
+<rect x="755.52" y="818.13" width="20.48" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="776.00" y="818.13" width="19.63" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<rect x="752.54" y="803.47" width="23.46" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="776.00" y="803.47" width="22.50" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<text x="572" y="813.0" text-anchor="end" font-size="9.2" fill="#475569">20</text>
+<rect x="746.12" y="788.80" width="29.88" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="776.00" y="788.80" width="28.67" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<rect x="735.77" y="774.13" width="40.23" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="776.00" y="774.13" width="38.64" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<text x="572" y="783.7" text-anchor="end" font-size="9.2" fill="#475569">30</text>
+<rect x="726.49" y="759.47" width="49.51" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="776.00" y="759.47" width="47.60" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<rect x="723.24" y="744.80" width="52.76" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="776.00" y="744.80" width="50.78" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<text x="572" y="754.3" text-anchor="end" font-size="9.2" fill="#475569">40</text>
+<rect x="722.53" y="730.13" width="53.47" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="776.00" y="730.13" width="51.56" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<rect x="718.46" y="715.47" width="57.54" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="776.00" y="715.47" width="55.65" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<text x="572" y="725.0" text-anchor="end" font-size="9.2" fill="#475569">50</text>
+<rect x="709.05" y="700.80" width="66.95" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="776.00" y="700.80" width="65.10" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<rect x="689.07" y="686.13" width="86.93" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="776.00" y="686.13" width="84.15" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<text x="572" y="695.7" text-anchor="end" font-size="9.2" fill="#475569">60</text>
+<rect x="630.17" y="671.47" width="145.83" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="776.00" y="671.47" width="136.63" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<rect x="611.85" y="656.80" width="164.15" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="776.00" y="656.80" width="150.55" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<text x="572" y="666.3" text-anchor="end" font-size="9.2" fill="#475569">70</text>
+<rect x="641.96" y="642.13" width="134.04" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="776.00" y="642.13" width="123.13" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<rect x="656.53" y="627.47" width="119.47" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="776.00" y="627.47" width="117.01" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<text x="572" y="637.0" text-anchor="end" font-size="9.2" fill="#475569">80</text>
+<rect x="663.78" y="612.80" width="112.22" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="776.00" y="612.80" width="123.94" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<rect x="689.83" y="598.13" width="86.17" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="776.00" y="598.13" width="112.12" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<text x="572" y="607.7" text-anchor="end" font-size="9.2" fill="#475569">90</text>
+<rect x="721.58" y="583.47" width="54.42" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="776.00" y="583.47" width="90.05" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<rect x="748.63" y="568.80" width="27.37" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="776.00" y="568.80" width="83.88" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<text x="572" y="578.3" text-anchor="end" font-size="9.2" fill="#475569">100+</text>
+<line x1="578" y1="832.0" x2="974" y2="832.0" stroke="#475569" stroke-width="1.0" stroke-dasharray="4,3" stroke-opacity="0.72"/>
+<line x1="578" y1="685.3" x2="974" y2="685.3" stroke="#475569" stroke-width="1.0" stroke-dasharray="4,3" stroke-opacity="0.72"/>
+<line x1="578" y1="666.6" x2="974" y2="666.6" stroke="#7C3AED" stroke-width="2.0" stroke-opacity="0.92"/>
+<text x="972" y="663.6" text-anchor="end" font-size="9.2" font-weight="700" fill="#6D28D9">中位 71.4岁</text>
+<rect x="1016" y="520" width="468" height="392" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="1030" y="532" width="66" height="24" rx="5" fill="#FDF2F8"/>
+<text x="1063" y="548" text-anchor="middle" font-size="14" font-weight="800" fill="#0F172A">2100</text>
+<text x="1108" y="548" font-size="11.4" font-weight="700" fill="#0F172A">总人口 4.87 亿  ·  中位数 77.2 岁  ·  65+ 占 65.3%</text>
+<line x1="1096.3" y1="568" x2="1096.3" y2="876" stroke="#E2E8F0" stroke-width="0.8" stroke-dasharray="2,3"/>
+<text x="1096.3" y="892" text-anchor="middle" font-size="9.5" fill="#64748B">6%</text>
+<line x1="1181.1" y1="568" x2="1181.1" y2="876" stroke="#E2E8F0" stroke-width="0.8" stroke-dasharray="2,3"/>
+<text x="1181.1" y="892" text-anchor="middle" font-size="9.5" fill="#64748B">3%</text>
+<line x1="1266.0" y1="568" x2="1266.0" y2="876" stroke="#94A3B8" stroke-width="1.2"/>
+<text x="1266.0" y="892" text-anchor="middle" font-size="9.5" fill="#64748B">0%</text>
+<line x1="1350.9" y1="568" x2="1350.9" y2="876" stroke="#E2E8F0" stroke-width="0.8" stroke-dasharray="2,3"/>
+<text x="1350.9" y="892" text-anchor="middle" font-size="9.5" fill="#64748B">3%</text>
+<line x1="1435.7" y1="568" x2="1435.7" y2="876" stroke="#E2E8F0" stroke-width="0.8" stroke-dasharray="2,3"/>
+<text x="1435.7" y="892" text-anchor="middle" font-size="9.5" fill="#64748B">6%</text>
+<rect x="1254.67" y="862.13" width="11.33" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="1266.00" y="862.13" width="10.85" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<text x="1062" y="871.7" text-anchor="end" font-size="9.2" fill="#475569">0</text>
+<rect x="1251.98" y="847.47" width="14.02" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="1266.00" y="847.47" width="13.43" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<rect x="1247.94" y="832.80" width="18.06" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="1266.00" y="832.80" width="17.30" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<text x="1062" y="842.3" text-anchor="end" font-size="9.2" fill="#475569">10</text>
+<rect x="1243.59" y="818.13" width="22.41" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="1266.00" y="818.13" width="21.47" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<rect x="1240.65" y="803.47" width="25.35" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="1266.00" y="803.47" width="24.31" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<text x="1062" y="813.0" text-anchor="end" font-size="9.2" fill="#475569">20</text>
+<rect x="1239.15" y="788.80" width="26.85" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="1266.00" y="788.80" width="25.74" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<rect x="1237.45" y="774.13" width="28.55" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="1266.00" y="774.13" width="27.39" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<text x="1062" y="783.7" text-anchor="end" font-size="9.2" fill="#475569">30</text>
+<rect x="1233.35" y="759.47" width="32.65" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="1266.00" y="759.47" width="31.35" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<rect x="1223.93" y="744.80" width="42.07" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="1266.00" y="744.80" width="40.48" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<text x="1062" y="754.3" text-anchor="end" font-size="9.2" fill="#475569">40</text>
+<rect x="1208.79" y="730.13" width="57.21" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="1266.00" y="730.13" width="55.21" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<rect x="1195.35" y="715.47" width="70.65" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="1266.00" y="715.47" width="68.41" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<text x="1062" y="725.0" text-anchor="end" font-size="9.2" fill="#475569">50</text>
+<rect x="1191.06" y="700.80" width="74.94" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="1266.00" y="700.80" width="72.88" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<rect x="1190.95" y="686.13" width="75.05" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="1266.00" y="686.13" width="73.50" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<text x="1062" y="695.7" text-anchor="end" font-size="9.2" fill="#475569">60</text>
+<rect x="1186.82" y="671.47" width="79.18" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="1266.00" y="671.47" width="78.46" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<rect x="1176.79" y="656.80" width="89.21" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="1266.00" y="656.80" width="90.09" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<text x="1062" y="666.3" text-anchor="end" font-size="9.2" fill="#475569">70</text>
+<rect x="1156.19" y="642.13" width="109.81" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="1266.00" y="642.13" width="112.87" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<rect x="1097.48" y="627.47" width="168.52" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="1266.00" y="627.47" width="173.72" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<text x="1062" y="637.0" text-anchor="end" font-size="9.2" fill="#475569">80</text>
+<rect x="1100.66" y="612.80" width="165.34" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="1266.00" y="612.80" width="175.96" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<rect x="1158.55" y="598.13" width="107.45" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="1266.00" y="598.13" width="124.66" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<text x="1062" y="607.7" text-anchor="end" font-size="9.2" fill="#475569">90</text>
+<rect x="1200.28" y="583.47" width="65.72" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="1266.00" y="583.47" width="92.91" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<rect x="1208.25" y="568.80" width="57.75" height="13.07" fill="#1D5B9B" fill-opacity="0.88"/>
+<rect x="1266.00" y="568.80" width="155.42" height="13.07" fill="#C81D25" fill-opacity="0.86"/>
+<text x="1062" y="578.3" text-anchor="end" font-size="9.2" fill="#475569">100+</text>
+<line x1="1068" y1="832.0" x2="1464" y2="832.0" stroke="#475569" stroke-width="1.0" stroke-dasharray="4,3" stroke-opacity="0.72"/>
+<line x1="1068" y1="685.3" x2="1464" y2="685.3" stroke="#475569" stroke-width="1.0" stroke-dasharray="4,3" stroke-opacity="0.72"/>
+<line x1="1068" y1="649.4" x2="1464" y2="649.4" stroke="#7C3AED" stroke-width="2.0" stroke-opacity="0.92"/>
+<text x="1462" y="646.4" text-anchor="end" font-size="9.2" font-weight="700" fill="#6D28D9">中位 77.2岁</text>
+<text x="36" y="936" font-size="11" fill="#64748B">说明：每条横柱代表该 5 岁年龄组单性别占当期总人口的百分比（同一横轴尺度 ±7% 便于跨期对比形状演变）。2100 年顶部 100+ 开放组因预期寿命升至 ~90.5 岁且低龄组极窄而显著抬升。</text>
+</svg>

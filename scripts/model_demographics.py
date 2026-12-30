@@ -386,11 +386,27 @@ def smooth_anchor_value(anchor_map, yr):
     h11 = u**3 - u**2
     return h00 * v0 + h10 * dt * m0 + h01 * v1 + h11 * dt * m1
 
-def simulate_china(scenario):
+PYRAMID_YEARS = [2025, 2040, 2055, 2070, 2085, 2100]
+PYRAMID_LABELS = [f"{a}–{a+4}" for a in range(0, 100, 5)] + ["100+"]
+
+def pack_pyramid_5yr(male, female):
+    """Aggregate 0..100 single-year male/female arrays (millions) into 21 5-year age bins."""
+    m_bins, f_bins = [], []
+    for a in range(0, 100, 5):
+        m_bins.append(round(sum(male[a:a+5]), 3))
+        f_bins.append(round(sum(female[a:a+5]), 3))
+    m_bins.append(round(male[100], 3))
+    f_bins.append(round(female[100], 3))
+    return {"male": m_bins, "female": f_bins}
+
+def simulate_china(scenario, capture_pyramids=False):
     male, female = build_china_2025_pyramid()
     med_2025 = calc_median_age(male, female)
     chn_med_anchors = dict(CHN_MED_AGE_HIST_ANCHORS)
     chn_med_anchors[2025] = med_2025
+    pyramids = {}
+    if capture_pyramids:
+        pyramids[2025] = pack_pyramid_5yr(male, female)
     # Exact binary search for 2025 mort_mult so 2025 deaths == 11.31M (CDR 8.04‰)
     lo_m, hi_m = 0.4, 3.0
     for _ in range(40):
@@ -525,6 +541,10 @@ def simulate_china(scenario):
             "quantum_tfr": round((1.0 - U) * M + B_non, 3),
             "e0": round(calc_e0(mort_mult), 1),
         }
+        if capture_pyramids and y in PYRAMID_YEARS:
+            pyramids[y] = pack_pyramid_5yr(male, female)
+    if capture_pyramids:
+        return results, pyramids
     return results
 
 # ==============================================================================
@@ -603,9 +623,9 @@ TWN_SERIES = project_peer(
 )
 
 def main():
-    chn_base = simulate_china("baseline")
-    chn_high = simulate_china("high")
-    chn_low = simulate_china("low")
+    chn_base, pyr_base = simulate_china("baseline", capture_pyramids=True)
+    chn_high, pyr_high = simulate_china("high", capture_pyramids=True)
+    chn_low, pyr_low = simulate_china("low", capture_pyramids=True)
     chn_un = simulate_china("un_wpp2024")
 
     # Peak populations for normalization (Peak = 100)
@@ -631,6 +651,13 @@ def main():
                 "台湾内政部户政司 2025人口统计 & 国发会 (NDC)《人口推估 2026-2075》(2026年8月发布)",
                 "联合国经济和社会事务部 (UN DESA)《World Population Prospects 2024》",
             ],
+        },
+        "pyramids": {
+            "years": PYRAMID_YEARS,
+            "age_labels": PYRAMID_LABELS,
+            "CHN_baseline": {str(k): v for k, v in pyr_base.items()},
+            "CHN_high": {str(k): v for k, v in pyr_high.items()},
+            "CHN_low": {str(k): v for k, v in pyr_low.items()},
         },
         "series": {
             "CHN_baseline": [chn_base[y] for y in range(1970, 2101)],

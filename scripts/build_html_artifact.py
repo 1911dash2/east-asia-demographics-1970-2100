@@ -508,6 +508,37 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     </div>
   </section>
 
+  <!-- CHART 5: POPULATION PYRAMIDS (2025-2100 EVERY 15 YEARS) -->
+  <section class="section-card">
+    <div class="section-head">
+      <div>
+        <h2>图五：中国人口年龄金字塔演变（2025–2100，每 15 年一帧）</h2>
+        <p>共 6 帧（2025 / 2040 / 2055 / 2070 / 2085 / 2100），支持切换情景与「占比 / 绝对人数」双视图，直观见证“纺锤型 → 倒锥子型”演变。</p>
+      </div>
+      <div class="toolbar">
+        <div class="seg-group" id="pyrScenGroup">
+          <button class="seg-btn active" data-scen="CHN_baseline">主航道 (0.82)</button>
+          <button class="seg-btn" data-scen="CHN_high">政策托底 (1.05)</button>
+          <button class="seg-btn" data-scen="CHN_low">深度压力 (0.65)</button>
+          <button class="seg-btn" data-scen="CHN_custom" style="color:var(--custom);">🟣 结构沙盘</button>
+        </div>
+        <div class="seg-group" id="pyrScaleGroup">
+          <button class="seg-btn active" data-scale="pct">占比 (%)</button>
+          <button class="seg-btn" data-scale="abs">绝对人数 (万人)</button>
+        </div>
+        <button class="dl-btn" onclick="downloadCanvas('chartPyramid', '中国人口金字塔演变_2025_2100.png')">导出 PNG</button>
+      </div>
+    </div>
+
+    <div class="coord-callout">
+      <strong>读图提示：</strong>左侧蓝条为男性、右侧红条为女性，水平灰虚线为 <strong>15 岁 / 65 岁</strong>劳动年龄边界，<strong>紫横线为当期中位数年龄</strong>。切到「占比 (%)」可统一尺度看清底部萎缩与顶部膨胀（倒锥子型）；切到「绝对人数 (万人)」可同时感受总人口规模收缩。
+    </div>
+    <div class="canvas-wrap" style="height: 690px;">
+      <canvas id="chartPyramid"></canvas>
+      <div class="tooltip" id="ttPyramid"></div>
+    </div>
+  </section>
+
   <!-- STRUCTURAL DRIVERS & MILESTONE TABLE -->
   <section class="section-card">
     <div class="section-head">
@@ -644,6 +675,19 @@ function runCustomSimulation(uPct, mTarget, bNonTarget, macShift) {
   const uTarget = uPct / 100.0;
 
   const out = [];
+  const customPyrs = {};
+  const pyrYears = new Set([2025, 2040, 2055, 2070, 2085, 2100]);
+  function pack5yr(mArr, fArr) {
+    const mb = [], fb = [];
+    for (let a = 0; a < 100; a += 5) {
+      let ms = 0, fs = 0;
+      for (let k = 0; k < 5; k++) { ms += mArr[a + k]; fs += fArr[a + k]; }
+      mb.push(ms); fb.push(fs);
+    }
+    mb.push(mArr[100]); fb.push(fArr[100]);
+    return { male: mb, female: fb };
+  }
+  customPyrs['2025'] = pack5yr(male, female);
   for (let y = 1970; y <= 2025; y++) {
     out.push({...BY_YEAR.CHN_baseline[y]});
   }
@@ -735,7 +779,9 @@ function runCustomSimulation(uPct, mTarget, bNonTarget, macShift) {
       tempo_factor: tempo,
       quantum_tfr: (1.0 - U) * M + Bnon
     });
+    if (pyrYears.has(y)) customPyrs[String(y)] = pack5yr(male, female);
   }
+  window.customPyramids = customPyrs;
   return out;
 }
 
@@ -1351,6 +1397,7 @@ function onSandboxChange() {
   drawPop();
   drawFactor();
   drawMedAge();
+  drawPyramid();
 }
 
 function applyPreset(uPct, mVal, bNon, mac) {
@@ -1834,7 +1881,183 @@ document.getElementById('medModeGroup').addEventListener('click', e => {
   drawMedAge();
 });
 
-window.addEventListener('resize', () => { drawCBR(); drawPop(); drawFactor(); drawMedAge(); });
+// ============================================================================
+// Chart 5: Population Pyramids (2025-2100 every 15 years)
+// ============================================================================
+let pyrScen = 'CHN_baseline';
+let pyrScale = 'pct';
+let pyrBoxes = [];
+
+function drawPyramid() {
+  const canvas = document.getElementById('chartPyramid');
+  if (!canvas || !RAW.pyramids) return;
+  const { ctx, w, h } = setupCanvas(canvas);
+  ctx.fillStyle = '#F8FAFC';
+  ctx.fillRect(0, 0, w, h);
+
+  const years = RAW.pyramids.years;
+  const ageLabels = RAW.pyramids.age_labels;
+  const nBins = ageLabels.length;
+  const cols = w < 720 ? 2 : 3;
+  const rows = Math.ceil(years.length / cols);
+  const gap = 14;
+  const cardW = (w - gap * (cols + 1)) / cols;
+  const cardH = (h - gap * (rows + 1)) / rows;
+
+  const isCustom = pyrScen === 'CHN_custom';
+  const dataMap = isCustom ? (window.customPyramids || RAW.pyramids.CHN_baseline) : RAW.pyramids[pyrScen];
+  const statMap = isCustom ? customByYear : BY_YEAR[pyrScen];
+
+  const isPct = pyrScale === 'pct';
+  let maxVal = isPct ? 7.0 : 0;
+  if (!isPct) {
+    for (const yr of years) {
+      const p = dataMap[String(yr)];
+      for (let b = 0; b < nBins; b++) {
+        maxVal = Math.max(maxVal, p.male[b], p.female[b]);
+      }
+    }
+    maxVal = Math.ceil(maxVal / 10) * 10 || 60;
+  }
+
+  pyrBoxes = [];
+  for (let i = 0; i < years.length; i++) {
+    const yr = years[i];
+    const r = Math.floor(i / cols);
+    const c = i % cols;
+    const cx = gap + c * (cardW + gap);
+    const cy = gap + r * (cardH + gap);
+
+    const p = dataMap[String(yr)];
+    let tot = 0;
+    for (let b = 0; b < nBins; b++) tot += p.male[b] + p.female[b];
+    const rec = statMap[yr] || BY_YEAR.CHN_baseline[yr];
+    const med = rec.median_age;
+    const s65 = rec.share_65;
+
+    // Card frame
+    ctx.fillStyle = '#FFFFFF';
+    ctx.strokeStyle = isCustom ? '#DDD6FE' : '#E2E8F0';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.roundRect ? ctx.roundRect(cx, cy, cardW, cardH, 8) : ctx.rect(cx, cy, cardW, cardH);
+    ctx.fill();
+    ctx.stroke();
+
+    // Header
+    ctx.fillStyle = yr === 2025 ? '#C81D25' : (isCustom ? '#6D28D9' : '#0F172A');
+    ctx.font = '800 13.5px PingFang SC, sans-serif';
+    ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+    ctx.fillText(String(yr), cx + 12, cy + 10);
+
+    ctx.fillStyle = '#475569';
+    ctx.font = '600 10.8px PingFang SC, sans-serif';
+    ctx.fillText(`${(tot / 100).toFixed(2)}亿 · 中位${med.toFixed(1)}岁 · 65+占${s65.toFixed(1)}%`, cx + 56, cy + 12);
+
+    const px0 = cx + 40;
+    const pw = cardW - 54;
+    const midX = px0 + pw / 2;
+    const py0 = cy + 36;
+    const ph = cardH - 60;
+    const bandH = ph / nBins;
+
+    // Gridlines
+    const ticks = isPct ? [-6, -3, 0, 3, 6] : [-Math.round(maxVal), -Math.round(maxVal / 2), 0, Math.round(maxVal / 2), Math.round(maxVal)];
+    ctx.font = '500 9.5px PingFang SC, sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+    for (const tk of ticks) {
+      const gx = midX + (tk / maxVal) * (pw / 2);
+      ctx.strokeStyle = tk === 0 ? '#94A3B8' : '#E2E8F0';
+      ctx.lineWidth = tk === 0 ? 1.1 : 0.8;
+      ctx.setLineDash(tk === 0 ? [] : [2, 3]);
+      ctx.beginPath(); ctx.moveTo(gx, py0); ctx.lineTo(gx, py0 + ph); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#64748B';
+      ctx.fillText(isPct ? `${Math.abs(tk)}%` : `${Math.round(Math.abs(tk) * 100)}万`, gx, py0 + ph + 4);
+    }
+
+    // Bars
+    const fCol = isCustom ? '#7C3AED' : '#C81D25';
+    const mCol = isCustom ? '#4F46E5' : '#1D5B9B';
+    for (let b = 0; b < nBins; b++) {
+      const by = py0 + ph - (b + 1) * bandH + 0.6;
+      const bh = Math.max(1.0, bandH - 1.2);
+      const mv = isPct ? (p.male[b] / tot * 100) : p.male[b];
+      const fv = isPct ? (p.female[b] / tot * 100) : p.female[b];
+      const mw = Math.min(pw / 2, (mv / maxVal) * (pw / 2));
+      const fw = Math.min(pw / 2, (fv / maxVal) * (pw / 2));
+      ctx.fillStyle = mCol; ctx.fillRect(midX - mw, by, mw, bh);
+      ctx.fillStyle = fCol; ctx.fillRect(midX, by, fw, bh);
+      if (b % 4 === 0 || b === nBins - 1) {
+        ctx.fillStyle = '#475569';
+        ctx.font = '500 9px PingFang SC, sans-serif';
+        ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+        ctx.fillText(b === nBins - 1 ? '100+' : String(b * 5), px0 - 4, by + bh / 2);
+      }
+    }
+
+    // Age 15 & 65 dashed lines
+    for (const am of [15, 65]) {
+      const ly = py0 + ph - (am / 5.0) * bandH;
+      ctx.strokeStyle = 'rgba(71,85,105,0.68)';
+      ctx.lineWidth = 1; ctx.setLineDash([3, 3]);
+      ctx.beginPath(); ctx.moveTo(px0, ly); ctx.lineTo(px0 + pw, ly); ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
+    // Median age horizontal purple line
+    const my = py0 + ph - (Math.min(100, med) / 5.0) * bandH;
+    ctx.strokeStyle = '#7C3AED'; ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.moveTo(px0, my); ctx.lineTo(px0 + pw, my); ctx.stroke();
+
+    pyrBoxes.push({ yr, p, tot, px0, pw, py0, ph, bandH, nBins });
+  }
+}
+
+function attachPyramidHover() {
+  const canvas = document.getElementById('chartPyramid');
+  const tt = document.getElementById('ttPyramid');
+  if (!canvas) return;
+  canvas.addEventListener('mousemove', e => {
+    const rect = canvas.getBoundingClientRect();
+    const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+    const hit = pyrBoxes.find(b => mx >= b.px0 && mx <= b.px0 + b.pw && my >= b.py0 && my <= b.py0 + b.ph);
+    if (!hit) { tt.style.display = 'none'; return; }
+    const idx = Math.min(hit.nBins - 1, Math.max(0, Math.floor((hit.py0 + hit.ph - my) / hit.bandH)));
+    const lbl = RAW.pyramids.age_labels[idx];
+    const mM = hit.p.male[idx], fM = hit.p.female[idx];
+    tt.innerHTML = `
+      <div class="tt-head"><span>${hit.yr} 年</span><span>${lbl} 岁组</span></div>
+      <div class="tt-row"><span class="tt-lbl"><i class="tt-dot" style="background:#1D5B9B"></i>男性</span><span class="tt-val">${(mM * 100).toFixed(0)} 万 (${(mM / hit.tot * 100).toFixed(2)}%)</span></div>
+      <div class="tt-row"><span class="tt-lbl"><i class="tt-dot" style="background:#C81D25"></i>女性</span><span class="tt-val">${(fM * 100).toFixed(0)} 万 (${(fM / hit.tot * 100).toFixed(2)}%)</span></div>
+      <div class="tt-row" style="margin-top:3px;padding-top:3px;border-top:1px solid #E2E8F0;"><span class="tt-lbl">合计</span><span class="tt-val">${((mM + fM) * 100).toFixed(0)} 万 (${((mM + fM) / hit.tot * 100).toFixed(2)}%)</span></div>
+    `;
+    tt.style.display = 'block';
+    tt.style.left = Math.max(8, (mx + 230 < rect.width ? mx + 14 : mx - 226)) + 'px';
+    tt.style.top = Math.max(10, Math.min(rect.height - tt.offsetHeight - 10, my - 18)) + 'px';
+  });
+  canvas.addEventListener('mouseleave', () => { tt.style.display = 'none'; });
+}
+
+document.getElementById('pyrScenGroup').addEventListener('click', e => {
+  const btn = e.target.closest('.seg-btn');
+  if (!btn) return;
+  document.querySelectorAll('#pyrScenGroup .seg-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  pyrScen = btn.dataset.scen;
+  drawPyramid();
+});
+
+document.getElementById('pyrScaleGroup').addEventListener('click', e => {
+  const btn = e.target.closest('.seg-btn');
+  if (!btn) return;
+  document.querySelectorAll('#pyrScaleGroup .seg-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  pyrScale = btn.dataset.scale;
+  drawPyramid();
+});
+
+window.addEventListener('resize', () => { drawCBR(); drawPop(); drawFactor(); drawMedAge(); drawPyramid(); });
 
 // Init
 populateTable();
@@ -1842,6 +2065,7 @@ attachHover('chartCBR', 'ttCBR', false);
 attachHover('chartPop', 'ttPop', true);
 attachFactorHover();
 attachMedAgeHover();
+attachPyramidHover();
 onSandboxChange();
 </script>
 </body>
