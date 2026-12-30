@@ -657,8 +657,185 @@ def build_chart3():
     return out_p
 
 
+def build_chart4():
+    W, H = 1520, 920
+    el = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="{FONT_STACK}">',
+        f'<rect width="{W}" height="{H}" fill="{C["bg"]}"/>',
+        f'<text x="36" y="40" font-size="22" font-weight="800" fill="{C["text"]}">图四：东亚四地中位数年龄历史轨迹与老龄化深度预估（1970–2100）</text>',
+        f'<text x="36" y="62" font-size="12.8" fill="{C["sub"]}">中国 2025–2100 年中位数年龄由 0–100 岁单岁组人口金字塔精确线性插值计算；日韩台锚定 IPSS (2023) / KOSTAT (2022–2072) / NDC (2026–2075)</text>',
+    ]
+
+    # Top legend strip
+    leg_items = [
+        (C["chn"], "solid", "中国主航道 (TFR→0.82)"),
+        (C["chn_hi"], "dash", "中国政策托底 (TFR→1.05)"),
+        (C["chn_lo"], "dot", "中国深度压力 (TFR→0.65)"),
+        (C["chn_un"], "dash", "联合国 WPP 2024 对照"),
+        (C["jpn"], "solid", "日本 (IPSS 2023)"),
+        (C["kor"], "solid", "韩国 (KOSTAT)"),
+        (C["twn"], "solid", "中国台湾 (NDC 2026)"),
+    ]
+    lx = 36
+    for col, st, txt in leg_items:
+        dsh = ' stroke-dasharray="6,4"' if st == "dash" else (' stroke-dasharray="2,3"' if st == "dot" else "")
+        el.append(f'<line x1="{lx}" y1="86" x2="{lx+22}" y2="86" stroke="{col}" stroke-width="2.6"{dsh}/>')
+        el.append(f'<text x="{lx+27}" y="90" font-size="11.0" font-weight="600" fill="{C["text"]}">{esc(txt)}</text>')
+        lx += 206
+
+    # Panel A (Left Full Height): 1970 - 2100 Median Age (15 - 85)
+    pa = Panel(92, 152, 745, 675, 1970, 2100, 15, 85)
+    draw_frame(
+        el, pa,
+        "A. 东亚四地中位数年龄全景对比（1970–2100，统一线性年龄轴）",
+        "实线为 1970–2025 历史与当前基准；虚线及阴影扇区为 2026–2100 推演区间",
+        [(y, str(y)) for y in range(1970, 2101, 15)] + [(2100, "2100")],
+        [(v, f"{v}岁") for v in range(15, 86, 10)],
+        "日历年份（1970–2100，2025 为实测/推演分界线）",
+        "人口中位数年龄（岁）",
+        forecast_x=2025,
+    )
+    el.append(f'<text x="{pa.px(2025) + 8:.1f}" y="{pa.y + 18}" font-size="11" font-weight="700" fill="#475569">2025 基准截止 → 预估区间</text>')
+
+    # Demographic stage reference lines (40, 50, 60)
+    for age_line, lbl_txt, lcol in [
+        (40, "40岁（深度老龄化加速阈）", "#94A3B8"),
+        (50, "50岁（超老龄社会平台，日本2026）", "#64748B"),
+        (60, "60岁（半数人口步入花甲）", "#B91C1C"),
+    ]:
+        yy = pa.py(age_line)
+        el.append(f'<line x1="{pa.x}" y1="{yy:.1f}" x2="{pa.x + pa.w}" y2="{yy:.1f}" stroke="{lcol}" stroke-width="1.0" stroke-dasharray="4,4" stroke-opacity="0.7"/>')
+        el.append(f'<text x="{pa.x + 8:.1f}" y="{yy - 5:.1f}" font-size="9.8" font-weight="600" fill="{lcol}">{esc(lbl_txt)}</text>')
+
+    # China uncertainty band (policy high vs deep low)
+    xp, y_hi_age = series_slice("CHN_low", "median_age", 2025, 2100)    # low fertility -> higher median age
+    _, y_lo_age = series_slice("CHN_high", "median_age", 2025, 2100)    # high fertility -> lower median age
+    el.append(pa.band(xp, y_lo_age, y_hi_age, C["chn"], 0.14))
+
+    # Peer curves
+    for key, col in [("JPN", C["jpn"]), ("KOR", C["kor"]), ("TWN", C["twn"])]:
+        xh, yh = series_slice(key, "median_age", 1970, 2025)
+        xp2, yp2 = series_slice(key, "median_age", 2025, 2100)
+        el.append(pa.polyline(xh, yh, col, 2.2))
+        el.append(pa.polyline(xp2, yp2, col, 2.1, "6,4"))
+
+    # China curves
+    xh, yh = series_slice("CHN_baseline", "median_age", 1970, 2025)
+    xp2, yp_base = series_slice("CHN_baseline", "median_age", 2025, 2100)
+    _, yp_un = series_slice("CHN_un_wpp", "median_age", 2025, 2100)
+    el.append(pa.polyline(xh, yh, C["chn"], 3.1))
+    el.append(pa.polyline(xp2, yp_base, C["chn"], 3.0))
+    el.append(pa.polyline(xp2, y_lo_age, C["chn_hi"], 1.8, "7,4"))
+    el.append(pa.polyline(xp2, y_hi_age, C["chn_lo"], 1.8, "2,3"))
+    el.append(pa.polyline(xp2, yp_un, C["chn_un"], 1.7, "5,4", 0.9))
+
+    # Right-edge labels on Panel A
+    def last_val(key):
+        return S[key][-1]["median_age"]
+    place_right_labels(el, pa, [
+        (last_val("CHN_low"), f"压力 {last_val('CHN_low'):.1f}岁", C["chn_lo"]),
+        (last_val("CHN_baseline"), f"主航道 {last_val('CHN_baseline'):.1f}岁", C["chn"]),
+        (last_val("CHN_high"), f"托底 {last_val('CHN_high'):.1f}岁", C["chn_hi"]),
+        (last_val("CHN_un_wpp"), f"UN {last_val('CHN_un_wpp'):.1f}岁", C["chn_un"]),
+        (last_val("TWN"), f"台湾 {last_val('TWN'):.1f}岁", C["twn"]),
+        (last_val("KOR"), f"韩国 {last_val('KOR'):.1f}岁", C["kor"]),
+        (last_val("JPN"), f"日本 {last_val('JPN'):.1f}岁", C["jpn"]),
+    ], min_gap=15.0)
+
+    # Key callouts on Panel A
+    callout(el, pa, 1970, 29.0, 22, -40, ["1970 日本 29.0岁", "领先中韩台约10年"], C["jpn"])
+    callout(el, pa, 2025, 40.96, -125, -48, ["2025 中国 ~41.0岁", "仍比日本年轻约9岁"], C["chn"])
+    callout(el, pa, 2048, 54.85, -135, -56, ["2048 中国超越日本", "达 ~55岁（加速赶超）"], C["chn"])
+    callout(el, pa, 2060, 60.96, -130, 56, ["2060 中韩同步破60岁", "1962–73婴儿潮达高龄"], C["chn"])
+
+    # Panel B (Top Right): Zoomed 2020 - 2075 (35 - 70)
+    pb = Panel(975, 152, 435, 305, 2020, 2075, 35, 70)
+    draw_frame(
+        el, pb,
+        "B. 2020–2075 核心老龄化窗口放大（35–70岁）",
+        "中国中位数年龄未来 25 年（2025→2050）预计骤升 +15.0 岁",
+        [(y, str(y)) for y in [2020, 2030, 2040, 2050, 2060, 2070, 2075]],
+        [(v, f"{v}岁") for v in range(35, 71, 5)],
+        "",
+        "中位数年龄（岁）",
+        forecast_x=2025,
+    )
+    xp_z, yhi_z = series_slice("CHN_low", "median_age", 2025, 2075)
+    _, ylo_z = series_slice("CHN_high", "median_age", 2025, 2075)
+    el.append(pb.band(xp_z, ylo_z, yhi_z, C["chn"], 0.14))
+    for key, col in [("JPN", C["jpn"]), ("KOR", C["kor"]), ("TWN", C["twn"])]:
+        xh_z, yh_z = series_slice(key, "median_age", 2020, 2025)
+        xp2_z, yp2_z = series_slice(key, "median_age", 2025, 2075)
+        el.append(pb.polyline(xh_z, yh_z, col, 2.0))
+        el.append(pb.polyline(xp2_z, yp2_z, col, 1.9, "6,4"))
+    xh_z, yh_z = series_slice("CHN_baseline", "median_age", 2020, 2025)
+    xp2_z, yp_base_z = series_slice("CHN_baseline", "median_age", 2025, 2075)
+    _, yp_un_z = series_slice("CHN_un_wpp", "median_age", 2025, 2075)
+    el.append(pb.polyline(xh_z, yh_z, C["chn"], 2.9))
+    el.append(pb.polyline(xp2_z, yp_base_z, C["chn"], 2.8))
+    el.append(pb.polyline(xp2_z, ylo_z, C["chn_hi"], 1.7, "7,4"))
+    el.append(pb.polyline(xp2_z, yhi_z, C["chn_lo"], 1.7, "2,3"))
+    el.append(pb.polyline(xp2_z, yp_un_z, C["chn_un"], 1.5, "5,4", 0.85))
+    place_right_labels(el, pb, [
+        (yhi_z[-1], f"压力 {yhi_z[-1]:.1f}", C["chn_lo"]),
+        (yp_base_z[-1], f"主 {yp_base_z[-1]:.1f}", C["chn"]),
+        (ylo_z[-1], f"托 {ylo_z[-1]:.1f}", C["chn_hi"]),
+        (yp_un_z[-1], f"UN {yp_un_z[-1]:.1f}", C["chn_un"]),
+        (S["KOR"][2075 - 1970]["median_age"], f"韩 {S['KOR'][2075 - 1970]['median_age']:.1f}", C["kor"]),
+        (S["JPN"][2075 - 1970]["median_age"], f"日 {S['JPN'][2075 - 1970]['median_age']:.1f}", C["jpn"]),
+    ], min_gap=13.5)
+
+    # Panel C (Bottom Right): Summary KPI Card / Aging Speed Comparison
+    pc_x, pc_y, pc_w, pc_h = 917, 510, 585, 345
+    el.append(f'<rect x="{pc_x}" y="{pc_y}" width="{pc_w}" height="{pc_h}" rx="10" fill="{C["card"]}" stroke="#E2E8F0" stroke-width="1"/>')
+    el.append(f'<text x="{pc_x + 20}" y="{pc_y + 28}" font-size="14.5" font-weight="700" fill="{C["text"]}">C. 中位数年龄关键节点对照表（单位：岁）</text>')
+    el.append(f'<text x="{pc_x + 20}" y="{pc_y + 47}" font-size="11.0" fill="{C["sub"]}">老龄化速度对比：中国 2000→2050 跃升 +27.0 岁（同期日本 +13.5 岁）</text>')
+
+    cols = [pc_x + 24, pc_x + 92, pc_x + 178, pc_x + 266, pc_x + 346, pc_x + 422, pc_x + 498]
+    headers = ["年份", "中国主航道", "中国托底/压力", "UN对照", "日本", "韩国", "台湾"]
+    ty = pc_y + 80
+    el.append(f'<rect x="{pc_x + 16}" y="{ty - 18}" width="{pc_w - 32}" height="28" rx="5" fill="#F1F5F9"/>')
+    for cx_p, htxt in zip(cols, headers):
+        anc = "start" if cx_p == cols[0] else "middle"
+        el.append(f'<text x="{cx_p}" y="{ty}" text-anchor="{anc}" font-size="11.0" font-weight="700" fill="{C["text"]}">{esc(htxt)}</text>')
+
+    tbl_years = [1970, 2000, 2025, 2035, 2040, 2050, 2060, 2075, 2100]
+    for idx, yr in enumerate(tbl_years):
+        ry = ty + 28 + idx * 25
+        if yr == 2025:
+            el.append(f'<rect x="{pc_x + 16}" y="{ry - 16}" width="{pc_w - 32}" height="23" rx="4" fill="#FEF2F2"/>')
+        elif idx % 2 == 1:
+            el.append(f'<rect x="{pc_x + 16}" y="{ry - 16}" width="{pc_w - 32}" height="23" fill="#F8FAFC"/>')
+        i = yr - 1970
+        cb = S["CHN_baseline"][i]["median_age"]
+        ch = S["CHN_high"][i]["median_age"]
+        cl = S["CHN_low"][i]["median_age"]
+        cu = S["CHN_un_wpp"][i]["median_age"]
+        jp = S["JPN"][i]["median_age"]
+        kr = S["KOR"][i]["median_age"]
+        tw = S["TWN"][i]["median_age"]
+        yr_lbl = f"{yr}*" if yr == 2025 else str(yr)
+        rng_lbl = f"{ch:.1f}–{cl:.1f}" if yr > 2025 else "—"
+        vals = [yr_lbl, f"{cb:.1f}", rng_lbl, f"{cu:.1f}", f"{jp:.1f}", f"{kr:.1f}", f"{tw:.1f}"]
+        for j, (cx_p, vtxt) in enumerate(zip(cols, vals)):
+            anc = "start" if j == 0 else "middle"
+            fw = "700" if (j in (0, 1) or yr == 2025) else "500"
+            fc = C["chn"] if (j == 1 and yr >= 2025) else C["text"]
+            el.append(f'<text x="{cx_p}" y="{ry}" text-anchor="{anc}" font-size="11.0" font-weight="{fw}" fill="{fc}">{esc(vtxt)}</text>')
+
+    el.append(f'<text x="{pc_x + 20}" y="{pc_y + pc_h - 14}" font-size="9.8" fill="{C["muted"]}">*2025 为当前基准年。2100 年极端高值源自持续 TFR≈0.82 与预期寿命升至 ~90.5 岁的结构叠加。</text>')
+    el.append(f'<text x="36" y="896" font-size="11" fill="{C["muted"]}">方法说明：中位数年龄指将总人口按年龄从小到大排序时处于正中间（累积 50%）的年龄值。日本/韩国/台湾远期趋稳源于其官方预测假定远期 TFR 分别收敛于 ~1.30 / ~1.08 / ~0.85。</text>')
+    el.append("</svg>")
+
+    out_p = os.path.join(OUT_DIR, "chart4_median_age_1970_2100.svg")
+    with open(out_p, "w", encoding="utf-8") as f:
+        f.write("\n".join(el))
+    return out_p
+
+
 if __name__ == "__main__":
     p1 = build_chart1()
     p2 = build_chart2()
     p3 = build_chart3()
-    print("Generated SVGs:", p1, p2, p3)
+    p4 = build_chart4()
+    print("Generated SVGs:", p1, p2, p3, p4)

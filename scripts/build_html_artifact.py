@@ -483,6 +483,31 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     </div>
   </section>
 
+  <!-- CHART 4: MEDIAN AGE PROJECTION -->
+  <section class="section-card">
+    <div class="section-head">
+      <div>
+        <h2>图四：东亚四地中位数年龄历史轨迹与老龄化深度预估（1970–2100）</h2>
+        <p>中位数年龄（总人口年龄排在 50% 位置）直接反映社会老龄化速度与深度；中国曲线与上方紫色结构沙盘实时联动。</p>
+      </div>
+      <div class="toolbar">
+        <div class="seg-group" id="medModeGroup">
+          <button class="seg-btn active" data-mode="med_full">全景 (1970–2100, 15–85岁)</button>
+          <button class="seg-btn" data-mode="med_zoom">核心窗口放大 (2020–2075, 35–70岁)</button>
+        </div>
+        <button class="dl-btn" onclick="downloadCanvas('chartMedAge', '中位数年龄预估曲线.png')">导出 PNG</button>
+      </div>
+    </div>
+
+    <div class="coord-callout" id="medCoordNote">
+      <strong>读图提示：</strong>2025 年中国中位数年龄约 <strong>41.0 岁</strong>（比日本年轻约 9 岁），但在超低生育与婴儿潮老化叠加下，预计 <strong>2048 年前后追平日本（~55岁）</strong>、<strong>2060 年与韩国同步突破 60 岁</strong>。日韩台远期曲线趋稳是因为其官方模型分别假定远期 TFR 回升至 ~1.30 / ~1.08 / ~0.85；V2 中国主航道保持 TFR≈0.82 且预期寿命升至 ~90.5 岁，因此 2075–2100 年继续上行。
+    </div>
+    <div class="canvas-wrap" style="height: 390px;">
+      <canvas id="chartMedAge"></canvas>
+      <div class="tooltip" id="ttMedAge"></div>
+    </div>
+  </section>
+
   <!-- STRUCTURAL DRIVERS & MILESTONE TABLE -->
   <section class="section-card">
     <div class="section-head">
@@ -680,6 +705,16 @@ function runCustomSimulation(uPct, mTarget, bNonTarget, macShift) {
       curPop += newMale[a] + newFemale[a];
       if (a >= 65) pop65 += newMale[a] + newFemale[a];
     }
+    const halfPop = 0.5 * curPop;
+    let cumPop = 0, medAge = 100.0;
+    for (let a = 0; a <= 100; a++) {
+      const cnt = newMale[a] + newFemale[a];
+      if (cumPop + cnt >= halfPop && cnt > 0) {
+        medAge = a + (halfPop - cumPop) / cnt;
+        break;
+      }
+      cumPop += cnt;
+    }
     male = newMale;
     female = newFemale;
     const midPop = 0.5 * (prevPop + curPop);
@@ -692,6 +727,7 @@ function runCustomSimulation(uPct, mTarget, bNonTarget, macShift) {
       births_m: births,
       deaths_m: deaths,
       share_65: (pop65 / curPop) * 100.0,
+      median_age: medAge,
       never_married_pct: U * 100.0,
       marital_fert: M,
       non_marital: Bnon,
@@ -1314,6 +1350,7 @@ function onSandboxChange() {
   drawCBR();
   drawPop();
   drawFactor();
+  drawMedAge();
 }
 
 function applyPreset(uPct, mVal, bNon, mac) {
@@ -1575,13 +1612,236 @@ document.getElementById('facModeGroup').addEventListener('click', e => {
   drawFactor();
 });
 
-window.addEventListener('resize', () => { drawCBR(); drawPop(); drawFactor(); });
+// ============================================================================
+// Chart 4: Median Age Projection (1970-2100)
+// ============================================================================
+let medMode = 'med_full';
+let medState = null;
+
+function drawMedAge(hoverYear = null) {
+  const canvas = document.getElementById('chartMedAge');
+  if (!canvas) return;
+  const { ctx, w, h } = setupCanvas(canvas);
+  const pad = { l: 64, r: 140, t: 28, b: 44 };
+  const pw = w - pad.l - pad.r;
+  const ph = h - pad.t - pad.b;
+
+  const isZoom = medMode === 'med_zoom';
+  const x0 = isZoom ? 2020 : 1970;
+  const x1 = isZoom ? 2075 : 2100;
+  const y0 = isZoom ? 35 : 15;
+  const y1 = isZoom ? 70 : 85;
+  const yStep = isZoom ? 5 : 10;
+  const xStep = isZoom ? 10 : 15;
+
+  const px = y => pad.l + (y - x0) / (x1 - x0) * pw;
+  const py = v => pad.t + ph - (v - y0) / (y1 - y0) * ph;
+
+  ctx.fillStyle = '#FFFFFF';
+  ctx.fillRect(0, 0, w, h);
+
+  // Shaded forecast zone
+  if (x0 < 2025 && x1 > 2025) {
+    const fx = px(2025);
+    ctx.fillStyle = 'rgba(241, 245, 249, 0.78)';
+    ctx.fillRect(fx, pad.t, pad.l + pw - fx, ph);
+    ctx.strokeStyle = '#64748B';
+    ctx.lineWidth = 1.2;
+    ctx.setLineDash([5, 4]);
+    ctx.beginPath(); ctx.moveTo(fx, pad.t); ctx.lineTo(fx, pad.t + ph); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = '#475569';
+    ctx.font = '700 11px PingFang SC, sans-serif';
+    ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+    ctx.fillText('2025 基准 → 推演区间', fx + 6, pad.t + 6);
+  }
+
+  // Horizontal grid + Y labels
+  ctx.font = '500 11px PingFang SC, sans-serif';
+  ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+  for (let v = y0; v <= y1; v += yStep) {
+    const yy = py(v);
+    ctx.strokeStyle = '#E2E8F0'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(pad.l, yy); ctx.lineTo(pad.l + pw, yy); ctx.stroke();
+    ctx.fillStyle = '#475569';
+    ctx.fillText(`${v}岁`, pad.l - 8, yy);
+  }
+
+  // Vertical grid + X labels
+  ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+  for (let y = x0; y <= x1; y += xStep) {
+    const xx = px(y);
+    ctx.strokeStyle = '#E2E8F0'; ctx.lineWidth = 0.8; ctx.setLineDash([2, 3]);
+    ctx.beginPath(); ctx.moveTo(xx, pad.t); ctx.lineTo(xx, pad.t + ph); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = '#475569';
+    ctx.fillText(String(y), xx, pad.t + ph + 8);
+  }
+  if ((x1 - x0) % xStep !== 0) {
+    ctx.fillText(String(x1), px(x1), pad.t + ph + 8);
+  }
+
+  // Reference thresholds (40, 50, 60)
+  for (const [val, txt, col] of [[40, '40岁', '#94A3B8'], [50, '50岁 (超老龄平台)', '#64748B'], [60, '60岁 (半数花甲)', '#B91C1C']]) {
+    if (val > y0 && val < y1) {
+      const yy = py(val);
+      ctx.strokeStyle = col; ctx.lineWidth = 1; ctx.setLineDash([4, 4]);
+      ctx.beginPath(); ctx.moveTo(pad.l, yy); ctx.lineTo(pad.l + pw, yy); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = col; ctx.font = '600 10px PingFang SC, sans-serif';
+      ctx.textAlign = 'left'; ctx.textBaseline = 'bottom';
+      ctx.fillText(txt, pad.l + 6, yy - 3);
+    }
+  }
+
+  // Uncertainty fan (China low fertility = higher median age, high fertility = lower median age)
+  const fxStart = Math.max(x0, 2025);
+  ctx.fillStyle = 'rgba(200, 29, 37, 0.13)';
+  ctx.beginPath();
+  for (let y = fxStart; y <= x1; y++) {
+    const yy = py(Math.min(y1, Math.max(y0, BY_YEAR.CHN_low[y].median_age)));
+    if (y === fxStart) ctx.moveTo(px(y), yy); else ctx.lineTo(px(y), yy);
+  }
+  for (let y = x1; y >= fxStart; y--) {
+    ctx.lineTo(px(y), py(Math.min(y1, Math.max(y0, BY_YEAR.CHN_high[y].median_age))));
+  }
+  ctx.closePath();
+  ctx.fill();
+
+  const showCustom = document.getElementById('toggleCustom').checked && customByYear[x1];
+  const mSeries = [
+    { key: 'JPN', label: '日本', map: BY_YEAR.JPN, color: '#1D5B9B', w: 2.1, peer: true },
+    { key: 'KOR', label: '韩国', map: BY_YEAR.KOR, color: '#008B74', w: 2.1, peer: true },
+    { key: 'TWN', label: '台湾', map: BY_YEAR.TWN, color: '#D97706', w: 2.1, peer: true },
+    { key: 'CHN_un_wpp', label: 'UN对照', map: BY_YEAR.CHN_un_wpp, color: '#8B6B3E', w: 1.6, dash: [5, 4] },
+    { key: 'CHN_high', label: '政策托底', map: BY_YEAR.CHN_high, color: '#E06D53', w: 1.8, dash: [6, 4] },
+    { key: 'CHN_low', label: '深度压力', map: BY_YEAR.CHN_low, color: '#7A1C24', w: 1.8, dash: [2.5, 3.5] },
+    { key: 'CHN_baseline', label: '中国主航道', map: BY_YEAR.CHN_baseline, color: '#C81D25', w: 3.0 },
+  ];
+  if (showCustom) {
+    mSeries.push({ key: 'CHN_custom', label: '结构沙盘', map: customByYear, color: '#7C3AED', w: 2.6 });
+  }
+
+  const labels = [];
+  for (const s of mSeries) {
+    if (s.key !== 'CHN_custom' && !VIS[s.key]) continue;
+    ctx.strokeStyle = s.color; ctx.lineWidth = s.w;
+    if (s.peer) {
+      // Historical solid
+      ctx.setLineDash([]);
+      ctx.beginPath();
+      let started = false;
+      for (let y = x0; y <= Math.min(2025, x1); y++) {
+        const yy = py(Math.min(y1, Math.max(y0, s.map[y].median_age)));
+        if (!started) { ctx.moveTo(px(y), yy); started = true; } else ctx.lineTo(px(y), yy);
+      }
+      ctx.stroke();
+      // Projected dashed
+      if (x1 > 2025) {
+        ctx.setLineDash([6, 4]);
+        ctx.beginPath();
+        for (let y = Math.max(2025, x0); y <= x1; y++) {
+          const yy = py(Math.min(y1, Math.max(y0, s.map[y].median_age)));
+          if (y === Math.max(2025, x0)) ctx.moveTo(px(y), yy); else ctx.lineTo(px(y), yy);
+        }
+        ctx.stroke();
+      }
+    } else {
+      ctx.setLineDash(s.dash || []);
+      ctx.beginPath();
+      for (let y = x0; y <= x1; y++) {
+        const yy = py(Math.min(y1, Math.max(y0, s.map[y].median_age)));
+        if (y === x0) ctx.moveTo(px(y), yy); else ctx.lineTo(px(y), yy);
+      }
+      ctx.stroke();
+    }
+    const endV = s.map[x1].median_age;
+    labels.push({ yPx: py(Math.min(y1, Math.max(y0, endV))), color: s.color, text: `${s.label} ${endV.toFixed(1)}岁` });
+  }
+
+  // Right-margin anti-collision labels
+  ctx.setLineDash([]);
+  labels.sort((a, b) => a.yPx - b.yPx);
+  for (let i = 1; i < labels.length; i++) {
+    if (labels[i].yPx - labels[i - 1].yPx < 14) labels[i].yPx = labels[i - 1].yPx + 14;
+  }
+  ctx.font = '700 11px PingFang SC, sans-serif';
+  ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  for (const lb of labels) {
+    ctx.fillStyle = lb.color;
+    ctx.fillText(lb.text, pad.l + pw + 8, Math.min(pad.t + ph, Math.max(pad.t, lb.yPx)));
+  }
+
+  // Axes
+  ctx.strokeStyle = '#94A3B8'; ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.moveTo(pad.l, pad.t); ctx.lineTo(pad.l, pad.t + ph); ctx.lineTo(pad.l + pw, pad.t + ph); ctx.stroke();
+
+  if (hoverYear !== null && hoverYear >= x0 && hoverYear <= x1) {
+    const hx = px(hoverYear);
+    ctx.strokeStyle = '#0F172A'; ctx.lineWidth = 1; ctx.setLineDash([3, 3]);
+    ctx.beginPath(); ctx.moveTo(hx, pad.t); ctx.lineTo(hx, pad.t + ph); ctx.stroke();
+    ctx.setLineDash([]);
+  }
+  medState = { pad, pw, ph, x0, x1 };
+}
+
+function attachMedAgeHover() {
+  const canvas = document.getElementById('chartMedAge');
+  const tt = document.getElementById('ttMedAge');
+  if (!canvas) return;
+  canvas.addEventListener('mousemove', e => {
+    const rect = canvas.getBoundingClientRect();
+    const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+    if (!medState || mx < medState.pad.l || mx > medState.pad.l + medState.pw || my < medState.pad.t || my > medState.pad.t + medState.ph) {
+      tt.style.display = 'none';
+      drawMedAge(null);
+      return;
+    }
+    const yr = Math.round(medState.x0 + (mx - medState.pad.l) / medState.pw * (medState.x1 - medState.x0));
+    drawMedAge(yr);
+    const showCustom = document.getElementById('toggleCustom').checked && customByYear[yr];
+    let rows = `
+      <div class="tt-row"><span class="tt-lbl"><i class="tt-dot" style="background:#7A1C24"></i>深度压力</span><span class="tt-val">${BY_YEAR.CHN_low[yr].median_age.toFixed(1)} 岁</span></div>
+      <div class="tt-row"><span class="tt-lbl"><i class="tt-dot" style="background:#C81D25"></i>中国主航道</span><span class="tt-val">${BY_YEAR.CHN_baseline[yr].median_age.toFixed(1)} 岁</span></div>
+      <div class="tt-row"><span class="tt-lbl"><i class="tt-dot" style="background:#E06D53"></i>政策托底</span><span class="tt-val">${BY_YEAR.CHN_high[yr].median_age.toFixed(1)} 岁</span></div>
+      <div class="tt-row"><span class="tt-lbl"><i class="tt-dot" style="background:#8B6B3E"></i>UN WPP 2024</span><span class="tt-val">${BY_YEAR.CHN_un_wpp[yr].median_age.toFixed(1)} 岁</span></div>
+    `;
+    if (showCustom) {
+      rows += `<div class="tt-row"><span class="tt-lbl"><i class="tt-dot" style="background:#7C3AED"></i>结构沙盘</span><span class="tt-val">${customByYear[yr].median_age.toFixed(1)} 岁</span></div>`;
+    }
+    rows += `
+      <div class="tt-row" style="margin-top:4px;padding-top:4px;border-top:1px solid #E2E8F0;"><span class="tt-lbl"><i class="tt-dot" style="background:#1D5B9B"></i>日本</span><span class="tt-val">${BY_YEAR.JPN[yr].median_age.toFixed(1)} 岁</span></div>
+      <div class="tt-row"><span class="tt-lbl"><i class="tt-dot" style="background:#008B74"></i>韩国</span><span class="tt-val">${BY_YEAR.KOR[yr].median_age.toFixed(1)} 岁</span></div>
+      <div class="tt-row"><span class="tt-lbl"><i class="tt-dot" style="background:#D97706"></i>中国台湾</span><span class="tt-val">${BY_YEAR.TWN[yr].median_age.toFixed(1)} 岁</span></div>
+    `;
+    tt.innerHTML = `<div class="tt-head"><span>${yr} 年</span><span>中位数年龄</span></div>${rows}`;
+    tt.style.display = 'block';
+    tt.style.left = Math.max(8, (mx + 250 < rect.width ? mx + 16 : mx - 246)) + 'px';
+    tt.style.top = Math.max(12, Math.min(rect.height - tt.offsetHeight - 12, my - 20)) + 'px';
+  });
+  canvas.addEventListener('mouseleave', () => {
+    tt.style.display = 'none';
+    drawMedAge(null);
+  });
+}
+
+document.getElementById('medModeGroup').addEventListener('click', e => {
+  const btn = e.target.closest('.seg-btn');
+  if (!btn) return;
+  document.querySelectorAll('#medModeGroup .seg-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  medMode = btn.dataset.mode;
+  drawMedAge();
+});
+
+window.addEventListener('resize', () => { drawCBR(); drawPop(); drawFactor(); drawMedAge(); });
 
 // Init
 populateTable();
 attachHover('chartCBR', 'ttCBR', false);
 attachHover('chartPop', 'ttPop', true);
 attachFactorHover();
+attachMedAgeHover();
 onSandboxChange();
 </script>
 </body>

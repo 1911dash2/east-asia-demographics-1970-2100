@@ -214,6 +214,18 @@ def calc_e0(mort_mult):
         e0_list.append(ex)
     return 0.512 * e0_list[0] + 0.488 * e0_list[1]
 
+def calc_median_age(male, female):
+    """Exact linearly-interpolated median age from 0..100 single-year age-sex pyramid."""
+    total = sum(male[a] + female[a] for a in range(101))
+    half = 0.5 * total
+    cum = 0.0
+    for a in range(101):
+        cnt = male[a] + female[a]
+        if cum + cnt >= half and cnt > 0:
+            return a + (half - cum) / cnt
+        cum += cnt
+    return 100.0
+
 def build_china_2025_pyramid():
     male = [0.0] * 101
     female = [0.0] * 101
@@ -345,8 +357,40 @@ def structural_tfr(y, spec):
     tfr_period = max(0.45, quantum * tempo + pulse_2026)
     return tfr_period, U, M, B_non, mac, tempo
 
+# Historical median age anchors (UN WPP 2024 / NBS census calibrated, 1970-2024)
+CHN_MED_AGE_HIST_ANCHORS = {
+    1970: 18.8, 1975: 19.6, 1980: 21.1, 1982: 22.0, 1985: 22.8,
+    1990: 23.9, 1995: 26.2, 2000: 28.9, 2005: 31.6, 2010: 34.2,
+    2015: 36.1, 2020: 37.9, 2022: 38.7, 2024: 39.6,
+}
+
+def smooth_anchor_value(anchor_map, yr):
+    ks = sorted(anchor_map.keys())
+    if yr in anchor_map:
+        return anchor_map[yr]
+    if yr < ks[0]:
+        return anchor_map[ks[0]]
+    if yr > ks[-1]:
+        return anchor_map[ks[-1]]
+    y0 = max(k for k in ks if k < yr)
+    y1 = min(k for k in ks if k > yr)
+    u = (yr - y0) / (y1 - y0)
+    idx0 = ks.index(y0)
+    v0, v1 = anchor_map[y0], anchor_map[y1]
+    m0 = (v1 - anchor_map[ks[idx0 - 1]]) / (y1 - ks[idx0 - 1]) if idx0 > 0 else (v1 - v0) / (y1 - y0)
+    m1 = (anchor_map[ks[idx0 + 2]] - v0) / (ks[idx0 + 2] - y0) if idx0 + 2 < len(ks) else (v1 - v0) / (y1 - y0)
+    dt = y1 - y0
+    h00 = 2 * u**3 - 3 * u**2 + 1
+    h10 = u**3 - 2 * u**2 + u
+    h01 = -2 * u**3 + 3 * u**2
+    h11 = u**3 - u**2
+    return h00 * v0 + h10 * dt * m0 + h01 * v1 + h11 * dt * m1
+
 def simulate_china(scenario):
     male, female = build_china_2025_pyramid()
+    med_2025 = calc_median_age(male, female)
+    chn_med_anchors = dict(CHN_MED_AGE_HIST_ANCHORS)
+    chn_med_anchors[2025] = med_2025
     # Exact binary search for 2025 mort_mult so 2025 deaths == 11.31M (CDR 8.04‰)
     lo_m, hi_m = 0.4, 3.0
     for _ in range(40):
@@ -376,6 +420,7 @@ def simulate_china(scenario):
             "births_m": round(pop * cbr / 1000.0, 2) if y < 2021 else {2021: 10.62, 2022: 9.56, 2023: 9.02, 2024: 9.54, 2025: 7.92}[y],
             "deaths_m": round(11.31 if y == 2025 else (10.93 if y == 2024 else pop * cdr_val / 1000.0), 2),
             "share_65": round(15.9 if y == 2025 else (15.4 if y == 2024 else (13.5 if y == 2020 else 8.9)), 2),
+            "median_age": round(smooth_anchor_value(chn_med_anchors, y), 2),
             "women_20_34_m": round(sum(female[a] for a in range(20, 35)), 2) if y == 2025 else None,
             "never_married_pct": 18.0 if y == 2025 else None,
             "marital_fert": 1.28 if y == 2025 else None,
@@ -470,6 +515,7 @@ def simulate_china(scenario):
             "births_m": round(births, 2),
             "deaths_m": round(deaths, 2),
             "share_65": round(pop65 / cur_pop * 100.0, 2),
+            "median_age": round(calc_median_age(male, female), 2),
             "women_20_34_m": round(w20_34, 2),
             "never_married_pct": round(U * 100.0, 1),
             "marital_fert": round(M, 2),
@@ -487,7 +533,7 @@ def simulate_china(scenario):
 #    and NDC Aug 2026 rev 2026-2075 (TWN), with cohort-consistent CBR & TFR.
 # ==============================================================================
 
-def project_peer(hist_dict, pop_anchors, tfr_anchors, cbr_anchors):
+def project_peer(hist_dict, pop_anchors, tfr_anchors, cbr_anchors, med_age_anchors):
     out = {}
     for y in range(1970, 2026):
         p, cbr, tfr = hist_dict[y]
@@ -497,38 +543,21 @@ def project_peer(hist_dict, pop_anchors, tfr_anchors, cbr_anchors):
             "cbr": round(cbr, 2),
             "tfr": round(tfr, 3),
             "births_m": round(p * cbr / 1000.0, 3),
+            "median_age": round(smooth_anchor_value(med_age_anchors, y), 2),
         }
     # Smooth monotone/cubic-like interpolation across official benchmark years
-    def smooth_interp(anchor_map, yr):
-        ks = sorted(anchor_map.keys())
-        if yr in anchor_map:
-            return anchor_map[yr]
-        y0 = max(k for k in ks if k < yr)
-        y1 = min(k for k in ks if k > yr)
-        u = (yr - y0) / (y1 - y0)
-        # Smoothstep blend (gentle derivative continuity at official benchmark knots)
-        # Use linear + small hermite smoothing
-        idx0 = ks.index(y0)
-        v0, v1 = anchor_map[y0], anchor_map[y1]
-        m0 = (v1 - anchor_map[ks[idx0 - 1]]) / (y1 - ks[idx0 - 1]) if idx0 > 0 else (v1 - v0) / (y1 - y0)
-        m1 = (anchor_map[ks[idx0 + 2]] - v0) / (ks[idx0 + 2] - y0) if idx0 + 2 < len(ks) else (v1 - v0) / (y1 - y0)
-        dt = y1 - y0
-        h00 = 2 * u**3 - 3 * u**2 + 1
-        h10 = u**3 - 2 * u**2 + u
-        h01 = -2 * u**3 + 3 * u**2
-        h11 = u**3 - u**2
-        return h00 * v0 + h10 * dt * m0 + h01 * v1 + h11 * dt * m1
-
     for y in range(2026, 2101):
-        p = smooth_interp(pop_anchors, y)
-        tfr = smooth_interp(tfr_anchors, y)
-        cbr = smooth_interp(cbr_anchors, y)
+        p = smooth_anchor_value(pop_anchors, y)
+        tfr = smooth_anchor_value(tfr_anchors, y)
+        cbr = smooth_anchor_value(cbr_anchors, y)
+        med = smooth_anchor_value(med_age_anchors, y)
         out[y] = {
             "year": y,
             "pop_m": round(p, 3),
             "cbr": round(cbr, 2),
             "tfr": round(tfr, 3),
             "births_m": round(p * cbr / 1000.0, 3),
+            "median_age": round(med, 2),
         }
     return out
 
@@ -538,6 +567,11 @@ JPN_SERIES = project_peer(
     pop_anchors={2025: 123.37, 2030: 120.12, 2040: 112.84, 2050: 104.69, 2060: 96.15, 2070: 87.00, 2085: 74.80, 2100: 65.20},
     tfr_anchors={2025: 1.14, 2030: 1.16, 2040: 1.21, 2050: 1.25, 2070: 1.28, 2100: 1.30},
     cbr_anchors={2025: 5.50, 2030: 5.35, 2040: 5.25, 2050: 5.15, 2060: 5.10, 2070: 5.15, 2085: 5.30, 2100: 5.45},
+    med_age_anchors={
+        1970: 29.0, 1980: 32.5, 1990: 37.3, 2000: 41.3, 2010: 44.7, 2020: 48.4,
+        2025: 49.8, 2030: 51.6, 2040: 53.7, 2050: 54.8, 2060: 55.3, 2070: 55.0,
+        2085: 54.5, 2100: 54.0,
+    },
 )
 
 # South Korea: KOSTAT 2022-2072 medium projection adjusted for 2025 rebound (TFR 0.80 -> gradually 0.98)
@@ -547,6 +581,11 @@ KOR_SERIES = project_peer(
     pop_anchors={2025: 51.68, 2030: 51.31, 2040: 50.06, 2050: 47.11, 2060: 42.30, 2072: 36.22, 2085: 29.40, 2100: 22.80},
     tfr_anchors={2025: 0.80, 2030: 0.83, 2040: 0.92, 2050: 0.98, 2072: 1.04, 2100: 1.08},
     cbr_anchors={2025: 4.90, 2030: 4.75, 2040: 4.45, 2050: 3.95, 2060: 3.70, 2072: 3.65, 2085: 3.75, 2100: 3.90},
+    med_age_anchors={
+        1970: 18.5, 1980: 21.8, 1990: 27.0, 2000: 31.8, 2010: 37.9, 2020: 43.7,
+        2025: 46.6, 2030: 49.7, 2040: 54.7, 2050: 58.5, 2060: 60.9, 2072: 62.1,
+        2085: 61.8, 2100: 60.5,
+    },
 )
 
 # Taiwan: NDC Aug 2026 official projection (2026-2075: 2026=23.19M, 2035=21.97M, 2045=19.98M, 2055=17.51M, 2065=14.85M, 2075=12.15M)
@@ -556,6 +595,11 @@ TWN_SERIES = project_peer(
     pop_anchors={2025: 23.30, 2026: 23.19, 2035: 21.97, 2045: 19.98, 2055: 17.51, 2065: 14.85, 2075: 12.15, 2090: 8.95, 2100: 7.35},
     tfr_anchors={2025: 0.70, 2026: 0.66, 2030: 0.71, 2040: 0.76, 2055: 0.79, 2075: 0.80, 2100: 0.85},
     cbr_anchors={2025: 4.62, 2026: 4.05, 2030: 4.00, 2040: 3.65, 2050: 3.25, 2060: 2.95, 2075: 2.80, 2090: 2.85, 2100: 2.95},
+    med_age_anchors={
+        1970: 18.9, 1980: 23.4, 1990: 27.4, 2000: 32.1, 2010: 37.5, 2020: 42.7,
+        2025: 45.6, 2030: 48.6, 2040: 53.9, 2050: 57.6, 2060: 60.2, 2075: 62.0,
+        2090: 62.4, 2100: 62.0,
+    },
 )
 
 def main():
@@ -609,13 +653,13 @@ def main():
         w.writerow([
             "year",
             "CHN_base_pop_M", "CHN_base_cbr", "CHN_base_tfr", "CHN_base_births_M", "CHN_base_deaths_M",
-            "CHN_base_never_married_pct", "CHN_base_marital_fert", "CHN_base_mac", "CHN_base_65pct", "CHN_women20_34_M",
-            "CHN_policy_pop_M", "CHN_policy_cbr", "CHN_policy_tfr", "CHN_policy_births_M",
-            "CHN_low_pop_M", "CHN_low_cbr", "CHN_low_tfr", "CHN_low_births_M",
-            "CHN_un_pop_M", "CHN_un_cbr",
-            "JPN_pop_M", "JPN_cbr", "JPN_tfr",
-            "KOR_pop_M", "KOR_cbr", "KOR_tfr",
-            "TWN_pop_M", "TWN_cbr", "TWN_tfr",
+            "CHN_base_never_married_pct", "CHN_base_marital_fert", "CHN_base_mac", "CHN_base_65pct", "CHN_base_median_age", "CHN_women20_34_M",
+            "CHN_policy_pop_M", "CHN_policy_cbr", "CHN_policy_tfr", "CHN_policy_births_M", "CHN_policy_median_age",
+            "CHN_low_pop_M", "CHN_low_cbr", "CHN_low_tfr", "CHN_low_births_M", "CHN_low_median_age",
+            "CHN_un_pop_M", "CHN_un_cbr", "CHN_un_median_age",
+            "JPN_pop_M", "JPN_cbr", "JPN_tfr", "JPN_median_age",
+            "KOR_pop_M", "KOR_cbr", "KOR_tfr", "KOR_median_age",
+            "TWN_pop_M", "TWN_cbr", "TWN_tfr", "TWN_median_age",
         ])
         for y in range(1970, 2101):
             b, hi, lo, un = chn_base[y], chn_high[y], chn_low[y], chn_un[y]
@@ -623,13 +667,13 @@ def main():
             w.writerow([
                 y,
                 b["pop_m"], b["cbr"], b["tfr"], b["births_m"], b.get("deaths_m", ""),
-                b.get("never_married_pct", ""), b.get("marital_fert", ""), b.get("mac", ""), b.get("share_65", ""), b.get("women_20_34_m", ""),
-                hi["pop_m"], hi["cbr"], hi["tfr"], hi["births_m"],
-                lo["pop_m"], lo["cbr"], lo["tfr"], lo["births_m"],
-                un["pop_m"], un["cbr"],
-                jp["pop_m"], jp["cbr"], jp["tfr"],
-                kr["pop_m"], kr["cbr"], kr["tfr"],
-                tw["pop_m"], tw["cbr"], tw["tfr"],
+                b.get("never_married_pct", ""), b.get("marital_fert", ""), b.get("mac", ""), b.get("share_65", ""), b.get("median_age", ""), b.get("women_20_34_m", ""),
+                hi["pop_m"], hi["cbr"], hi["tfr"], hi["births_m"], hi.get("median_age", ""),
+                lo["pop_m"], lo["cbr"], lo["tfr"], lo["births_m"], lo.get("median_age", ""),
+                un["pop_m"], un["cbr"], un.get("median_age", ""),
+                jp["pop_m"], jp["cbr"], jp["tfr"], jp.get("median_age", ""),
+                kr["pop_m"], kr["cbr"], kr["tfr"], kr.get("median_age", ""),
+                tw["pop_m"], tw["cbr"], tw["tfr"], tw.get("median_age", ""),
             ])
 
     print("=== V2 STRUCTURAL BOTTOM-UP BENCHMARK CHECK ===")
@@ -638,10 +682,13 @@ def main():
         u_str = f"{b.get('never_married_pct') or '-':>4}"
         m_str = f"{b.get('marital_fert') or '-':>4}"
         print(
-            f"{y}: Base Pop={b['pop_m']:7.2f}M (CBR={b['cbr']:4.2f}‰, B={b['births_m']:4.2f}M, TFR={b['tfr']:.3f}, U={u_str}%, M={m_str}) | "
-            f"Policy={hi['pop_m']:7.2f}M (B={hi['births_m']:4.2f}M, TFR={hi['tfr']:.2f}) | "
-            f"Low={lo['pop_m']:7.2f}M (B={lo['births_m']:4.2f}M, TFR={lo['tfr']:.2f}) | UN={un['pop_m']:7.2f}M"
+            f"{y}: Base Pop={b['pop_m']:7.2f}M (CBR={b['cbr']:4.2f}‰, B={b['births_m']:4.2f}M, TFR={b['tfr']:.3f}, MedAge={b['median_age']:5.2f}, U={u_str}%, M={m_str}) | "
+            f"Policy={hi['pop_m']:7.2f}M (MedAge={hi['median_age']:5.2f}) | "
+            f"Low={lo['pop_m']:7.2f}M (MedAge={lo['median_age']:5.2f}) | UN={un['pop_m']:7.2f}M (MedAge={un['median_age']:5.2f})"
         )
+    print("=== PEER MEDIAN AGE CHECK ===")
+    for y in [1970, 1990, 2010, 2025, 2035, 2050, 2060, 2075, 2100]:
+        print(f"{y}: CHN={chn_base[y]['median_age']:5.2f} | JPN={JPN_SERIES[y]['median_age']:5.2f} | KOR={KOR_SERIES[y]['median_age']:5.2f} | TWN={TWN_SERIES[y]['median_age']:5.2f}")
     for label, dmap in [("Baseline", chn_base), ("Policy", chn_high), ("Low", chn_low)]:
         yr_1b = next((y for y in range(2026, 2101) if dmap[y]["pop_m"] < 1000.0), None)
         print(f"Sub-1B crossing ({label}): {yr_1b}")

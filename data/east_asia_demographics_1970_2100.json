@@ -76,6 +76,7 @@
         "births_m": 27.36,
         "deaths_m": 5.61,
         "share_65": 8.9,
+        "median_age": 18.8,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -94,6 +95,7 @@
         "births_m": 25.78,
         "deaths_m": 5.79,
         "share_65": 8.9,
+        "median_age": 18.95,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -112,6 +114,7 @@
         "births_m": 25.66,
         "deaths_m": 5.96,
         "share_65": 8.9,
+        "median_age": 19.09,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -130,6 +133,7 @@
         "births_m": 24.63,
         "deaths_m": 6.12,
         "share_65": 8.9,
+        "median_age": 19.23,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -148,6 +152,7 @@
         "births_m": 22.35,
         "deaths_m": 6.28,
         "share_65": 8.9,
+        "median_age": 19.4,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -166,6 +171,7 @@
         "births_m": 21.09,
         "deaths_m": 6.41,
         "share_65": 8.9,
+        "median_age": 19.6,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -184,6 +190,7 @@
         "births_m": 18.53,
         "deaths_m": 6.54,
         "share_65": 8.9,
+        "median_age": 19.85,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -202,6 +209,7 @@
         "births_m": 17.86,
         "deaths_m": 6.66,
         "share_65": 8.9,
+        "median_age": 20.13,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -220,6 +228,7 @@
         "births_m": 17.45,
         "deaths_m": 6.78,
         "share_65": 8.9,
+        "median_age": 20.44,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -238,6 +247,7 @@
         "births_m": 17.27,
         "deaths_m": 6.9,
         "share_65": 8.9,
+        "median_age": 20.76,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -256,6 +266,7 @@
         "births_m": 17.87,
         "deaths_m": 7.02,
         "share_65": 8.9,
+        "median_age": 21.1,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -274,6 +285,7 @@
         "births_m": 20.78,
         "deaths_m": 7.14,
         "share_65": 8.9,
+        "median_age": 21.55,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -292,6 +304,7 @@
         "births_m": 22.47,
         "deaths_m": 7.27,
         "share_65": 8.9,
+        "median_age": 22.0,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -310,6 +323,7 @@
         "births_m": 20.66,
         "deaths_m": 7.41,
         "share_65": 8.9,
+        "median_age": 22.31,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -328,6 +342,7 @@
         "births_m": 20.63,
         "deaths_m": 7.54,
         "share_65": 8.9,
+        "median_age": 22.56,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -346,6 +361,7 @@
         "births_m": 22.11,
         "deaths_m": 7.67,
         "share_65": 8.9,
+        "median_age": 22.8,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -364,6 +380,7 @@
         "births_m": 23.93,
         "deaths_m": 7.82,
         "share_65": 8.9,
+        "median_age": 23.01,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -382,6 +399,7 @@
         "births_m": 25.29,
         "deaths_m": 7.98,
         "share_65": 8.9,
+        "median_age": 23.2,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -400,6 +418,7 @@
         "births_m": 24.64,
         "deaths_m": 8.14,
         "share_65": 8.9,
+        "median_age": 23.38,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -418,6 +437,7 @@
         "births_m": 24.14,
         "deaths_m": 8.3,
         "share_65": 8.9,
+        "median_age": 23.61,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -436,6 +456,7 @@
         "births_m": 24.08,
         "deaths_m": 8.52,
         "share_65": 8.9,
+        "median_age": 23.9,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -454,6 +475,7 @@
         "births_m": 22.79,
         "deaths_m": 8.66,
         "share_65": 8.9,
+        "median_age": 24.28,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -472,6 +494,7 @@
         "births_m": 21.41,
         "deaths_m": 8.8,
         "share_65": 8.9,
+        "median_age": 24.71,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -490,6 +513,7 @@
         "births_m": 21.44,
         "deaths_m": 8.94,
         "share_65": 8.9,
+        "median_age": 25.19,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -508,6 +532,7 @@
         "births_m": 21.21,
         "deaths_m": 9.07,
         "share_65": 8.9,
+        "median_age": 25.7,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -526,6 +551,7 @@
         "births_m": 20.74,
         "deaths_m": 9.21,
         "share_65": 8.9,
+        "median_age": 26.2,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -544,6 +570,7 @@
         "births_m": 20.78,
         "deaths_m": 9.26,
         "share_65": 8.9,
+        "median_age": 26.71,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -562,6 +589,7 @@
         "births_m": 20.48,
         "deaths_m": 9.32,
         "share_65": 8.9,
+        "median_age": 27.25,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -580,6 +608,7 @@
         "births_m": 19.51,
         "deaths_m": 9.37,
         "share_65": 8.9,
+        "median_age": 27.8,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -598,6 +627,7 @@
         "births_m": 18.42,
         "deaths_m": 9.41,
         "share_65": 8.9,
+        "median_age": 28.35,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -616,6 +646,7 @@
         "births_m": 17.78,
         "deaths_m": 9.44,
         "share_65": 8.9,
+        "median_age": 28.9,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -634,6 +665,7 @@
         "births_m": 17.08,
         "deaths_m": 9.47,
         "share_65": 8.9,
+        "median_age": 29.44,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -652,6 +684,7 @@
         "births_m": 16.52,
         "deaths_m": 9.49,
         "share_65": 8.9,
+        "median_age": 29.98,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -670,6 +703,7 @@
         "births_m": 16.04,
         "deaths_m": 9.51,
         "share_65": 8.9,
+        "median_age": 30.53,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -688,6 +722,7 @@
         "births_m": 15.98,
         "deaths_m": 9.53,
         "share_65": 8.9,
+        "median_age": 31.07,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -706,6 +741,7 @@
         "births_m": 16.21,
         "deaths_m": 9.55,
         "share_65": 8.9,
+        "median_age": 31.6,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -724,6 +760,7 @@
         "births_m": 15.89,
         "deaths_m": 9.56,
         "share_65": 8.9,
+        "median_age": 32.14,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -742,6 +779,7 @@
         "births_m": 15.99,
         "deaths_m": 9.57,
         "share_65": 8.9,
+        "median_age": 32.68,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -760,6 +798,7 @@
         "births_m": 16.12,
         "deaths_m": 9.58,
         "share_65": 8.9,
+        "median_age": 33.22,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -778,6 +817,7 @@
         "births_m": 15.95,
         "deaths_m": 9.58,
         "share_65": 8.9,
+        "median_age": 33.73,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -796,6 +836,7 @@
         "births_m": 15.96,
         "deaths_m": 9.59,
         "share_65": 8.9,
+        "median_age": 34.2,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -814,6 +855,7 @@
         "births_m": 17.9,
         "deaths_m": 9.61,
         "share_65": 8.9,
+        "median_age": 34.63,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -832,6 +874,7 @@
         "births_m": 19.8,
         "deaths_m": 9.64,
         "share_65": 8.9,
+        "median_age": 35.02,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -850,6 +893,7 @@
         "births_m": 17.82,
         "deaths_m": 9.65,
         "share_65": 8.9,
+        "median_age": 35.38,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -868,6 +912,7 @@
         "births_m": 19.04,
         "deaths_m": 9.68,
         "share_65": 8.9,
+        "median_age": 35.74,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -886,6 +931,7 @@
         "births_m": 16.59,
         "deaths_m": 9.68,
         "share_65": 8.9,
+        "median_age": 36.1,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -904,6 +950,7 @@
         "births_m": 18.89,
         "deaths_m": 9.7,
         "share_65": 8.9,
+        "median_age": 36.46,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -922,6 +969,7 @@
         "births_m": 17.7,
         "deaths_m": 9.72,
         "share_65": 8.9,
+        "median_age": 36.82,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -940,6 +988,7 @@
         "births_m": 15.26,
         "deaths_m": 9.71,
         "share_65": 8.9,
+        "median_age": 37.18,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -958,6 +1007,7 @@
         "births_m": 14.68,
         "deaths_m": 9.7,
         "share_65": 8.9,
+        "median_age": 37.53,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -976,6 +1026,7 @@
         "births_m": 12.03,
         "deaths_m": 9.98,
         "share_65": 13.5,
+        "median_age": 37.9,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -994,6 +1045,7 @@
         "births_m": 10.62,
         "deaths_m": 10.14,
         "share_65": 8.9,
+        "median_age": 38.29,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -1012,6 +1064,7 @@
         "births_m": 9.56,
         "deaths_m": 10.4,
         "share_65": 8.9,
+        "median_age": 38.7,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -1030,6 +1083,7 @@
         "births_m": 9.02,
         "deaths_m": 11.09,
         "share_65": 8.9,
+        "median_age": 39.07,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -1048,6 +1102,7 @@
         "births_m": 9.54,
         "deaths_m": 10.93,
         "share_65": 15.4,
+        "median_age": 39.6,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -1066,6 +1121,7 @@
         "births_m": 7.92,
         "deaths_m": 11.31,
         "share_65": 15.9,
+        "median_age": 40.96,
         "women_20_34_m": 128.69,
         "never_married_pct": 18.0,
         "marital_fert": 1.28,
@@ -1084,6 +1140,7 @@
         "births_m": 7.79,
         "deaths_m": 11.18,
         "share_65": 16.4,
+        "median_age": 41.53,
         "women_20_34_m": 125.2,
         "never_married_pct": 19.2,
         "marital_fert": 1.26,
@@ -1102,6 +1159,7 @@
         "births_m": 7.31,
         "deaths_m": 11.3,
         "share_65": 17.06,
+        "median_age": 42.11,
         "women_20_34_m": 122.47,
         "never_married_pct": 20.3,
         "marital_fert": 1.25,
@@ -1120,6 +1178,7 @@
         "births_m": 6.95,
         "deaths_m": 11.4,
         "share_65": 18.02,
+        "median_age": 42.72,
         "women_20_34_m": 119.81,
         "never_married_pct": 21.2,
         "marital_fert": 1.23,
@@ -1138,6 +1197,7 @@
         "births_m": 6.73,
         "deaths_m": 11.49,
         "share_65": 18.91,
+        "median_age": 43.34,
         "women_20_34_m": 117.18,
         "never_married_pct": 22.1,
         "marital_fert": 1.22,
@@ -1156,6 +1216,7 @@
         "births_m": 6.51,
         "deaths_m": 11.58,
         "share_65": 19.83,
+        "median_age": 43.96,
         "women_20_34_m": 114.84,
         "never_married_pct": 22.9,
         "marital_fert": 1.21,
@@ -1174,6 +1235,7 @@
         "births_m": 6.32,
         "deaths_m": 11.67,
         "share_65": 20.69,
+        "median_age": 44.61,
         "women_20_34_m": 113.41,
         "never_married_pct": 23.6,
         "marital_fert": 1.2,
@@ -1192,6 +1254,7 @@
         "births_m": 6.14,
         "deaths_m": 11.77,
         "share_65": 21.58,
+        "median_age": 45.26,
         "women_20_34_m": 113.0,
         "never_married_pct": 24.2,
         "marital_fert": 1.19,
@@ -1210,6 +1273,7 @@
         "births_m": 5.98,
         "deaths_m": 11.86,
         "share_65": 22.59,
+        "median_age": 45.9,
         "women_20_34_m": 112.2,
         "never_married_pct": 24.8,
         "marital_fert": 1.19,
@@ -1228,6 +1292,7 @@
         "births_m": 5.84,
         "deaths_m": 11.97,
         "share_65": 23.58,
+        "median_age": 46.54,
         "women_20_34_m": 112.5,
         "never_married_pct": 25.3,
         "marital_fert": 1.18,
@@ -1246,6 +1311,7 @@
         "births_m": 5.73,
         "deaths_m": 12.08,
         "share_65": 24.6,
+        "median_age": 47.18,
         "women_20_34_m": 112.13,
         "never_married_pct": 25.8,
         "marital_fert": 1.18,
@@ -1264,6 +1330,7 @@
         "births_m": 5.64,
         "deaths_m": 12.2,
         "share_65": 25.53,
+        "median_age": 47.82,
         "women_20_34_m": 113.18,
         "never_married_pct": 26.2,
         "marital_fert": 1.17,
@@ -1282,6 +1349,7 @@
         "births_m": 5.57,
         "deaths_m": 12.33,
         "share_65": 26.46,
+        "median_age": 48.45,
         "women_20_34_m": 113.96,
         "never_married_pct": 26.6,
         "marital_fert": 1.17,
@@ -1300,6 +1368,7 @@
         "births_m": 5.52,
         "deaths_m": 12.47,
         "share_65": 27.33,
+        "median_age": 49.07,
         "women_20_34_m": 113.91,
         "never_married_pct": 26.9,
         "marital_fert": 1.16,
@@ -1318,6 +1387,7 @@
         "births_m": 5.49,
         "deaths_m": 12.63,
         "share_65": 28.06,
+        "median_age": 49.7,
         "women_20_34_m": 113.69,
         "never_married_pct": 27.2,
         "marital_fert": 1.16,
@@ -1336,6 +1406,7 @@
         "births_m": 5.47,
         "deaths_m": 12.79,
         "share_65": 28.72,
+        "median_age": 50.32,
         "women_20_34_m": 112.13,
         "never_married_pct": 27.5,
         "marital_fert": 1.15,
@@ -1354,6 +1425,7 @@
         "births_m": 5.45,
         "deaths_m": 12.96,
         "share_65": 29.21,
+        "median_age": 50.94,
         "women_20_34_m": 110.12,
         "never_married_pct": 27.8,
         "marital_fert": 1.15,
@@ -1372,6 +1444,7 @@
         "births_m": 5.45,
         "deaths_m": 13.14,
         "share_65": 29.66,
+        "median_age": 51.53,
         "women_20_34_m": 107.59,
         "never_married_pct": 28.0,
         "marital_fert": 1.15,
@@ -1390,6 +1463,7 @@
         "births_m": 5.43,
         "deaths_m": 13.33,
         "share_65": 30.09,
+        "median_age": 52.12,
         "women_20_34_m": 104.74,
         "never_married_pct": 28.2,
         "marital_fert": 1.15,
@@ -1408,6 +1482,7 @@
         "births_m": 5.41,
         "deaths_m": 13.53,
         "share_65": 30.5,
+        "median_age": 52.68,
         "women_20_34_m": 102.24,
         "never_married_pct": 28.4,
         "marital_fert": 1.15,
@@ -1426,6 +1501,7 @@
         "births_m": 5.37,
         "deaths_m": 13.74,
         "share_65": 30.95,
+        "median_age": 53.23,
         "women_20_34_m": 98.92,
         "never_married_pct": 28.5,
         "marital_fert": 1.14,
@@ -1444,6 +1520,7 @@
         "births_m": 5.3,
         "deaths_m": 13.96,
         "share_65": 31.6,
+        "median_age": 53.78,
         "women_20_34_m": 94.66,
         "never_married_pct": 28.7,
         "marital_fert": 1.14,
@@ -1462,6 +1539,7 @@
         "births_m": 5.21,
         "deaths_m": 14.18,
         "share_65": 32.38,
+        "median_age": 54.32,
         "women_20_34_m": 89.31,
         "never_married_pct": 28.8,
         "marital_fert": 1.14,
@@ -1480,6 +1558,7 @@
         "births_m": 5.09,
         "deaths_m": 14.41,
         "share_65": 33.03,
+        "median_age": 54.86,
         "women_20_34_m": 84.65,
         "never_married_pct": 28.9,
         "marital_fert": 1.14,
@@ -1498,6 +1577,7 @@
         "births_m": 4.93,
         "deaths_m": 14.64,
         "share_65": 33.69,
+        "median_age": 55.4,
         "women_20_34_m": 79.3,
         "never_married_pct": 29.0,
         "marital_fert": 1.14,
@@ -1516,6 +1596,7 @@
         "births_m": 4.75,
         "deaths_m": 14.88,
         "share_65": 34.46,
+        "median_age": 55.93,
         "women_20_34_m": 74.86,
         "never_married_pct": 29.1,
         "marital_fert": 1.14,
@@ -1534,6 +1615,7 @@
         "births_m": 4.54,
         "deaths_m": 15.11,
         "share_65": 35.37,
+        "median_age": 56.45,
         "women_20_34_m": 69.27,
         "never_married_pct": 29.2,
         "marital_fert": 1.14,
@@ -1552,6 +1634,7 @@
         "births_m": 4.32,
         "deaths_m": 15.35,
         "share_65": 36.4,
+        "median_age": 56.98,
         "women_20_34_m": 64.09,
         "never_married_pct": 29.3,
         "marital_fert": 1.14,
@@ -1570,6 +1653,7 @@
         "births_m": 4.09,
         "deaths_m": 15.59,
         "share_65": 37.38,
+        "median_age": 57.5,
         "women_20_34_m": 59.92,
         "never_married_pct": 29.4,
         "marital_fert": 1.14,
@@ -1588,6 +1672,7 @@
         "births_m": 3.85,
         "deaths_m": 15.83,
         "share_65": 38.34,
+        "median_age": 58.02,
         "women_20_34_m": 55.92,
         "never_married_pct": 29.4,
         "marital_fert": 1.13,
@@ -1606,6 +1691,7 @@
         "births_m": 3.62,
         "deaths_m": 16.06,
         "share_65": 39.32,
+        "median_age": 58.54,
         "women_20_34_m": 53.08,
         "never_married_pct": 29.5,
         "marital_fert": 1.13,
@@ -1624,6 +1710,7 @@
         "births_m": 3.39,
         "deaths_m": 16.29,
         "share_65": 40.21,
+        "median_age": 59.06,
         "women_20_34_m": 50.81,
         "never_married_pct": 29.5,
         "marital_fert": 1.13,
@@ -1642,6 +1729,7 @@
         "births_m": 3.18,
         "deaths_m": 16.51,
         "share_65": 41.0,
+        "median_age": 59.55,
         "women_20_34_m": 48.99,
         "never_married_pct": 29.6,
         "marital_fert": 1.13,
@@ -1660,6 +1748,7 @@
         "births_m": 2.99,
         "deaths_m": 16.72,
         "share_65": 41.81,
+        "median_age": 60.04,
         "women_20_34_m": 47.38,
         "never_married_pct": 29.6,
         "marital_fert": 1.13,
@@ -1678,6 +1767,7 @@
         "births_m": 2.82,
         "deaths_m": 16.92,
         "share_65": 42.62,
+        "median_age": 60.5,
         "women_20_34_m": 45.49,
         "never_married_pct": 29.7,
         "marital_fert": 1.13,
@@ -1696,6 +1786,7 @@
         "births_m": 2.67,
         "deaths_m": 17.11,
         "share_65": 43.41,
+        "median_age": 60.96,
         "women_20_34_m": 44.36,
         "never_married_pct": 29.7,
         "marital_fert": 1.13,
@@ -1714,6 +1805,7 @@
         "births_m": 2.54,
         "deaths_m": 17.28,
         "share_65": 44.22,
+        "median_age": 61.39,
         "women_20_34_m": 43.24,
         "never_married_pct": 29.7,
         "marital_fert": 1.13,
@@ -1732,6 +1824,7 @@
         "births_m": 2.42,
         "deaths_m": 17.44,
         "share_65": 45.02,
+        "median_age": 61.81,
         "women_20_34_m": 42.36,
         "never_married_pct": 29.8,
         "marital_fert": 1.13,
@@ -1750,6 +1843,7 @@
         "births_m": 2.32,
         "deaths_m": 17.58,
         "share_65": 45.76,
+        "median_age": 62.22,
         "women_20_34_m": 41.65,
         "never_married_pct": 29.8,
         "marital_fert": 1.13,
@@ -1768,6 +1862,7 @@
         "births_m": 2.24,
         "deaths_m": 17.69,
         "share_65": 46.42,
+        "median_age": 62.61,
         "women_20_34_m": 41.03,
         "never_married_pct": 29.8,
         "marital_fert": 1.13,
@@ -1786,6 +1881,7 @@
         "births_m": 2.17,
         "deaths_m": 17.75,
         "share_65": 47.04,
+        "median_age": 63.0,
         "women_20_34_m": 40.49,
         "never_married_pct": 29.8,
         "marital_fert": 1.13,
@@ -1804,6 +1900,7 @@
         "births_m": 2.11,
         "deaths_m": 17.78,
         "share_65": 47.62,
+        "median_age": 63.37,
         "women_20_34_m": 40.01,
         "never_married_pct": 29.8,
         "marital_fert": 1.13,
@@ -1822,6 +1919,7 @@
         "births_m": 2.06,
         "deaths_m": 17.79,
         "share_65": 48.17,
+        "median_age": 63.74,
         "women_20_34_m": 39.58,
         "never_married_pct": 29.9,
         "marital_fert": 1.13,
@@ -1840,6 +1938,7 @@
         "births_m": 2.01,
         "deaths_m": 17.77,
         "share_65": 48.69,
+        "median_age": 64.11,
         "women_20_34_m": 39.16,
         "never_married_pct": 29.9,
         "marital_fert": 1.13,
@@ -1858,6 +1957,7 @@
         "births_m": 1.98,
         "deaths_m": 17.74,
         "share_65": 49.22,
+        "median_age": 64.49,
         "women_20_34_m": 38.73,
         "never_married_pct": 29.9,
         "marital_fert": 1.13,
@@ -1876,6 +1976,7 @@
         "births_m": 1.95,
         "deaths_m": 17.7,
         "share_65": 49.8,
+        "median_age": 64.87,
         "women_20_34_m": 38.27,
         "never_married_pct": 29.9,
         "marital_fert": 1.13,
@@ -1894,6 +1995,7 @@
         "births_m": 1.92,
         "deaths_m": 17.64,
         "share_65": 50.37,
+        "median_age": 65.24,
         "women_20_34_m": 37.76,
         "never_married_pct": 29.9,
         "marital_fert": 1.13,
@@ -1912,6 +2014,7 @@
         "births_m": 1.89,
         "deaths_m": 17.58,
         "share_65": 50.97,
+        "median_age": 65.62,
         "women_20_34_m": 37.17,
         "never_married_pct": 29.9,
         "marital_fert": 1.13,
@@ -1930,6 +2033,7 @@
         "births_m": 1.87,
         "deaths_m": 17.52,
         "share_65": 51.62,
+        "median_age": 66.0,
         "women_20_34_m": 36.49,
         "never_married_pct": 29.9,
         "marital_fert": 1.13,
@@ -1948,6 +2052,7 @@
         "births_m": 1.85,
         "deaths_m": 17.45,
         "share_65": 52.28,
+        "median_age": 66.39,
         "women_20_34_m": 35.7,
         "never_married_pct": 29.9,
         "marital_fert": 1.13,
@@ -1966,6 +2071,7 @@
         "births_m": 1.83,
         "deaths_m": 17.39,
         "share_65": 52.96,
+        "median_age": 66.79,
         "women_20_34_m": 34.82,
         "never_married_pct": 29.9,
         "marital_fert": 1.13,
@@ -1984,6 +2090,7 @@
         "births_m": 1.8,
         "deaths_m": 17.34,
         "share_65": 53.89,
+        "median_age": 67.18,
         "women_20_34_m": 33.83,
         "never_married_pct": 29.9,
         "marital_fert": 1.13,
@@ -2002,6 +2109,7 @@
         "births_m": 1.77,
         "deaths_m": 17.3,
         "share_65": 55.06,
+        "median_age": 67.57,
         "women_20_34_m": 32.74,
         "never_married_pct": 29.9,
         "marital_fert": 1.13,
@@ -2020,6 +2128,7 @@
         "births_m": 1.74,
         "deaths_m": 17.26,
         "share_65": 56.05,
+        "median_age": 67.97,
         "women_20_34_m": 31.57,
         "never_married_pct": 30.0,
         "marital_fert": 1.13,
@@ -2038,6 +2147,7 @@
         "births_m": 1.71,
         "deaths_m": 17.23,
         "share_65": 57.22,
+        "median_age": 68.43,
         "women_20_34_m": 30.32,
         "never_married_pct": 30.0,
         "marital_fert": 1.13,
@@ -2056,6 +2166,7 @@
         "births_m": 1.67,
         "deaths_m": 17.21,
         "share_65": 58.17,
+        "median_age": 68.91,
         "women_20_34_m": 29.02,
         "never_married_pct": 30.0,
         "marital_fert": 1.13,
@@ -2074,6 +2185,7 @@
         "births_m": 1.63,
         "deaths_m": 17.18,
         "share_65": 59.42,
+        "median_age": 69.43,
         "women_20_34_m": 27.69,
         "never_married_pct": 30.0,
         "marital_fert": 1.13,
@@ -2092,6 +2204,7 @@
         "births_m": 1.58,
         "deaths_m": 17.15,
         "share_65": 60.58,
+        "median_age": 69.94,
         "women_20_34_m": 26.35,
         "never_married_pct": 30.0,
         "marital_fert": 1.13,
@@ -2110,6 +2223,7 @@
         "births_m": 1.52,
         "deaths_m": 17.1,
         "share_65": 61.5,
+        "median_age": 70.4,
         "women_20_34_m": 25.01,
         "never_married_pct": 30.0,
         "marital_fert": 1.13,
@@ -2128,6 +2242,7 @@
         "births_m": 1.47,
         "deaths_m": 17.03,
         "share_65": 62.38,
+        "median_age": 70.88,
         "women_20_34_m": 23.72,
         "never_married_pct": 30.0,
         "marital_fert": 1.13,
@@ -2146,6 +2261,7 @@
         "births_m": 1.41,
         "deaths_m": 16.94,
         "share_65": 62.96,
+        "median_age": 71.39,
         "women_20_34_m": 22.47,
         "never_married_pct": 30.0,
         "marital_fert": 1.13,
@@ -2164,6 +2280,7 @@
         "births_m": 1.35,
         "deaths_m": 16.84,
         "share_65": 63.4,
+        "median_age": 71.88,
         "women_20_34_m": 21.3,
         "never_married_pct": 30.0,
         "marital_fert": 1.13,
@@ -2182,6 +2299,7 @@
         "births_m": 1.29,
         "deaths_m": 16.72,
         "share_65": 63.72,
+        "median_age": 72.33,
         "women_20_34_m": 20.21,
         "never_married_pct": 30.0,
         "marital_fert": 1.13,
@@ -2200,6 +2318,7 @@
         "births_m": 1.22,
         "deaths_m": 16.58,
         "share_65": 63.99,
+        "median_age": 72.8,
         "women_20_34_m": 19.21,
         "never_married_pct": 30.0,
         "marital_fert": 1.13,
@@ -2218,6 +2337,7 @@
         "births_m": 1.16,
         "deaths_m": 16.41,
         "share_65": 64.36,
+        "median_age": 73.32,
         "women_20_34_m": 18.31,
         "never_married_pct": 30.0,
         "marital_fert": 1.13,
@@ -2236,6 +2356,7 @@
         "births_m": 1.1,
         "deaths_m": 16.23,
         "share_65": 64.52,
+        "median_age": 73.84,
         "women_20_34_m": 17.51,
         "never_married_pct": 30.0,
         "marital_fert": 1.13,
@@ -2254,6 +2375,7 @@
         "births_m": 1.05,
         "deaths_m": 16.04,
         "share_65": 64.7,
+        "median_age": 74.34,
         "women_20_34_m": 16.8,
         "never_married_pct": 30.0,
         "marital_fert": 1.13,
@@ -2272,6 +2394,7 @@
         "births_m": 0.99,
         "deaths_m": 15.83,
         "share_65": 64.83,
+        "median_age": 74.82,
         "women_20_34_m": 16.18,
         "never_married_pct": 30.0,
         "marital_fert": 1.13,
@@ -2290,6 +2413,7 @@
         "births_m": 0.95,
         "deaths_m": 15.61,
         "share_65": 64.93,
+        "median_age": 75.26,
         "women_20_34_m": 15.64,
         "never_married_pct": 30.0,
         "marital_fert": 1.13,
@@ -2308,6 +2432,7 @@
         "births_m": 0.9,
         "deaths_m": 15.4,
         "share_65": 65.01,
+        "median_age": 75.69,
         "women_20_34_m": 15.17,
         "never_married_pct": 30.0,
         "marital_fert": 1.13,
@@ -2326,6 +2451,7 @@
         "births_m": 0.86,
         "deaths_m": 15.18,
         "share_65": 65.08,
+        "median_age": 76.11,
         "women_20_34_m": 14.77,
         "never_married_pct": 30.0,
         "marital_fert": 1.13,
@@ -2344,6 +2470,7 @@
         "births_m": 0.82,
         "deaths_m": 14.96,
         "share_65": 65.14,
+        "median_age": 76.45,
         "women_20_34_m": 14.42,
         "never_married_pct": 30.0,
         "marital_fert": 1.13,
@@ -2362,6 +2489,7 @@
         "births_m": 0.79,
         "deaths_m": 14.73,
         "share_65": 65.19,
+        "median_age": 76.73,
         "women_20_34_m": 14.11,
         "never_married_pct": 30.0,
         "marital_fert": 1.13,
@@ -2380,6 +2508,7 @@
         "births_m": 0.76,
         "deaths_m": 14.51,
         "share_65": 65.23,
+        "median_age": 76.96,
         "women_20_34_m": 13.83,
         "never_married_pct": 30.0,
         "marital_fert": 1.13,
@@ -2398,6 +2527,7 @@
         "births_m": 0.74,
         "deaths_m": 14.28,
         "share_65": 65.27,
+        "median_age": 77.12,
         "women_20_34_m": 13.58,
         "never_married_pct": 30.0,
         "marital_fert": 1.13,
@@ -2416,6 +2546,7 @@
         "births_m": 0.72,
         "deaths_m": 14.06,
         "share_65": 65.3,
+        "median_age": 77.25,
         "women_20_34_m": 13.34,
         "never_married_pct": 30.0,
         "marital_fert": 1.13,
@@ -2436,6 +2567,7 @@
         "births_m": 27.36,
         "deaths_m": 5.61,
         "share_65": 8.9,
+        "median_age": 18.8,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -2454,6 +2586,7 @@
         "births_m": 25.78,
         "deaths_m": 5.79,
         "share_65": 8.9,
+        "median_age": 18.95,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -2472,6 +2605,7 @@
         "births_m": 25.66,
         "deaths_m": 5.96,
         "share_65": 8.9,
+        "median_age": 19.09,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -2490,6 +2624,7 @@
         "births_m": 24.63,
         "deaths_m": 6.12,
         "share_65": 8.9,
+        "median_age": 19.23,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -2508,6 +2643,7 @@
         "births_m": 22.35,
         "deaths_m": 6.28,
         "share_65": 8.9,
+        "median_age": 19.4,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -2526,6 +2662,7 @@
         "births_m": 21.09,
         "deaths_m": 6.41,
         "share_65": 8.9,
+        "median_age": 19.6,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -2544,6 +2681,7 @@
         "births_m": 18.53,
         "deaths_m": 6.54,
         "share_65": 8.9,
+        "median_age": 19.85,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -2562,6 +2700,7 @@
         "births_m": 17.86,
         "deaths_m": 6.66,
         "share_65": 8.9,
+        "median_age": 20.13,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -2580,6 +2719,7 @@
         "births_m": 17.45,
         "deaths_m": 6.78,
         "share_65": 8.9,
+        "median_age": 20.44,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -2598,6 +2738,7 @@
         "births_m": 17.27,
         "deaths_m": 6.9,
         "share_65": 8.9,
+        "median_age": 20.76,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -2616,6 +2757,7 @@
         "births_m": 17.87,
         "deaths_m": 7.02,
         "share_65": 8.9,
+        "median_age": 21.1,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -2634,6 +2776,7 @@
         "births_m": 20.78,
         "deaths_m": 7.14,
         "share_65": 8.9,
+        "median_age": 21.55,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -2652,6 +2795,7 @@
         "births_m": 22.47,
         "deaths_m": 7.27,
         "share_65": 8.9,
+        "median_age": 22.0,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -2670,6 +2814,7 @@
         "births_m": 20.66,
         "deaths_m": 7.41,
         "share_65": 8.9,
+        "median_age": 22.31,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -2688,6 +2833,7 @@
         "births_m": 20.63,
         "deaths_m": 7.54,
         "share_65": 8.9,
+        "median_age": 22.56,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -2706,6 +2852,7 @@
         "births_m": 22.11,
         "deaths_m": 7.67,
         "share_65": 8.9,
+        "median_age": 22.8,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -2724,6 +2871,7 @@
         "births_m": 23.93,
         "deaths_m": 7.82,
         "share_65": 8.9,
+        "median_age": 23.01,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -2742,6 +2890,7 @@
         "births_m": 25.29,
         "deaths_m": 7.98,
         "share_65": 8.9,
+        "median_age": 23.2,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -2760,6 +2909,7 @@
         "births_m": 24.64,
         "deaths_m": 8.14,
         "share_65": 8.9,
+        "median_age": 23.38,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -2778,6 +2928,7 @@
         "births_m": 24.14,
         "deaths_m": 8.3,
         "share_65": 8.9,
+        "median_age": 23.61,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -2796,6 +2947,7 @@
         "births_m": 24.08,
         "deaths_m": 8.52,
         "share_65": 8.9,
+        "median_age": 23.9,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -2814,6 +2966,7 @@
         "births_m": 22.79,
         "deaths_m": 8.66,
         "share_65": 8.9,
+        "median_age": 24.28,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -2832,6 +2985,7 @@
         "births_m": 21.41,
         "deaths_m": 8.8,
         "share_65": 8.9,
+        "median_age": 24.71,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -2850,6 +3004,7 @@
         "births_m": 21.44,
         "deaths_m": 8.94,
         "share_65": 8.9,
+        "median_age": 25.19,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -2868,6 +3023,7 @@
         "births_m": 21.21,
         "deaths_m": 9.07,
         "share_65": 8.9,
+        "median_age": 25.7,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -2886,6 +3042,7 @@
         "births_m": 20.74,
         "deaths_m": 9.21,
         "share_65": 8.9,
+        "median_age": 26.2,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -2904,6 +3061,7 @@
         "births_m": 20.78,
         "deaths_m": 9.26,
         "share_65": 8.9,
+        "median_age": 26.71,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -2922,6 +3080,7 @@
         "births_m": 20.48,
         "deaths_m": 9.32,
         "share_65": 8.9,
+        "median_age": 27.25,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -2940,6 +3099,7 @@
         "births_m": 19.51,
         "deaths_m": 9.37,
         "share_65": 8.9,
+        "median_age": 27.8,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -2958,6 +3118,7 @@
         "births_m": 18.42,
         "deaths_m": 9.41,
         "share_65": 8.9,
+        "median_age": 28.35,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -2976,6 +3137,7 @@
         "births_m": 17.78,
         "deaths_m": 9.44,
         "share_65": 8.9,
+        "median_age": 28.9,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -2994,6 +3156,7 @@
         "births_m": 17.08,
         "deaths_m": 9.47,
         "share_65": 8.9,
+        "median_age": 29.44,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -3012,6 +3175,7 @@
         "births_m": 16.52,
         "deaths_m": 9.49,
         "share_65": 8.9,
+        "median_age": 29.98,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -3030,6 +3194,7 @@
         "births_m": 16.04,
         "deaths_m": 9.51,
         "share_65": 8.9,
+        "median_age": 30.53,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -3048,6 +3213,7 @@
         "births_m": 15.98,
         "deaths_m": 9.53,
         "share_65": 8.9,
+        "median_age": 31.07,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -3066,6 +3232,7 @@
         "births_m": 16.21,
         "deaths_m": 9.55,
         "share_65": 8.9,
+        "median_age": 31.6,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -3084,6 +3251,7 @@
         "births_m": 15.89,
         "deaths_m": 9.56,
         "share_65": 8.9,
+        "median_age": 32.14,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -3102,6 +3270,7 @@
         "births_m": 15.99,
         "deaths_m": 9.57,
         "share_65": 8.9,
+        "median_age": 32.68,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -3120,6 +3289,7 @@
         "births_m": 16.12,
         "deaths_m": 9.58,
         "share_65": 8.9,
+        "median_age": 33.22,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -3138,6 +3308,7 @@
         "births_m": 15.95,
         "deaths_m": 9.58,
         "share_65": 8.9,
+        "median_age": 33.73,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -3156,6 +3327,7 @@
         "births_m": 15.96,
         "deaths_m": 9.59,
         "share_65": 8.9,
+        "median_age": 34.2,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -3174,6 +3346,7 @@
         "births_m": 17.9,
         "deaths_m": 9.61,
         "share_65": 8.9,
+        "median_age": 34.63,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -3192,6 +3365,7 @@
         "births_m": 19.8,
         "deaths_m": 9.64,
         "share_65": 8.9,
+        "median_age": 35.02,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -3210,6 +3384,7 @@
         "births_m": 17.82,
         "deaths_m": 9.65,
         "share_65": 8.9,
+        "median_age": 35.38,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -3228,6 +3403,7 @@
         "births_m": 19.04,
         "deaths_m": 9.68,
         "share_65": 8.9,
+        "median_age": 35.74,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -3246,6 +3422,7 @@
         "births_m": 16.59,
         "deaths_m": 9.68,
         "share_65": 8.9,
+        "median_age": 36.1,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -3264,6 +3441,7 @@
         "births_m": 18.89,
         "deaths_m": 9.7,
         "share_65": 8.9,
+        "median_age": 36.46,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -3282,6 +3460,7 @@
         "births_m": 17.7,
         "deaths_m": 9.72,
         "share_65": 8.9,
+        "median_age": 36.82,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -3300,6 +3479,7 @@
         "births_m": 15.26,
         "deaths_m": 9.71,
         "share_65": 8.9,
+        "median_age": 37.18,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -3318,6 +3498,7 @@
         "births_m": 14.68,
         "deaths_m": 9.7,
         "share_65": 8.9,
+        "median_age": 37.53,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -3336,6 +3517,7 @@
         "births_m": 12.03,
         "deaths_m": 9.98,
         "share_65": 13.5,
+        "median_age": 37.9,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -3354,6 +3536,7 @@
         "births_m": 10.62,
         "deaths_m": 10.14,
         "share_65": 8.9,
+        "median_age": 38.29,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -3372,6 +3555,7 @@
         "births_m": 9.56,
         "deaths_m": 10.4,
         "share_65": 8.9,
+        "median_age": 38.7,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -3390,6 +3574,7 @@
         "births_m": 9.02,
         "deaths_m": 11.09,
         "share_65": 8.9,
+        "median_age": 39.07,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -3408,6 +3593,7 @@
         "births_m": 9.54,
         "deaths_m": 10.93,
         "share_65": 15.4,
+        "median_age": 39.6,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -3426,6 +3612,7 @@
         "births_m": 7.92,
         "deaths_m": 11.31,
         "share_65": 15.9,
+        "median_age": 40.96,
         "women_20_34_m": 128.69,
         "never_married_pct": 18.0,
         "marital_fert": 1.28,
@@ -3444,6 +3631,7 @@
         "births_m": 8.31,
         "deaths_m": 11.18,
         "share_65": 16.39,
+        "median_age": 41.51,
         "women_20_34_m": 125.3,
         "never_married_pct": 18.3,
         "marital_fert": 1.28,
@@ -3462,6 +3650,7 @@
         "births_m": 7.93,
         "deaths_m": 11.3,
         "share_65": 17.04,
+        "median_age": 42.07,
         "women_20_34_m": 122.66,
         "never_married_pct": 18.6,
         "marital_fert": 1.28,
@@ -3480,6 +3669,7 @@
         "births_m": 7.68,
         "deaths_m": 11.4,
         "share_65": 17.99,
+        "median_age": 42.66,
         "women_20_34_m": 120.08,
         "never_married_pct": 18.9,
         "marital_fert": 1.28,
@@ -3498,6 +3688,7 @@
         "births_m": 7.53,
         "deaths_m": 11.5,
         "share_65": 18.86,
+        "median_age": 43.25,
         "women_20_34_m": 117.53,
         "never_married_pct": 19.2,
         "marital_fert": 1.28,
@@ -3516,6 +3707,7 @@
         "births_m": 7.38,
         "deaths_m": 11.59,
         "share_65": 19.76,
+        "median_age": 43.86,
         "women_20_34_m": 115.26,
         "never_married_pct": 19.4,
         "marital_fert": 1.28,
@@ -3534,6 +3726,7 @@
         "births_m": 7.25,
         "deaths_m": 11.68,
         "share_65": 20.61,
+        "median_age": 44.48,
         "women_20_34_m": 113.9,
         "never_married_pct": 19.6,
         "marital_fert": 1.28,
@@ -3552,6 +3745,7 @@
         "births_m": 7.12,
         "deaths_m": 11.77,
         "share_65": 21.46,
+        "median_age": 45.1,
         "women_20_34_m": 113.54,
         "never_married_pct": 19.8,
         "marital_fert": 1.28,
@@ -3570,6 +3764,7 @@
         "births_m": 7.01,
         "deaths_m": 11.87,
         "share_65": 22.45,
+        "median_age": 45.72,
         "women_20_34_m": 112.78,
         "never_married_pct": 20.0,
         "marital_fert": 1.28,
@@ -3588,6 +3783,7 @@
         "births_m": 6.92,
         "deaths_m": 11.98,
         "share_65": 23.41,
+        "median_age": 46.33,
         "women_20_34_m": 113.12,
         "never_married_pct": 20.1,
         "marital_fert": 1.28,
@@ -3606,6 +3802,7 @@
         "births_m": 6.85,
         "deaths_m": 12.09,
         "share_65": 24.4,
+        "median_age": 46.94,
         "women_20_34_m": 112.79,
         "never_married_pct": 20.3,
         "marital_fert": 1.28,
@@ -3624,6 +3821,7 @@
         "births_m": 6.8,
         "deaths_m": 12.21,
         "share_65": 25.3,
+        "median_age": 47.54,
         "women_20_34_m": 113.86,
         "never_married_pct": 20.4,
         "marital_fert": 1.28,
@@ -3642,6 +3840,7 @@
         "births_m": 6.77,
         "deaths_m": 12.35,
         "share_65": 26.19,
+        "median_age": 48.14,
         "women_20_34_m": 114.66,
         "never_married_pct": 20.6,
         "marital_fert": 1.28,
@@ -3660,6 +3859,7 @@
         "births_m": 6.77,
         "deaths_m": 12.49,
         "share_65": 27.02,
+        "median_age": 48.74,
         "women_20_34_m": 114.62,
         "never_married_pct": 20.7,
         "marital_fert": 1.28,
@@ -3678,6 +3878,7 @@
         "births_m": 6.77,
         "deaths_m": 12.64,
         "share_65": 27.71,
+        "median_age": 49.33,
         "women_20_34_m": 114.41,
         "never_married_pct": 20.8,
         "marital_fert": 1.28,
@@ -3696,6 +3897,7 @@
         "births_m": 6.79,
         "deaths_m": 12.8,
         "share_65": 28.32,
+        "median_age": 49.91,
         "women_20_34_m": 112.84,
         "never_married_pct": 20.9,
         "marital_fert": 1.28,
@@ -3714,6 +3916,7 @@
         "births_m": 6.8,
         "deaths_m": 12.97,
         "share_65": 28.77,
+        "median_age": 50.47,
         "women_20_34_m": 110.83,
         "never_married_pct": 21.0,
         "marital_fert": 1.28,
@@ -3732,6 +3935,7 @@
         "births_m": 6.81,
         "deaths_m": 13.15,
         "share_65": 29.18,
+        "median_age": 51.03,
         "women_20_34_m": 108.29,
         "never_married_pct": 21.1,
         "marital_fert": 1.28,
@@ -3750,6 +3954,7 @@
         "births_m": 6.81,
         "deaths_m": 13.34,
         "share_65": 29.56,
+        "median_age": 51.55,
         "women_20_34_m": 105.43,
         "never_married_pct": 21.1,
         "marital_fert": 1.28,
@@ -3768,6 +3973,7 @@
         "births_m": 6.78,
         "deaths_m": 13.55,
         "share_65": 29.92,
+        "median_age": 52.07,
         "women_20_34_m": 102.92,
         "never_married_pct": 21.2,
         "marital_fert": 1.28,
@@ -3786,6 +3992,7 @@
         "births_m": 6.73,
         "deaths_m": 13.75,
         "share_65": 30.32,
+        "median_age": 52.58,
         "women_20_34_m": 99.6,
         "never_married_pct": 21.3,
         "marital_fert": 1.28,
@@ -3804,6 +4011,7 @@
         "births_m": 6.64,
         "deaths_m": 13.97,
         "share_65": 30.92,
+        "median_age": 53.1,
         "women_20_34_m": 95.57,
         "never_married_pct": 21.3,
         "marital_fert": 1.28,
@@ -3822,6 +4030,7 @@
         "births_m": 6.5,
         "deaths_m": 14.2,
         "share_65": 31.64,
+        "median_age": 53.6,
         "women_20_34_m": 90.52,
         "never_married_pct": 21.4,
         "marital_fert": 1.28,
@@ -3840,6 +4049,7 @@
         "births_m": 6.33,
         "deaths_m": 14.42,
         "share_65": 32.24,
+        "median_age": 54.11,
         "women_20_34_m": 86.21,
         "never_married_pct": 21.4,
         "marital_fert": 1.28,
@@ -3858,6 +4068,7 @@
         "births_m": 6.13,
         "deaths_m": 14.66,
         "share_65": 32.84,
+        "median_age": 54.6,
         "women_20_34_m": 81.24,
         "never_married_pct": 21.5,
         "marital_fert": 1.28,
@@ -3876,6 +4087,7 @@
         "births_m": 5.89,
         "deaths_m": 14.89,
         "share_65": 33.55,
+        "median_age": 55.09,
         "women_20_34_m": 77.2,
         "never_married_pct": 21.5,
         "marital_fert": 1.28,
@@ -3894,6 +4106,7 @@
         "births_m": 5.62,
         "deaths_m": 15.13,
         "share_65": 34.39,
+        "median_age": 55.58,
         "women_20_34_m": 72.05,
         "never_married_pct": 21.6,
         "marital_fert": 1.28,
@@ -3912,6 +4125,7 @@
         "births_m": 5.35,
         "deaths_m": 15.37,
         "share_65": 35.35,
+        "median_age": 56.08,
         "women_20_34_m": 67.34,
         "never_married_pct": 21.6,
         "marital_fert": 1.28,
@@ -3930,6 +4144,7 @@
         "births_m": 5.07,
         "deaths_m": 15.61,
         "share_65": 36.26,
+        "median_age": 56.57,
         "women_20_34_m": 63.66,
         "never_married_pct": 21.6,
         "marital_fert": 1.28,
@@ -3948,6 +4163,7 @@
         "births_m": 4.8,
         "deaths_m": 15.85,
         "share_65": 37.15,
+        "median_age": 57.06,
         "women_20_34_m": 60.18,
         "never_married_pct": 21.7,
         "marital_fert": 1.28,
@@ -3966,6 +4182,7 @@
         "births_m": 4.54,
         "deaths_m": 16.08,
         "share_65": 38.05,
+        "median_age": 57.53,
         "women_20_34_m": 57.86,
         "never_married_pct": 21.7,
         "marital_fert": 1.28,
@@ -3984,6 +4201,7 @@
         "births_m": 4.3,
         "deaths_m": 16.31,
         "share_65": 38.87,
+        "median_age": 57.99,
         "women_20_34_m": 56.15,
         "never_married_pct": 21.7,
         "marital_fert": 1.28,
@@ -4002,6 +4220,7 @@
         "births_m": 4.08,
         "deaths_m": 16.53,
         "share_65": 39.59,
+        "median_age": 58.42,
         "women_20_34_m": 54.91,
         "never_married_pct": 21.7,
         "marital_fert": 1.28,
@@ -4020,6 +4239,7 @@
         "births_m": 3.89,
         "deaths_m": 16.75,
         "share_65": 40.32,
+        "median_age": 58.85,
         "women_20_34_m": 53.89,
         "never_married_pct": 21.8,
         "marital_fert": 1.28,
@@ -4038,6 +4258,7 @@
         "births_m": 3.73,
         "deaths_m": 16.95,
         "share_65": 41.05,
+        "median_age": 59.26,
         "women_20_34_m": 52.61,
         "never_married_pct": 21.8,
         "marital_fert": 1.28,
@@ -4056,6 +4277,7 @@
         "births_m": 3.6,
         "deaths_m": 17.13,
         "share_65": 41.76,
+        "median_age": 59.65,
         "women_20_34_m": 52.11,
         "never_married_pct": 21.8,
         "marital_fert": 1.28,
@@ -4074,6 +4296,7 @@
         "births_m": 3.48,
         "deaths_m": 17.31,
         "share_65": 42.49,
+        "median_age": 60.03,
         "women_20_34_m": 51.4,
         "never_married_pct": 21.8,
         "marital_fert": 1.28,
@@ -4092,6 +4315,7 @@
         "births_m": 3.38,
         "deaths_m": 17.47,
         "share_65": 43.21,
+        "median_age": 60.39,
         "women_20_34_m": 50.87,
         "never_married_pct": 21.8,
         "marital_fert": 1.28,
@@ -4110,6 +4334,7 @@
         "births_m": 3.3,
         "deaths_m": 17.61,
         "share_65": 43.85,
+        "median_age": 60.74,
         "women_20_34_m": 50.46,
         "never_married_pct": 21.8,
         "marital_fert": 1.28,
@@ -4128,6 +4353,7 @@
         "births_m": 3.24,
         "deaths_m": 17.72,
         "share_65": 44.43,
+        "median_age": 61.07,
         "women_20_34_m": 50.11,
         "never_married_pct": 21.9,
         "marital_fert": 1.28,
@@ -4146,6 +4372,7 @@
         "births_m": 3.19,
         "deaths_m": 17.79,
         "share_65": 44.95,
+        "median_age": 61.41,
         "women_20_34_m": 49.81,
         "never_married_pct": 21.9,
         "marital_fert": 1.28,
@@ -4164,6 +4391,7 @@
         "births_m": 3.14,
         "deaths_m": 17.82,
         "share_65": 45.44,
+        "median_age": 61.74,
         "women_20_34_m": 49.52,
         "never_married_pct": 21.9,
         "marital_fert": 1.28,
@@ -4182,6 +4410,7 @@
         "births_m": 3.11,
         "deaths_m": 17.83,
         "share_65": 45.89,
+        "median_age": 62.09,
         "women_20_34_m": 49.24,
         "never_married_pct": 21.9,
         "marital_fert": 1.28,
@@ -4200,6 +4429,7 @@
         "births_m": 3.08,
         "deaths_m": 17.82,
         "share_65": 46.31,
+        "median_age": 62.42,
         "women_20_34_m": 48.92,
         "never_married_pct": 21.9,
         "marital_fert": 1.28,
@@ -4218,6 +4448,7 @@
         "births_m": 3.06,
         "deaths_m": 17.79,
         "share_65": 46.74,
+        "median_age": 62.76,
         "women_20_34_m": 48.55,
         "never_married_pct": 21.9,
         "marital_fert": 1.28,
@@ -4236,6 +4467,7 @@
         "births_m": 3.03,
         "deaths_m": 17.75,
         "share_65": 47.22,
+        "median_age": 63.1,
         "women_20_34_m": 48.09,
         "never_married_pct": 21.9,
         "marital_fert": 1.28,
@@ -4254,6 +4486,7 @@
         "births_m": 3.01,
         "deaths_m": 17.7,
         "share_65": 47.67,
+        "median_age": 63.44,
         "women_20_34_m": 47.53,
         "never_married_pct": 21.9,
         "marital_fert": 1.28,
@@ -4272,6 +4505,7 @@
         "births_m": 2.99,
         "deaths_m": 17.64,
         "share_65": 48.16,
+        "median_age": 63.79,
         "women_20_34_m": 46.85,
         "never_married_pct": 21.9,
         "marital_fert": 1.28,
@@ -4290,6 +4524,7 @@
         "births_m": 2.97,
         "deaths_m": 17.58,
         "share_65": 48.68,
+        "median_age": 64.14,
         "women_20_34_m": 46.03,
         "never_married_pct": 21.9,
         "marital_fert": 1.28,
@@ -4308,6 +4543,7 @@
         "births_m": 2.95,
         "deaths_m": 17.52,
         "share_65": 49.2,
+        "median_age": 64.49,
         "women_20_34_m": 45.08,
         "never_married_pct": 21.9,
         "marital_fert": 1.28,
@@ -4326,6 +4562,7 @@
         "births_m": 2.92,
         "deaths_m": 17.46,
         "share_65": 49.75,
+        "median_age": 64.86,
         "women_20_34_m": 44.0,
         "never_married_pct": 21.9,
         "marital_fert": 1.28,
@@ -4344,6 +4581,7 @@
         "births_m": 2.88,
         "deaths_m": 17.41,
         "share_65": 50.51,
+        "median_age": 65.29,
         "women_20_34_m": 42.79,
         "never_married_pct": 21.9,
         "marital_fert": 1.28,
@@ -4362,6 +4600,7 @@
         "births_m": 2.84,
         "deaths_m": 17.37,
         "share_65": 51.5,
+        "median_age": 65.74,
         "women_20_34_m": 41.47,
         "never_married_pct": 22.0,
         "marital_fert": 1.28,
@@ -4380,6 +4619,7 @@
         "births_m": 2.78,
         "deaths_m": 17.34,
         "share_65": 52.3,
+        "median_age": 66.22,
         "women_20_34_m": 40.07,
         "never_married_pct": 22.0,
         "marital_fert": 1.28,
@@ -4398,6 +4638,7 @@
         "births_m": 2.73,
         "deaths_m": 17.32,
         "share_65": 53.27,
+        "median_age": 66.67,
         "women_20_34_m": 38.59,
         "never_married_pct": 22.0,
         "marital_fert": 1.28,
@@ -4416,6 +4657,7 @@
         "births_m": 2.66,
         "deaths_m": 17.3,
         "share_65": 54.02,
+        "median_age": 67.1,
         "women_20_34_m": 37.08,
         "never_married_pct": 22.0,
         "marital_fert": 1.28,
@@ -4434,6 +4676,7 @@
         "births_m": 2.59,
         "deaths_m": 17.28,
         "share_65": 55.04,
+        "median_age": 67.56,
         "women_20_34_m": 35.55,
         "never_married_pct": 22.0,
         "marital_fert": 1.28,
@@ -4452,6 +4695,7 @@
         "births_m": 2.51,
         "deaths_m": 17.25,
         "share_65": 55.98,
+        "median_age": 68.03,
         "women_20_34_m": 34.05,
         "never_married_pct": 22.0,
         "marital_fert": 1.28,
@@ -4470,6 +4714,7 @@
         "births_m": 2.42,
         "deaths_m": 17.21,
         "share_65": 56.68,
+        "median_age": 68.43,
         "women_20_34_m": 32.58,
         "never_married_pct": 22.0,
         "marital_fert": 1.28,
@@ -4488,6 +4733,7 @@
         "births_m": 2.33,
         "deaths_m": 17.14,
         "share_65": 57.34,
+        "median_age": 68.85,
         "women_20_34_m": 31.19,
         "never_married_pct": 22.0,
         "marital_fert": 1.28,
@@ -4506,6 +4752,7 @@
         "births_m": 2.24,
         "deaths_m": 17.07,
         "share_65": 57.72,
+        "median_age": 69.33,
         "women_20_34_m": 29.88,
         "never_married_pct": 22.0,
         "marital_fert": 1.28,
@@ -4524,6 +4771,7 @@
         "births_m": 2.15,
         "deaths_m": 16.97,
         "share_65": 57.95,
+        "median_age": 69.79,
         "women_20_34_m": 28.68,
         "never_married_pct": 22.0,
         "marital_fert": 1.28,
@@ -4542,6 +4790,7 @@
         "births_m": 2.07,
         "deaths_m": 16.86,
         "share_65": 58.08,
+        "median_age": 70.24,
         "women_20_34_m": 27.6,
         "never_married_pct": 22.0,
         "marital_fert": 1.28,
@@ -4560,6 +4809,7 @@
         "births_m": 1.98,
         "deaths_m": 16.73,
         "share_65": 58.16,
+        "median_age": 70.65,
         "women_20_34_m": 26.64,
         "never_married_pct": 22.0,
         "marital_fert": 1.28,
@@ -4578,6 +4828,7 @@
         "births_m": 1.9,
         "deaths_m": 16.57,
         "share_65": 58.32,
+        "median_age": 71.02,
         "women_20_34_m": 25.79,
         "never_married_pct": 22.0,
         "marital_fert": 1.28,
@@ -4596,6 +4847,7 @@
         "births_m": 1.82,
         "deaths_m": 16.4,
         "share_65": 58.29,
+        "median_age": 71.38,
         "women_20_34_m": 25.07,
         "never_married_pct": 22.0,
         "marital_fert": 1.28,
@@ -4614,6 +4866,7 @@
         "births_m": 1.75,
         "deaths_m": 16.21,
         "share_65": 58.34,
+        "median_age": 71.68,
         "women_20_34_m": 24.45,
         "never_married_pct": 22.0,
         "marital_fert": 1.28,
@@ -4632,6 +4885,7 @@
         "births_m": 1.69,
         "deaths_m": 16.01,
         "share_65": 58.35,
+        "median_age": 71.91,
         "women_20_34_m": 23.92,
         "never_married_pct": 22.0,
         "marital_fert": 1.28,
@@ -4650,6 +4904,7 @@
         "births_m": 1.63,
         "deaths_m": 15.81,
         "share_65": 58.35,
+        "median_age": 72.05,
         "women_20_34_m": 23.47,
         "never_married_pct": 22.0,
         "marital_fert": 1.28,
@@ -4668,6 +4923,7 @@
         "births_m": 1.58,
         "deaths_m": 15.6,
         "share_65": 58.34,
+        "median_age": 72.12,
         "women_20_34_m": 23.09,
         "never_married_pct": 22.0,
         "marital_fert": 1.28,
@@ -4686,6 +4942,7 @@
         "births_m": 1.54,
         "deaths_m": 15.39,
         "share_65": 58.33,
+        "median_age": 72.15,
         "women_20_34_m": 22.76,
         "never_married_pct": 22.0,
         "marital_fert": 1.28,
@@ -4704,6 +4961,7 @@
         "births_m": 1.5,
         "deaths_m": 15.18,
         "share_65": 58.32,
+        "median_age": 72.23,
         "women_20_34_m": 22.47,
         "never_married_pct": 22.0,
         "marital_fert": 1.28,
@@ -4722,6 +4980,7 @@
         "births_m": 1.47,
         "deaths_m": 14.96,
         "share_65": 58.3,
+        "median_age": 72.19,
         "women_20_34_m": 22.21,
         "never_married_pct": 22.0,
         "marital_fert": 1.28,
@@ -4740,6 +4999,7 @@
         "births_m": 1.44,
         "deaths_m": 14.75,
         "share_65": 58.28,
+        "median_age": 72.17,
         "women_20_34_m": 21.96,
         "never_married_pct": 22.0,
         "marital_fert": 1.28,
@@ -4758,6 +5018,7 @@
         "births_m": 1.42,
         "deaths_m": 14.53,
         "share_65": 58.26,
+        "median_age": 72.14,
         "women_20_34_m": 21.71,
         "never_married_pct": 22.0,
         "marital_fert": 1.28,
@@ -4776,6 +5037,7 @@
         "births_m": 1.4,
         "deaths_m": 14.32,
         "share_65": 58.25,
+        "median_age": 72.09,
         "women_20_34_m": 21.45,
         "never_married_pct": 22.0,
         "marital_fert": 1.28,
@@ -4796,6 +5058,7 @@
         "births_m": 27.36,
         "deaths_m": 5.61,
         "share_65": 8.9,
+        "median_age": 18.8,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -4814,6 +5077,7 @@
         "births_m": 25.78,
         "deaths_m": 5.79,
         "share_65": 8.9,
+        "median_age": 18.95,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -4832,6 +5096,7 @@
         "births_m": 25.66,
         "deaths_m": 5.96,
         "share_65": 8.9,
+        "median_age": 19.09,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -4850,6 +5115,7 @@
         "births_m": 24.63,
         "deaths_m": 6.12,
         "share_65": 8.9,
+        "median_age": 19.23,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -4868,6 +5134,7 @@
         "births_m": 22.35,
         "deaths_m": 6.28,
         "share_65": 8.9,
+        "median_age": 19.4,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -4886,6 +5153,7 @@
         "births_m": 21.09,
         "deaths_m": 6.41,
         "share_65": 8.9,
+        "median_age": 19.6,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -4904,6 +5172,7 @@
         "births_m": 18.53,
         "deaths_m": 6.54,
         "share_65": 8.9,
+        "median_age": 19.85,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -4922,6 +5191,7 @@
         "births_m": 17.86,
         "deaths_m": 6.66,
         "share_65": 8.9,
+        "median_age": 20.13,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -4940,6 +5210,7 @@
         "births_m": 17.45,
         "deaths_m": 6.78,
         "share_65": 8.9,
+        "median_age": 20.44,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -4958,6 +5229,7 @@
         "births_m": 17.27,
         "deaths_m": 6.9,
         "share_65": 8.9,
+        "median_age": 20.76,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -4976,6 +5248,7 @@
         "births_m": 17.87,
         "deaths_m": 7.02,
         "share_65": 8.9,
+        "median_age": 21.1,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -4994,6 +5267,7 @@
         "births_m": 20.78,
         "deaths_m": 7.14,
         "share_65": 8.9,
+        "median_age": 21.55,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -5012,6 +5286,7 @@
         "births_m": 22.47,
         "deaths_m": 7.27,
         "share_65": 8.9,
+        "median_age": 22.0,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -5030,6 +5305,7 @@
         "births_m": 20.66,
         "deaths_m": 7.41,
         "share_65": 8.9,
+        "median_age": 22.31,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -5048,6 +5324,7 @@
         "births_m": 20.63,
         "deaths_m": 7.54,
         "share_65": 8.9,
+        "median_age": 22.56,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -5066,6 +5343,7 @@
         "births_m": 22.11,
         "deaths_m": 7.67,
         "share_65": 8.9,
+        "median_age": 22.8,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -5084,6 +5362,7 @@
         "births_m": 23.93,
         "deaths_m": 7.82,
         "share_65": 8.9,
+        "median_age": 23.01,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -5102,6 +5381,7 @@
         "births_m": 25.29,
         "deaths_m": 7.98,
         "share_65": 8.9,
+        "median_age": 23.2,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -5120,6 +5400,7 @@
         "births_m": 24.64,
         "deaths_m": 8.14,
         "share_65": 8.9,
+        "median_age": 23.38,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -5138,6 +5419,7 @@
         "births_m": 24.14,
         "deaths_m": 8.3,
         "share_65": 8.9,
+        "median_age": 23.61,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -5156,6 +5438,7 @@
         "births_m": 24.08,
         "deaths_m": 8.52,
         "share_65": 8.9,
+        "median_age": 23.9,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -5174,6 +5457,7 @@
         "births_m": 22.79,
         "deaths_m": 8.66,
         "share_65": 8.9,
+        "median_age": 24.28,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -5192,6 +5476,7 @@
         "births_m": 21.41,
         "deaths_m": 8.8,
         "share_65": 8.9,
+        "median_age": 24.71,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -5210,6 +5495,7 @@
         "births_m": 21.44,
         "deaths_m": 8.94,
         "share_65": 8.9,
+        "median_age": 25.19,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -5228,6 +5514,7 @@
         "births_m": 21.21,
         "deaths_m": 9.07,
         "share_65": 8.9,
+        "median_age": 25.7,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -5246,6 +5533,7 @@
         "births_m": 20.74,
         "deaths_m": 9.21,
         "share_65": 8.9,
+        "median_age": 26.2,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -5264,6 +5552,7 @@
         "births_m": 20.78,
         "deaths_m": 9.26,
         "share_65": 8.9,
+        "median_age": 26.71,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -5282,6 +5571,7 @@
         "births_m": 20.48,
         "deaths_m": 9.32,
         "share_65": 8.9,
+        "median_age": 27.25,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -5300,6 +5590,7 @@
         "births_m": 19.51,
         "deaths_m": 9.37,
         "share_65": 8.9,
+        "median_age": 27.8,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -5318,6 +5609,7 @@
         "births_m": 18.42,
         "deaths_m": 9.41,
         "share_65": 8.9,
+        "median_age": 28.35,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -5336,6 +5628,7 @@
         "births_m": 17.78,
         "deaths_m": 9.44,
         "share_65": 8.9,
+        "median_age": 28.9,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -5354,6 +5647,7 @@
         "births_m": 17.08,
         "deaths_m": 9.47,
         "share_65": 8.9,
+        "median_age": 29.44,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -5372,6 +5666,7 @@
         "births_m": 16.52,
         "deaths_m": 9.49,
         "share_65": 8.9,
+        "median_age": 29.98,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -5390,6 +5685,7 @@
         "births_m": 16.04,
         "deaths_m": 9.51,
         "share_65": 8.9,
+        "median_age": 30.53,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -5408,6 +5704,7 @@
         "births_m": 15.98,
         "deaths_m": 9.53,
         "share_65": 8.9,
+        "median_age": 31.07,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -5426,6 +5723,7 @@
         "births_m": 16.21,
         "deaths_m": 9.55,
         "share_65": 8.9,
+        "median_age": 31.6,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -5444,6 +5742,7 @@
         "births_m": 15.89,
         "deaths_m": 9.56,
         "share_65": 8.9,
+        "median_age": 32.14,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -5462,6 +5761,7 @@
         "births_m": 15.99,
         "deaths_m": 9.57,
         "share_65": 8.9,
+        "median_age": 32.68,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -5480,6 +5780,7 @@
         "births_m": 16.12,
         "deaths_m": 9.58,
         "share_65": 8.9,
+        "median_age": 33.22,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -5498,6 +5799,7 @@
         "births_m": 15.95,
         "deaths_m": 9.58,
         "share_65": 8.9,
+        "median_age": 33.73,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -5516,6 +5818,7 @@
         "births_m": 15.96,
         "deaths_m": 9.59,
         "share_65": 8.9,
+        "median_age": 34.2,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -5534,6 +5837,7 @@
         "births_m": 17.9,
         "deaths_m": 9.61,
         "share_65": 8.9,
+        "median_age": 34.63,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -5552,6 +5856,7 @@
         "births_m": 19.8,
         "deaths_m": 9.64,
         "share_65": 8.9,
+        "median_age": 35.02,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -5570,6 +5875,7 @@
         "births_m": 17.82,
         "deaths_m": 9.65,
         "share_65": 8.9,
+        "median_age": 35.38,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -5588,6 +5894,7 @@
         "births_m": 19.04,
         "deaths_m": 9.68,
         "share_65": 8.9,
+        "median_age": 35.74,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -5606,6 +5913,7 @@
         "births_m": 16.59,
         "deaths_m": 9.68,
         "share_65": 8.9,
+        "median_age": 36.1,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -5624,6 +5932,7 @@
         "births_m": 18.89,
         "deaths_m": 9.7,
         "share_65": 8.9,
+        "median_age": 36.46,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -5642,6 +5951,7 @@
         "births_m": 17.7,
         "deaths_m": 9.72,
         "share_65": 8.9,
+        "median_age": 36.82,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -5660,6 +5970,7 @@
         "births_m": 15.26,
         "deaths_m": 9.71,
         "share_65": 8.9,
+        "median_age": 37.18,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -5678,6 +5989,7 @@
         "births_m": 14.68,
         "deaths_m": 9.7,
         "share_65": 8.9,
+        "median_age": 37.53,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -5696,6 +6008,7 @@
         "births_m": 12.03,
         "deaths_m": 9.98,
         "share_65": 13.5,
+        "median_age": 37.9,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -5714,6 +6027,7 @@
         "births_m": 10.62,
         "deaths_m": 10.14,
         "share_65": 8.9,
+        "median_age": 38.29,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -5732,6 +6046,7 @@
         "births_m": 9.56,
         "deaths_m": 10.4,
         "share_65": 8.9,
+        "median_age": 38.7,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -5750,6 +6065,7 @@
         "births_m": 9.02,
         "deaths_m": 11.09,
         "share_65": 8.9,
+        "median_age": 39.07,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -5768,6 +6084,7 @@
         "births_m": 9.54,
         "deaths_m": 10.93,
         "share_65": 15.4,
+        "median_age": 39.6,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -5786,6 +6103,7 @@
         "births_m": 7.92,
         "deaths_m": 11.31,
         "share_65": 15.9,
+        "median_age": 40.96,
         "women_20_34_m": 128.69,
         "never_married_pct": 18.0,
         "marital_fert": 1.28,
@@ -5804,6 +6122,7 @@
         "births_m": 7.33,
         "deaths_m": 11.18,
         "share_65": 16.41,
+        "median_age": 41.54,
         "women_20_34_m": 125.18,
         "never_married_pct": 20.2,
         "marital_fert": 1.24,
@@ -5822,6 +6141,7 @@
         "births_m": 6.74,
         "deaths_m": 11.29,
         "share_65": 17.07,
+        "median_age": 42.14,
         "women_20_34_m": 122.42,
         "never_married_pct": 22.1,
         "marital_fert": 1.21,
@@ -5840,6 +6160,7 @@
         "births_m": 6.31,
         "deaths_m": 11.39,
         "share_65": 18.05,
+        "median_age": 42.76,
         "women_20_34_m": 119.74,
         "never_married_pct": 23.8,
         "marital_fert": 1.19,
@@ -5858,6 +6179,7 @@
         "births_m": 6.01,
         "deaths_m": 11.49,
         "share_65": 18.95,
+        "median_age": 43.4,
         "women_20_34_m": 117.09,
         "never_married_pct": 25.4,
         "marital_fert": 1.16,
@@ -5876,6 +6198,7 @@
         "births_m": 5.75,
         "deaths_m": 11.58,
         "share_65": 19.88,
+        "median_age": 44.04,
         "women_20_34_m": 114.73,
         "never_married_pct": 26.7,
         "marital_fert": 1.14,
@@ -5894,6 +6217,7 @@
         "births_m": 5.51,
         "deaths_m": 11.67,
         "share_65": 20.76,
+        "median_age": 44.7,
         "women_20_34_m": 113.29,
         "never_married_pct": 28.0,
         "marital_fert": 1.12,
@@ -5912,6 +6236,7 @@
         "births_m": 5.3,
         "deaths_m": 11.76,
         "share_65": 21.66,
+        "median_age": 45.37,
         "women_20_34_m": 112.86,
         "never_married_pct": 29.1,
         "marital_fert": 1.11,
@@ -5930,6 +6255,7 @@
         "births_m": 5.11,
         "deaths_m": 11.86,
         "share_65": 22.69,
+        "median_age": 46.03,
         "women_20_34_m": 112.05,
         "never_married_pct": 30.0,
         "marital_fert": 1.1,
@@ -5948,6 +6274,7 @@
         "births_m": 4.94,
         "deaths_m": 11.96,
         "share_65": 23.71,
+        "median_age": 46.7,
         "women_20_34_m": 112.34,
         "never_married_pct": 30.9,
         "marital_fert": 1.08,
@@ -5966,6 +6293,7 @@
         "births_m": 4.8,
         "deaths_m": 12.08,
         "share_65": 24.75,
+        "median_age": 47.36,
         "women_20_34_m": 111.96,
         "never_married_pct": 31.7,
         "marital_fert": 1.07,
@@ -5984,6 +6312,7 @@
         "births_m": 4.68,
         "deaths_m": 12.2,
         "share_65": 25.71,
+        "median_age": 48.02,
         "women_20_34_m": 113.0,
         "never_married_pct": 32.4,
         "marital_fert": 1.06,
@@ -6002,6 +6331,7 @@
         "births_m": 4.59,
         "deaths_m": 12.33,
         "share_65": 26.66,
+        "median_age": 48.67,
         "women_20_34_m": 113.78,
         "never_married_pct": 33.0,
         "marital_fert": 1.06,
@@ -6020,6 +6350,7 @@
         "births_m": 4.52,
         "deaths_m": 12.47,
         "share_65": 27.56,
+        "median_age": 49.32,
         "women_20_34_m": 113.72,
         "never_married_pct": 33.5,
         "marital_fert": 1.05,
@@ -6038,6 +6369,7 @@
         "births_m": 4.47,
         "deaths_m": 12.62,
         "share_65": 28.32,
+        "median_age": 49.97,
         "women_20_34_m": 113.5,
         "never_married_pct": 34.0,
         "marital_fert": 1.04,
@@ -6056,6 +6388,7 @@
         "births_m": 4.43,
         "deaths_m": 12.78,
         "share_65": 29.01,
+        "median_age": 50.62,
         "women_20_34_m": 111.94,
         "never_married_pct": 34.4,
         "marital_fert": 1.04,
@@ -6074,6 +6407,7 @@
         "births_m": 4.4,
         "deaths_m": 12.95,
         "share_65": 29.53,
+        "median_age": 51.26,
         "women_20_34_m": 109.94,
         "never_married_pct": 34.8,
         "marital_fert": 1.03,
@@ -6092,6 +6426,7 @@
         "births_m": 4.38,
         "deaths_m": 13.13,
         "share_65": 30.02,
+        "median_age": 51.89,
         "women_20_34_m": 107.41,
         "never_married_pct": 35.2,
         "marital_fert": 1.03,
@@ -6110,6 +6445,7 @@
         "births_m": 4.36,
         "deaths_m": 13.32,
         "share_65": 30.48,
+        "median_age": 52.51,
         "women_20_34_m": 104.56,
         "never_married_pct": 35.5,
         "marital_fert": 1.02,
@@ -6128,6 +6464,7 @@
         "births_m": 4.34,
         "deaths_m": 13.52,
         "share_65": 30.93,
+        "median_age": 53.12,
         "women_20_34_m": 102.06,
         "never_married_pct": 35.8,
         "marital_fert": 1.02,
@@ -6146,6 +6483,7 @@
         "births_m": 4.31,
         "deaths_m": 13.73,
         "share_65": 31.42,
+        "median_age": 53.7,
         "women_20_34_m": 98.75,
         "never_married_pct": 36.0,
         "marital_fert": 1.02,
@@ -6164,6 +6502,7 @@
         "births_m": 4.26,
         "deaths_m": 13.94,
         "share_65": 32.11,
+        "median_age": 54.28,
         "women_20_34_m": 94.26,
         "never_married_pct": 36.2,
         "marital_fert": 1.02,
@@ -6182,6 +6521,7 @@
         "births_m": 4.19,
         "deaths_m": 14.17,
         "share_65": 32.93,
+        "median_age": 54.85,
         "women_20_34_m": 88.64,
         "never_married_pct": 36.4,
         "marital_fert": 1.01,
@@ -6200,6 +6540,7 @@
         "births_m": 4.1,
         "deaths_m": 14.4,
         "share_65": 33.63,
+        "median_age": 55.42,
         "women_20_34_m": 83.68,
         "never_married_pct": 36.6,
         "marital_fert": 1.01,
@@ -6218,6 +6559,7 @@
         "births_m": 3.99,
         "deaths_m": 14.63,
         "share_65": 34.33,
+        "median_age": 55.98,
         "women_20_34_m": 77.98,
         "never_married_pct": 36.7,
         "marital_fert": 1.01,
@@ -6236,6 +6578,7 @@
         "births_m": 3.85,
         "deaths_m": 14.86,
         "share_65": 35.15,
+        "median_age": 56.54,
         "women_20_34_m": 73.17,
         "never_married_pct": 36.9,
         "marital_fert": 1.01,
@@ -6254,6 +6597,7 @@
         "births_m": 3.69,
         "deaths_m": 15.1,
         "share_65": 36.11,
+        "median_age": 57.1,
         "women_20_34_m": 67.19,
         "never_married_pct": 37.0,
         "marital_fert": 1.01,
@@ -6272,6 +6616,7 @@
         "births_m": 3.51,
         "deaths_m": 15.34,
         "share_65": 37.19,
+        "median_age": 57.64,
         "women_20_34_m": 61.6,
         "never_married_pct": 37.1,
         "marital_fert": 1.01,
@@ -6290,6 +6635,7 @@
         "births_m": 3.32,
         "deaths_m": 15.58,
         "share_65": 38.23,
+        "median_age": 58.19,
         "women_20_34_m": 57.01,
         "never_married_pct": 37.2,
         "marital_fert": 1.01,
@@ -6308,6 +6654,7 @@
         "births_m": 3.12,
         "deaths_m": 15.82,
         "share_65": 39.25,
+        "median_age": 58.73,
         "women_20_34_m": 52.58,
         "never_married_pct": 37.3,
         "marital_fert": 1.01,
@@ -6326,6 +6673,7 @@
         "births_m": 2.92,
         "deaths_m": 16.05,
         "share_65": 40.28,
+        "median_age": 59.27,
         "women_20_34_m": 49.29,
         "never_married_pct": 37.4,
         "marital_fert": 1.0,
@@ -6344,6 +6692,7 @@
         "births_m": 2.72,
         "deaths_m": 16.28,
         "share_65": 41.23,
+        "median_age": 59.81,
         "women_20_34_m": 46.57,
         "never_married_pct": 37.4,
         "marital_fert": 1.0,
@@ -6362,6 +6711,7 @@
         "births_m": 2.54,
         "deaths_m": 16.5,
         "share_65": 42.08,
+        "median_age": 60.34,
         "women_20_34_m": 44.28,
         "never_married_pct": 37.5,
         "marital_fert": 1.0,
@@ -6380,6 +6730,7 @@
         "births_m": 2.36,
         "deaths_m": 16.71,
         "share_65": 42.95,
+        "median_age": 60.87,
         "women_20_34_m": 42.19,
         "never_married_pct": 37.6,
         "marital_fert": 1.0,
@@ -6398,6 +6749,7 @@
         "births_m": 2.2,
         "deaths_m": 16.91,
         "share_65": 43.82,
+        "median_age": 61.38,
         "women_20_34_m": 39.8,
         "never_married_pct": 37.6,
         "marital_fert": 1.0,
@@ -6416,6 +6768,7 @@
         "births_m": 2.05,
         "deaths_m": 17.09,
         "share_65": 44.67,
+        "median_age": 61.88,
         "women_20_34_m": 38.17,
         "never_married_pct": 37.6,
         "marital_fert": 1.0,
@@ -6434,6 +6787,7 @@
         "births_m": 1.92,
         "deaths_m": 17.26,
         "share_65": 45.55,
+        "median_age": 62.35,
         "women_20_34_m": 36.78,
         "never_married_pct": 37.7,
         "marital_fert": 1.0,
@@ -6452,6 +6806,7 @@
         "births_m": 1.8,
         "deaths_m": 17.42,
         "share_65": 46.43,
+        "median_age": 62.82,
         "women_20_34_m": 35.65,
         "never_married_pct": 37.7,
         "marital_fert": 1.0,
@@ -6470,6 +6825,7 @@
         "births_m": 1.69,
         "deaths_m": 17.56,
         "share_65": 47.24,
+        "median_age": 63.27,
         "women_20_34_m": 34.73,
         "never_married_pct": 37.7,
         "marital_fert": 1.0,
@@ -6488,6 +6844,7 @@
         "births_m": 1.61,
         "deaths_m": 17.67,
         "share_65": 47.97,
+        "median_age": 63.71,
         "women_20_34_m": 33.94,
         "never_married_pct": 37.8,
         "marital_fert": 1.0,
@@ -6506,6 +6863,7 @@
         "births_m": 1.53,
         "deaths_m": 17.73,
         "share_65": 48.66,
+        "median_age": 64.14,
         "women_20_34_m": 33.26,
         "never_married_pct": 37.8,
         "marital_fert": 1.0,
@@ -6524,6 +6882,7 @@
         "births_m": 1.46,
         "deaths_m": 17.76,
         "share_65": 49.32,
+        "median_age": 64.55,
         "women_20_34_m": 32.67,
         "never_married_pct": 37.8,
         "marital_fert": 1.0,
@@ -6542,6 +6901,7 @@
         "births_m": 1.41,
         "deaths_m": 17.77,
         "share_65": 49.94,
+        "median_age": 64.96,
         "women_20_34_m": 32.15,
         "never_married_pct": 37.8,
         "marital_fert": 1.0,
@@ -6560,6 +6920,7 @@
         "births_m": 1.36,
         "deaths_m": 17.75,
         "share_65": 50.55,
+        "median_age": 65.36,
         "women_20_34_m": 31.68,
         "never_married_pct": 37.9,
         "marital_fert": 1.0,
@@ -6578,6 +6939,7 @@
         "births_m": 1.32,
         "deaths_m": 17.72,
         "share_65": 51.16,
+        "median_age": 65.75,
         "women_20_34_m": 31.23,
         "never_married_pct": 37.9,
         "marital_fert": 1.0,
@@ -6596,6 +6958,7 @@
         "births_m": 1.29,
         "deaths_m": 17.68,
         "share_65": 51.84,
+        "median_age": 66.15,
         "women_20_34_m": 30.78,
         "never_married_pct": 37.9,
         "marital_fert": 1.0,
@@ -6614,6 +6977,7 @@
         "births_m": 1.26,
         "deaths_m": 17.62,
         "share_65": 52.5,
+        "median_age": 66.56,
         "women_20_34_m": 30.32,
         "never_married_pct": 37.9,
         "marital_fert": 1.0,
@@ -6632,6 +6996,7 @@
         "births_m": 1.23,
         "deaths_m": 17.56,
         "share_65": 53.2,
+        "median_age": 66.97,
         "women_20_34_m": 29.8,
         "never_married_pct": 37.9,
         "marital_fert": 1.0,
@@ -6650,6 +7015,7 @@
         "births_m": 1.21,
         "deaths_m": 17.49,
         "share_65": 53.96,
+        "median_age": 67.37,
         "women_20_34_m": 29.23,
         "never_married_pct": 37.9,
         "marital_fert": 1.0,
@@ -6668,6 +7034,7 @@
         "births_m": 1.19,
         "deaths_m": 17.43,
         "share_65": 54.73,
+        "median_age": 67.78,
         "women_20_34_m": 28.59,
         "never_married_pct": 37.9,
         "marital_fert": 1.0,
@@ -6686,6 +7053,7 @@
         "births_m": 1.17,
         "deaths_m": 17.37,
         "share_65": 55.54,
+        "median_age": 68.19,
         "women_20_34_m": 27.87,
         "never_married_pct": 37.9,
         "marital_fert": 1.0,
@@ -6704,6 +7072,7 @@
         "births_m": 1.15,
         "deaths_m": 17.31,
         "share_65": 56.61,
+        "median_age": 68.61,
         "women_20_34_m": 27.07,
         "never_married_pct": 37.9,
         "marital_fert": 1.0,
@@ -6722,6 +7091,7 @@
         "births_m": 1.13,
         "deaths_m": 17.26,
         "share_65": 57.93,
+        "median_age": 69.03,
         "women_20_34_m": 26.19,
         "never_married_pct": 37.9,
         "marital_fert": 1.0,
@@ -6740,6 +7110,7 @@
         "births_m": 1.11,
         "deaths_m": 17.23,
         "share_65": 59.08,
+        "median_age": 69.45,
         "women_20_34_m": 25.23,
         "never_married_pct": 38.0,
         "marital_fert": 1.0,
@@ -6758,6 +7129,7 @@
         "births_m": 1.09,
         "deaths_m": 17.2,
         "share_65": 60.42,
+        "median_age": 69.87,
         "women_20_34_m": 24.2,
         "never_married_pct": 38.0,
         "marital_fert": 1.0,
@@ -6776,6 +7148,7 @@
         "births_m": 1.07,
         "deaths_m": 17.17,
         "share_65": 61.53,
+        "median_age": 70.29,
         "women_20_34_m": 23.12,
         "never_married_pct": 38.0,
         "marital_fert": 1.0,
@@ -6794,6 +7167,7 @@
         "births_m": 1.04,
         "deaths_m": 17.14,
         "share_65": 62.98,
+        "median_age": 70.75,
         "women_20_34_m": 21.99,
         "never_married_pct": 38.0,
         "marital_fert": 1.0,
@@ -6812,6 +7186,7 @@
         "births_m": 1.01,
         "deaths_m": 17.1,
         "share_65": 64.34,
+        "median_age": 71.24,
         "women_20_34_m": 20.84,
         "never_married_pct": 38.0,
         "marital_fert": 1.0,
@@ -6830,6 +7205,7 @@
         "births_m": 0.98,
         "deaths_m": 17.05,
         "share_65": 65.45,
+        "median_age": 71.76,
         "women_20_34_m": 19.68,
         "never_married_pct": 38.0,
         "marital_fert": 1.0,
@@ -6848,6 +7224,7 @@
         "births_m": 0.94,
         "deaths_m": 16.98,
         "share_65": 66.53,
+        "median_age": 72.3,
         "women_20_34_m": 18.53,
         "never_married_pct": 38.0,
         "marital_fert": 1.0,
@@ -6866,6 +7243,7 @@
         "births_m": 0.91,
         "deaths_m": 16.89,
         "share_65": 67.3,
+        "median_age": 72.83,
         "women_20_34_m": 17.42,
         "never_married_pct": 38.0,
         "marital_fert": 1.0,
@@ -6884,6 +7262,7 @@
         "births_m": 0.87,
         "deaths_m": 16.79,
         "share_65": 67.91,
+        "median_age": 73.32,
         "women_20_34_m": 16.35,
         "never_married_pct": 38.0,
         "marital_fert": 1.0,
@@ -6902,6 +7281,7 @@
         "births_m": 0.83,
         "deaths_m": 16.66,
         "share_65": 68.41,
+        "median_age": 73.83,
         "women_20_34_m": 15.34,
         "never_married_pct": 38.0,
         "marital_fert": 1.0,
@@ -6920,6 +7300,7 @@
         "births_m": 0.78,
         "deaths_m": 16.52,
         "share_65": 68.86,
+        "median_age": 74.37,
         "women_20_34_m": 14.4,
         "never_married_pct": 38.0,
         "marital_fert": 1.0,
@@ -6938,6 +7319,7 @@
         "births_m": 0.74,
         "deaths_m": 16.35,
         "share_65": 69.43,
+        "median_age": 74.9,
         "women_20_34_m": 13.53,
         "never_married_pct": 38.0,
         "marital_fert": 1.0,
@@ -6956,6 +7338,7 @@
         "births_m": 0.7,
         "deaths_m": 16.16,
         "share_65": 69.78,
+        "median_age": 75.38,
         "women_20_34_m": 12.75,
         "never_married_pct": 38.0,
         "marital_fert": 1.0,
@@ -6974,6 +7357,7 @@
         "births_m": 0.66,
         "deaths_m": 15.96,
         "share_65": 70.08,
+        "median_age": 75.89,
         "women_20_34_m": 12.04,
         "never_married_pct": 38.0,
         "marital_fert": 1.0,
@@ -6992,6 +7376,7 @@
         "births_m": 0.62,
         "deaths_m": 15.75,
         "share_65": 70.31,
+        "median_age": 76.44,
         "women_20_34_m": 11.42,
         "never_married_pct": 38.0,
         "marital_fert": 1.0,
@@ -7010,6 +7395,7 @@
         "births_m": 0.58,
         "deaths_m": 15.53,
         "share_65": 70.5,
+        "median_age": 77.01,
         "women_20_34_m": 10.87,
         "never_married_pct": 38.0,
         "marital_fert": 1.0,
@@ -7028,6 +7414,7 @@
         "births_m": 0.55,
         "deaths_m": 15.31,
         "share_65": 70.66,
+        "median_age": 77.55,
         "women_20_34_m": 10.38,
         "never_married_pct": 38.0,
         "marital_fert": 1.0,
@@ -7046,6 +7433,7 @@
         "births_m": 0.51,
         "deaths_m": 15.09,
         "share_65": 70.79,
+        "median_age": 78.09,
         "women_20_34_m": 9.96,
         "never_married_pct": 38.0,
         "marital_fert": 1.0,
@@ -7064,6 +7452,7 @@
         "births_m": 0.48,
         "deaths_m": 14.86,
         "share_65": 70.91,
+        "median_age": 78.58,
         "women_20_34_m": 9.6,
         "never_married_pct": 38.0,
         "marital_fert": 1.0,
@@ -7082,6 +7471,7 @@
         "births_m": 0.46,
         "deaths_m": 14.63,
         "share_65": 71.01,
+        "median_age": 79.06,
         "women_20_34_m": 9.28,
         "never_married_pct": 38.0,
         "marital_fert": 1.0,
@@ -7100,6 +7490,7 @@
         "births_m": 0.43,
         "deaths_m": 14.4,
         "share_65": 71.09,
+        "median_age": 79.53,
         "women_20_34_m": 9.01,
         "never_married_pct": 38.0,
         "marital_fert": 1.0,
@@ -7118,6 +7509,7 @@
         "births_m": 0.41,
         "deaths_m": 14.16,
         "share_65": 71.17,
+        "median_age": 80.01,
         "women_20_34_m": 8.76,
         "never_married_pct": 38.0,
         "marital_fert": 1.0,
@@ -7136,6 +7528,7 @@
         "births_m": 0.39,
         "deaths_m": 13.93,
         "share_65": 71.23,
+        "median_age": 80.37,
         "women_20_34_m": 8.55,
         "never_married_pct": 38.0,
         "marital_fert": 1.0,
@@ -7156,6 +7549,7 @@
         "births_m": 27.36,
         "deaths_m": 5.61,
         "share_65": 8.9,
+        "median_age": 18.8,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -7174,6 +7568,7 @@
         "births_m": 25.78,
         "deaths_m": 5.79,
         "share_65": 8.9,
+        "median_age": 18.95,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -7192,6 +7587,7 @@
         "births_m": 25.66,
         "deaths_m": 5.96,
         "share_65": 8.9,
+        "median_age": 19.09,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -7210,6 +7606,7 @@
         "births_m": 24.63,
         "deaths_m": 6.12,
         "share_65": 8.9,
+        "median_age": 19.23,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -7228,6 +7625,7 @@
         "births_m": 22.35,
         "deaths_m": 6.28,
         "share_65": 8.9,
+        "median_age": 19.4,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -7246,6 +7644,7 @@
         "births_m": 21.09,
         "deaths_m": 6.41,
         "share_65": 8.9,
+        "median_age": 19.6,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -7264,6 +7663,7 @@
         "births_m": 18.53,
         "deaths_m": 6.54,
         "share_65": 8.9,
+        "median_age": 19.85,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -7282,6 +7682,7 @@
         "births_m": 17.86,
         "deaths_m": 6.66,
         "share_65": 8.9,
+        "median_age": 20.13,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -7300,6 +7701,7 @@
         "births_m": 17.45,
         "deaths_m": 6.78,
         "share_65": 8.9,
+        "median_age": 20.44,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -7318,6 +7720,7 @@
         "births_m": 17.27,
         "deaths_m": 6.9,
         "share_65": 8.9,
+        "median_age": 20.76,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -7336,6 +7739,7 @@
         "births_m": 17.87,
         "deaths_m": 7.02,
         "share_65": 8.9,
+        "median_age": 21.1,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -7354,6 +7758,7 @@
         "births_m": 20.78,
         "deaths_m": 7.14,
         "share_65": 8.9,
+        "median_age": 21.55,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -7372,6 +7777,7 @@
         "births_m": 22.47,
         "deaths_m": 7.27,
         "share_65": 8.9,
+        "median_age": 22.0,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -7390,6 +7796,7 @@
         "births_m": 20.66,
         "deaths_m": 7.41,
         "share_65": 8.9,
+        "median_age": 22.31,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -7408,6 +7815,7 @@
         "births_m": 20.63,
         "deaths_m": 7.54,
         "share_65": 8.9,
+        "median_age": 22.56,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -7426,6 +7834,7 @@
         "births_m": 22.11,
         "deaths_m": 7.67,
         "share_65": 8.9,
+        "median_age": 22.8,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -7444,6 +7853,7 @@
         "births_m": 23.93,
         "deaths_m": 7.82,
         "share_65": 8.9,
+        "median_age": 23.01,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -7462,6 +7872,7 @@
         "births_m": 25.29,
         "deaths_m": 7.98,
         "share_65": 8.9,
+        "median_age": 23.2,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -7480,6 +7891,7 @@
         "births_m": 24.64,
         "deaths_m": 8.14,
         "share_65": 8.9,
+        "median_age": 23.38,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -7498,6 +7910,7 @@
         "births_m": 24.14,
         "deaths_m": 8.3,
         "share_65": 8.9,
+        "median_age": 23.61,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -7516,6 +7929,7 @@
         "births_m": 24.08,
         "deaths_m": 8.52,
         "share_65": 8.9,
+        "median_age": 23.9,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -7534,6 +7948,7 @@
         "births_m": 22.79,
         "deaths_m": 8.66,
         "share_65": 8.9,
+        "median_age": 24.28,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -7552,6 +7967,7 @@
         "births_m": 21.41,
         "deaths_m": 8.8,
         "share_65": 8.9,
+        "median_age": 24.71,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -7570,6 +7986,7 @@
         "births_m": 21.44,
         "deaths_m": 8.94,
         "share_65": 8.9,
+        "median_age": 25.19,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -7588,6 +8005,7 @@
         "births_m": 21.21,
         "deaths_m": 9.07,
         "share_65": 8.9,
+        "median_age": 25.7,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -7606,6 +8024,7 @@
         "births_m": 20.74,
         "deaths_m": 9.21,
         "share_65": 8.9,
+        "median_age": 26.2,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -7624,6 +8043,7 @@
         "births_m": 20.78,
         "deaths_m": 9.26,
         "share_65": 8.9,
+        "median_age": 26.71,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -7642,6 +8062,7 @@
         "births_m": 20.48,
         "deaths_m": 9.32,
         "share_65": 8.9,
+        "median_age": 27.25,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -7660,6 +8081,7 @@
         "births_m": 19.51,
         "deaths_m": 9.37,
         "share_65": 8.9,
+        "median_age": 27.8,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -7678,6 +8100,7 @@
         "births_m": 18.42,
         "deaths_m": 9.41,
         "share_65": 8.9,
+        "median_age": 28.35,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -7696,6 +8119,7 @@
         "births_m": 17.78,
         "deaths_m": 9.44,
         "share_65": 8.9,
+        "median_age": 28.9,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -7714,6 +8138,7 @@
         "births_m": 17.08,
         "deaths_m": 9.47,
         "share_65": 8.9,
+        "median_age": 29.44,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -7732,6 +8157,7 @@
         "births_m": 16.52,
         "deaths_m": 9.49,
         "share_65": 8.9,
+        "median_age": 29.98,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -7750,6 +8176,7 @@
         "births_m": 16.04,
         "deaths_m": 9.51,
         "share_65": 8.9,
+        "median_age": 30.53,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -7768,6 +8195,7 @@
         "births_m": 15.98,
         "deaths_m": 9.53,
         "share_65": 8.9,
+        "median_age": 31.07,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -7786,6 +8214,7 @@
         "births_m": 16.21,
         "deaths_m": 9.55,
         "share_65": 8.9,
+        "median_age": 31.6,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -7804,6 +8233,7 @@
         "births_m": 15.89,
         "deaths_m": 9.56,
         "share_65": 8.9,
+        "median_age": 32.14,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -7822,6 +8252,7 @@
         "births_m": 15.99,
         "deaths_m": 9.57,
         "share_65": 8.9,
+        "median_age": 32.68,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -7840,6 +8271,7 @@
         "births_m": 16.12,
         "deaths_m": 9.58,
         "share_65": 8.9,
+        "median_age": 33.22,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -7858,6 +8290,7 @@
         "births_m": 15.95,
         "deaths_m": 9.58,
         "share_65": 8.9,
+        "median_age": 33.73,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -7876,6 +8309,7 @@
         "births_m": 15.96,
         "deaths_m": 9.59,
         "share_65": 8.9,
+        "median_age": 34.2,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -7894,6 +8328,7 @@
         "births_m": 17.9,
         "deaths_m": 9.61,
         "share_65": 8.9,
+        "median_age": 34.63,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -7912,6 +8347,7 @@
         "births_m": 19.8,
         "deaths_m": 9.64,
         "share_65": 8.9,
+        "median_age": 35.02,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -7930,6 +8366,7 @@
         "births_m": 17.82,
         "deaths_m": 9.65,
         "share_65": 8.9,
+        "median_age": 35.38,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -7948,6 +8385,7 @@
         "births_m": 19.04,
         "deaths_m": 9.68,
         "share_65": 8.9,
+        "median_age": 35.74,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -7966,6 +8404,7 @@
         "births_m": 16.59,
         "deaths_m": 9.68,
         "share_65": 8.9,
+        "median_age": 36.1,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -7984,6 +8423,7 @@
         "births_m": 18.89,
         "deaths_m": 9.7,
         "share_65": 8.9,
+        "median_age": 36.46,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -8002,6 +8442,7 @@
         "births_m": 17.7,
         "deaths_m": 9.72,
         "share_65": 8.9,
+        "median_age": 36.82,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -8020,6 +8461,7 @@
         "births_m": 15.26,
         "deaths_m": 9.71,
         "share_65": 8.9,
+        "median_age": 37.18,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -8038,6 +8480,7 @@
         "births_m": 14.68,
         "deaths_m": 9.7,
         "share_65": 8.9,
+        "median_age": 37.53,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -8056,6 +8499,7 @@
         "births_m": 12.03,
         "deaths_m": 9.98,
         "share_65": 13.5,
+        "median_age": 37.9,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -8074,6 +8518,7 @@
         "births_m": 10.62,
         "deaths_m": 10.14,
         "share_65": 8.9,
+        "median_age": 38.29,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -8092,6 +8537,7 @@
         "births_m": 9.56,
         "deaths_m": 10.4,
         "share_65": 8.9,
+        "median_age": 38.7,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -8110,6 +8556,7 @@
         "births_m": 9.02,
         "deaths_m": 11.09,
         "share_65": 8.9,
+        "median_age": 39.07,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -8128,6 +8575,7 @@
         "births_m": 9.54,
         "deaths_m": 10.93,
         "share_65": 15.4,
+        "median_age": 39.6,
         "women_20_34_m": null,
         "never_married_pct": null,
         "marital_fert": null,
@@ -8146,6 +8594,7 @@
         "births_m": 7.92,
         "deaths_m": 11.31,
         "share_65": 15.9,
+        "median_age": 40.96,
         "women_20_34_m": 128.69,
         "never_married_pct": 18.0,
         "marital_fert": 1.28,
@@ -8164,6 +8613,7 @@
         "births_m": 8.25,
         "deaths_m": 11.61,
         "share_65": 16.37,
+        "median_age": 41.51,
         "women_20_34_m": 125.18,
         "never_married_pct": 16.0,
         "marital_fert": 1.55,
@@ -8182,6 +8632,7 @@
         "births_m": 8.13,
         "deaths_m": 11.71,
         "share_65": 17.01,
+        "median_age": 42.06,
         "women_20_34_m": 122.42,
         "never_married_pct": 16.0,
         "marital_fert": 1.55,
@@ -8200,6 +8651,7 @@
         "births_m": 8.02,
         "deaths_m": 11.78,
         "share_65": 17.94,
+        "median_age": 42.64,
         "women_20_34_m": 119.74,
         "never_married_pct": 16.0,
         "marital_fert": 1.55,
@@ -8218,6 +8670,7 @@
         "births_m": 7.89,
         "deaths_m": 11.85,
         "share_65": 18.8,
+        "median_age": 43.23,
         "women_20_34_m": 117.09,
         "never_married_pct": 16.0,
         "marital_fert": 1.55,
@@ -8236,6 +8689,7 @@
         "births_m": 7.77,
         "deaths_m": 11.92,
         "share_65": 19.68,
+        "median_age": 43.83,
         "women_20_34_m": 114.73,
         "never_married_pct": 16.0,
         "marital_fert": 1.55,
@@ -8254,6 +8708,7 @@
         "births_m": 7.66,
         "deaths_m": 11.99,
         "share_65": 20.51,
+        "median_age": 44.45,
         "women_20_34_m": 113.29,
         "never_married_pct": 16.0,
         "marital_fert": 1.55,
@@ -8272,6 +8727,7 @@
         "births_m": 7.56,
         "deaths_m": 12.07,
         "share_65": 21.35,
+        "median_age": 45.06,
         "women_20_34_m": 112.86,
         "never_married_pct": 16.0,
         "marital_fert": 1.55,
@@ -8290,6 +8746,7 @@
         "births_m": 7.48,
         "deaths_m": 12.15,
         "share_65": 22.32,
+        "median_age": 45.66,
         "women_20_34_m": 112.04,
         "never_married_pct": 16.0,
         "marital_fert": 1.55,
@@ -8308,6 +8765,7 @@
         "births_m": 7.41,
         "deaths_m": 12.25,
         "share_65": 23.27,
+        "median_age": 46.27,
         "women_20_34_m": 112.33,
         "never_married_pct": 16.0,
         "marital_fert": 1.55,
@@ -8326,6 +8784,7 @@
         "births_m": 7.37,
         "deaths_m": 12.35,
         "share_65": 24.25,
+        "median_age": 46.86,
         "women_20_34_m": 111.96,
         "never_married_pct": 16.0,
         "marital_fert": 1.55,
@@ -8344,6 +8803,7 @@
         "births_m": 7.36,
         "deaths_m": 12.46,
         "share_65": 25.13,
+        "median_age": 47.45,
         "women_20_34_m": 112.99,
         "never_married_pct": 16.0,
         "marital_fert": 1.55,
@@ -8362,6 +8822,7 @@
         "births_m": 7.36,
         "deaths_m": 12.58,
         "share_65": 26.0,
+        "median_age": 48.04,
         "women_20_34_m": 113.76,
         "never_married_pct": 16.0,
         "marital_fert": 1.55,
@@ -8380,6 +8841,7 @@
         "births_m": 7.39,
         "deaths_m": 12.71,
         "share_65": 26.82,
+        "median_age": 48.62,
         "women_20_34_m": 113.71,
         "never_married_pct": 16.0,
         "marital_fert": 1.55,
@@ -8398,6 +8860,7 @@
         "births_m": 7.43,
         "deaths_m": 12.86,
         "share_65": 27.49,
+        "median_age": 49.2,
         "women_20_34_m": 113.48,
         "never_married_pct": 16.0,
         "marital_fert": 1.55,
@@ -8416,6 +8879,7 @@
         "births_m": 7.48,
         "deaths_m": 13.01,
         "share_65": 28.08,
+        "median_age": 49.76,
         "women_20_34_m": 111.92,
         "never_married_pct": 16.0,
         "marital_fert": 1.55,
@@ -8434,6 +8898,7 @@
         "births_m": 7.53,
         "deaths_m": 13.18,
         "share_65": 28.51,
+        "median_age": 50.31,
         "women_20_34_m": 109.91,
         "never_married_pct": 16.0,
         "marital_fert": 1.55,
@@ -8452,6 +8917,7 @@
         "births_m": 7.57,
         "deaths_m": 13.36,
         "share_65": 28.9,
+        "median_age": 50.84,
         "women_20_34_m": 107.38,
         "never_married_pct": 16.0,
         "marital_fert": 1.55,
@@ -8470,6 +8936,7 @@
         "births_m": 7.6,
         "deaths_m": 13.54,
         "share_65": 29.26,
+        "median_age": 51.34,
         "women_20_34_m": 104.52,
         "never_married_pct": 16.0,
         "marital_fert": 1.55,
@@ -8488,6 +8955,7 @@
         "births_m": 7.6,
         "deaths_m": 13.74,
         "share_65": 29.6,
+        "median_age": 51.84,
         "women_20_34_m": 102.02,
         "never_married_pct": 16.0,
         "marital_fert": 1.55,
@@ -8506,6 +8974,7 @@
         "births_m": 7.56,
         "deaths_m": 13.95,
         "share_65": 29.98,
+        "median_age": 52.33,
         "women_20_34_m": 98.7,
         "never_married_pct": 16.0,
         "marital_fert": 1.55,
@@ -8524,6 +8993,7 @@
         "births_m": 7.49,
         "deaths_m": 14.16,
         "share_65": 30.56,
+        "median_age": 52.82,
         "women_20_34_m": 94.66,
         "never_married_pct": 16.0,
         "marital_fert": 1.55,
@@ -8542,6 +9012,7 @@
         "births_m": 7.37,
         "deaths_m": 14.38,
         "share_65": 31.25,
+        "median_age": 53.3,
         "women_20_34_m": 89.71,
         "never_married_pct": 16.0,
         "marital_fert": 1.55,
@@ -8560,6 +9031,7 @@
         "births_m": 7.2,
         "deaths_m": 14.6,
         "share_65": 31.82,
+        "median_age": 53.78,
         "women_20_34_m": 85.56,
         "never_married_pct": 16.0,
         "marital_fert": 1.55,
@@ -8578,6 +9050,7 @@
         "births_m": 6.99,
         "deaths_m": 14.83,
         "share_65": 32.39,
+        "median_age": 54.25,
         "women_20_34_m": 80.77,
         "never_married_pct": 16.0,
         "marital_fert": 1.55,
@@ -8596,6 +9069,7 @@
         "births_m": 6.74,
         "deaths_m": 15.07,
         "share_65": 33.07,
+        "median_age": 54.71,
         "women_20_34_m": 76.94,
         "never_married_pct": 16.0,
         "marital_fert": 1.55,
@@ -8614,6 +9088,7 @@
         "births_m": 6.47,
         "deaths_m": 15.3,
         "share_65": 33.89,
+        "median_age": 55.19,
         "women_20_34_m": 71.99,
         "never_married_pct": 16.0,
         "marital_fert": 1.55,
@@ -8632,6 +9107,7 @@
         "births_m": 6.18,
         "deaths_m": 15.54,
         "share_65": 34.81,
+        "median_age": 55.65,
         "women_20_34_m": 67.5,
         "never_married_pct": 16.0,
         "marital_fert": 1.55,
@@ -8650,6 +9126,7 @@
         "births_m": 5.88,
         "deaths_m": 15.77,
         "share_65": 35.69,
+        "median_age": 56.12,
         "women_20_34_m": 64.06,
         "never_married_pct": 16.0,
         "marital_fert": 1.55,
@@ -8668,6 +9145,7 @@
         "births_m": 5.59,
         "deaths_m": 16.01,
         "share_65": 36.54,
+        "median_age": 56.56,
         "women_20_34_m": 60.82,
         "never_married_pct": 16.0,
         "marital_fert": 1.55,
@@ -8686,6 +9164,7 @@
         "births_m": 5.32,
         "deaths_m": 16.23,
         "share_65": 37.41,
+        "median_age": 57.0,
         "women_20_34_m": 58.77,
         "never_married_pct": 16.0,
         "marital_fert": 1.55,
@@ -8704,6 +9183,7 @@
         "births_m": 5.07,
         "deaths_m": 16.45,
         "share_65": 38.19,
+        "median_age": 57.41,
         "women_20_34_m": 57.33,
         "never_married_pct": 16.0,
         "marital_fert": 1.55,
@@ -8722,6 +9202,7 @@
         "births_m": 4.85,
         "deaths_m": 16.67,
         "share_65": 38.86,
+        "median_age": 57.81,
         "women_20_34_m": 56.38,
         "never_married_pct": 16.0,
         "marital_fert": 1.55,
@@ -8740,6 +9221,7 @@
         "births_m": 4.65,
         "deaths_m": 16.87,
         "share_65": 39.55,
+        "median_age": 58.19,
         "women_20_34_m": 55.67,
         "never_married_pct": 16.0,
         "marital_fert": 1.55,
@@ -8758,6 +9240,7 @@
         "births_m": 4.49,
         "deaths_m": 17.06,
         "share_65": 40.24,
+        "median_age": 58.56,
         "women_20_34_m": 54.72,
         "never_married_pct": 16.0,
         "marital_fert": 1.55,
@@ -8776,6 +9259,7 @@
         "births_m": 4.36,
         "deaths_m": 17.24,
         "share_65": 40.9,
+        "median_age": 58.91,
         "women_20_34_m": 54.56,
         "never_married_pct": 16.0,
         "marital_fert": 1.55,
@@ -8794,6 +9278,7 @@
         "births_m": 4.26,
         "deaths_m": 17.4,
         "share_65": 41.57,
+        "median_age": 59.24,
         "women_20_34_m": 54.23,
         "never_married_pct": 16.0,
         "marital_fert": 1.55,
@@ -8812,6 +9297,7 @@
         "births_m": 4.18,
         "deaths_m": 17.55,
         "share_65": 42.23,
+        "median_age": 59.55,
         "women_20_34_m": 53.98,
         "never_married_pct": 16.0,
         "marital_fert": 1.55,
@@ -8830,6 +9316,7 @@
         "births_m": 4.11,
         "deaths_m": 17.68,
         "share_65": 42.82,
+        "median_age": 59.86,
         "women_20_34_m": 53.8,
         "never_married_pct": 16.0,
         "marital_fert": 1.55,
@@ -8848,6 +9335,7 @@
         "births_m": 4.07,
         "deaths_m": 17.78,
         "share_65": 43.33,
+        "median_age": 60.15,
         "women_20_34_m": 53.68,
         "never_married_pct": 16.0,
         "marital_fert": 1.55,
@@ -8866,6 +9354,7 @@
         "births_m": 4.03,
         "deaths_m": 17.83,
         "share_65": 43.79,
+        "median_age": 60.46,
         "women_20_34_m": 53.59,
         "never_married_pct": 16.0,
         "marital_fert": 1.55,
@@ -8884,6 +9373,7 @@
         "births_m": 4.01,
         "deaths_m": 17.85,
         "share_65": 44.21,
+        "median_age": 60.76,
         "women_20_34_m": 53.53,
         "never_married_pct": 16.0,
         "marital_fert": 1.55,
@@ -8902,6 +9392,7 @@
         "births_m": 4.0,
         "deaths_m": 17.85,
         "share_65": 44.59,
+        "median_age": 61.06,
         "women_20_34_m": 53.45,
         "never_married_pct": 16.0,
         "marital_fert": 1.55,
@@ -8920,6 +9411,7 @@
         "births_m": 3.99,
         "deaths_m": 17.83,
         "share_65": 44.93,
+        "median_age": 61.35,
         "women_20_34_m": 53.33,
         "never_married_pct": 16.0,
         "marital_fert": 1.55,
@@ -8938,6 +9430,7 @@
         "births_m": 3.99,
         "deaths_m": 17.79,
         "share_65": 45.28,
+        "median_age": 61.66,
         "women_20_34_m": 53.14,
         "never_married_pct": 16.0,
         "marital_fert": 1.55,
@@ -8956,6 +9449,7 @@
         "births_m": 3.99,
         "deaths_m": 17.74,
         "share_65": 45.67,
+        "median_age": 61.96,
         "women_20_34_m": 52.85,
         "never_married_pct": 16.0,
         "marital_fert": 1.55,
@@ -8974,6 +9468,7 @@
         "births_m": 3.99,
         "deaths_m": 17.68,
         "share_65": 46.04,
+        "median_age": 62.27,
         "women_20_34_m": 52.44,
         "never_married_pct": 16.0,
         "marital_fert": 1.55,
@@ -8992,6 +9487,7 @@
         "births_m": 3.99,
         "deaths_m": 17.62,
         "share_65": 46.43,
+        "median_age": 62.57,
         "women_20_34_m": 51.88,
         "never_married_pct": 16.0,
         "marital_fert": 1.55,
@@ -9010,6 +9506,7 @@
         "births_m": 3.98,
         "deaths_m": 17.55,
         "share_65": 46.85,
+        "median_age": 62.89,
         "women_20_34_m": 51.16,
         "never_married_pct": 16.0,
         "marital_fert": 1.55,
@@ -9028,6 +9525,7 @@
         "births_m": 3.97,
         "deaths_m": 17.49,
         "share_65": 47.27,
+        "median_age": 63.28,
         "women_20_34_m": 50.28,
         "never_married_pct": 16.0,
         "marital_fert": 1.55,
@@ -9046,6 +9544,7 @@
         "births_m": 3.95,
         "deaths_m": 17.43,
         "share_65": 47.7,
+        "median_age": 63.7,
         "women_20_34_m": 49.25,
         "never_married_pct": 16.0,
         "marital_fert": 1.55,
@@ -9064,6 +9563,7 @@
         "births_m": 3.93,
         "deaths_m": 17.38,
         "share_65": 48.36,
+        "median_age": 64.15,
         "women_20_34_m": 48.07,
         "never_married_pct": 16.0,
         "marital_fert": 1.55,
@@ -9082,6 +9582,7 @@
         "births_m": 3.89,
         "deaths_m": 17.33,
         "share_65": 49.21,
+        "median_age": 64.55,
         "women_20_34_m": 46.76,
         "never_married_pct": 16.0,
         "marital_fert": 1.55,
@@ -9100,6 +9601,7 @@
         "births_m": 3.85,
         "deaths_m": 17.29,
         "share_65": 49.89,
+        "median_age": 64.94,
         "women_20_34_m": 45.34,
         "never_married_pct": 16.0,
         "marital_fert": 1.55,
@@ -9118,6 +9620,7 @@
         "births_m": 3.79,
         "deaths_m": 17.26,
         "share_65": 50.72,
+        "median_age": 65.37,
         "women_20_34_m": 43.85,
         "never_married_pct": 16.0,
         "marital_fert": 1.55,
@@ -9136,6 +9639,7 @@
         "births_m": 3.71,
         "deaths_m": 17.23,
         "share_65": 51.33,
+        "median_age": 65.77,
         "women_20_34_m": 42.31,
         "never_married_pct": 16.0,
         "marital_fert": 1.55,
@@ -9154,6 +9658,7 @@
         "births_m": 3.63,
         "deaths_m": 17.2,
         "share_65": 52.21,
+        "median_age": 66.13,
         "women_20_34_m": 40.76,
         "never_married_pct": 16.0,
         "marital_fert": 1.55,
@@ -9172,6 +9677,7 @@
         "births_m": 3.54,
         "deaths_m": 17.17,
         "share_65": 52.99,
+        "median_age": 66.55,
         "women_20_34_m": 39.22,
         "never_married_pct": 16.0,
         "marital_fert": 1.55,
@@ -9190,6 +9696,7 @@
         "births_m": 3.44,
         "deaths_m": 17.11,
         "share_65": 53.54,
+        "median_age": 66.98,
         "women_20_34_m": 37.74,
         "never_married_pct": 16.0,
         "marital_fert": 1.55,
@@ -9208,6 +9715,7 @@
         "births_m": 3.34,
         "deaths_m": 17.04,
         "share_65": 54.05,
+        "median_age": 67.38,
         "women_20_34_m": 36.33,
         "never_married_pct": 16.0,
         "marital_fert": 1.55,
@@ -9226,6 +9734,7 @@
         "births_m": 3.23,
         "deaths_m": 16.95,
         "share_65": 54.28,
+        "median_age": 67.76,
         "women_20_34_m": 35.03,
         "never_married_pct": 16.0,
         "marital_fert": 1.55,
@@ -9244,6 +9753,7 @@
         "births_m": 3.12,
         "deaths_m": 16.84,
         "share_65": 54.37,
+        "median_age": 68.07,
         "women_20_34_m": 33.85,
         "never_married_pct": 16.0,
         "marital_fert": 1.55,
@@ -9262,6 +9772,7 @@
         "births_m": 3.01,
         "deaths_m": 16.72,
         "share_65": 54.35,
+        "median_age": 68.37,
         "women_20_34_m": 32.8,
         "never_married_pct": 16.0,
         "marital_fert": 1.55,
@@ -9280,6 +9791,7 @@
         "births_m": 2.9,
         "deaths_m": 16.57,
         "share_65": 54.27,
+        "median_age": 68.61,
         "women_20_34_m": 31.89,
         "never_married_pct": 16.0,
         "marital_fert": 1.55,
@@ -9298,6 +9810,7 @@
         "births_m": 2.8,
         "deaths_m": 16.4,
         "share_65": 54.28,
+        "median_age": 68.73,
         "women_20_34_m": 31.12,
         "never_married_pct": 16.0,
         "marital_fert": 1.55,
@@ -9316,6 +9829,7 @@
         "births_m": 2.71,
         "deaths_m": 16.22,
         "share_65": 54.1,
+        "median_age": 68.77,
         "women_20_34_m": 30.49,
         "never_married_pct": 16.0,
         "marital_fert": 1.55,
@@ -9334,6 +9848,7 @@
         "births_m": 2.62,
         "deaths_m": 16.02,
         "share_65": 53.98,
+        "median_age": 68.72,
         "women_20_34_m": 29.97,
         "never_married_pct": 16.0,
         "marital_fert": 1.55,
@@ -9352,6 +9867,7 @@
         "births_m": 2.55,
         "deaths_m": 15.81,
         "share_65": 53.86,
+        "median_age": 68.66,
         "women_20_34_m": 29.56,
         "never_married_pct": 16.0,
         "marital_fert": 1.55,
@@ -9370,6 +9886,7 @@
         "births_m": 2.48,
         "deaths_m": 15.6,
         "share_65": 53.75,
+        "median_age": 68.58,
         "women_20_34_m": 29.24,
         "never_married_pct": 16.0,
         "marital_fert": 1.55,
@@ -9388,6 +9905,7 @@
         "births_m": 2.43,
         "deaths_m": 15.38,
         "share_65": 53.63,
+        "median_age": 68.41,
         "women_20_34_m": 28.99,
         "never_married_pct": 16.0,
         "marital_fert": 1.55,
@@ -9406,6 +9924,7 @@
         "births_m": 2.38,
         "deaths_m": 15.17,
         "share_65": 53.5,
+        "median_age": 68.28,
         "women_20_34_m": 28.8,
         "never_married_pct": 16.0,
         "marital_fert": 1.55,
@@ -9424,6 +9943,7 @@
         "births_m": 2.34,
         "deaths_m": 14.95,
         "share_65": 53.38,
+        "median_age": 68.15,
         "women_20_34_m": 28.65,
         "never_married_pct": 16.0,
         "marital_fert": 1.55,
@@ -9442,6 +9962,7 @@
         "births_m": 2.31,
         "deaths_m": 14.73,
         "share_65": 53.25,
+        "median_age": 68.02,
         "women_20_34_m": 28.52,
         "never_married_pct": 16.0,
         "marital_fert": 1.55,
@@ -9460,6 +9981,7 @@
         "births_m": 2.28,
         "deaths_m": 14.51,
         "share_65": 53.13,
+        "median_age": 67.88,
         "women_20_34_m": 28.39,
         "never_married_pct": 16.0,
         "marital_fert": 1.55,
@@ -9478,6 +10000,7 @@
         "births_m": 2.26,
         "deaths_m": 14.3,
         "share_65": 53.0,
+        "median_age": 67.75,
         "women_20_34_m": 28.26,
         "never_married_pct": 16.0,
         "marital_fert": 1.55,
@@ -9496,6 +10019,7 @@
         "births_m": 2.25,
         "deaths_m": 14.08,
         "share_65": 52.89,
+        "median_age": 67.61,
         "women_20_34_m": 28.11,
         "never_married_pct": 16.0,
         "marital_fert": 1.55,
@@ -9512,917 +10036,1048 @@
         "pop_m": 103.4,
         "cbr": 18.8,
         "tfr": 2.13,
-        "births_m": 1.944
+        "births_m": 1.944,
+        "median_age": 29.0
       },
       {
         "year": 1971,
         "pop_m": 105.7,
         "cbr": 19.2,
         "tfr": 2.16,
-        "births_m": 2.029
+        "births_m": 2.029,
+        "median_age": 29.34
       },
       {
         "year": 1972,
         "pop_m": 107.19,
         "cbr": 19.3,
         "tfr": 2.14,
-        "births_m": 2.069
+        "births_m": 2.069,
+        "median_age": 29.68
       },
       {
         "year": 1973,
         "pop_m": 108.71,
         "cbr": 19.4,
         "tfr": 2.14,
-        "births_m": 2.109
+        "births_m": 2.109,
+        "median_age": 30.01
       },
       {
         "year": 1974,
         "pop_m": 110.16,
         "cbr": 18.6,
         "tfr": 2.05,
-        "births_m": 2.049
+        "births_m": 2.049,
+        "median_age": 30.34
       },
       {
         "year": 1975,
         "pop_m": 111.57,
         "cbr": 17.1,
         "tfr": 1.91,
-        "births_m": 1.908
+        "births_m": 1.908,
+        "median_age": 30.67
       },
       {
         "year": 1976,
         "pop_m": 112.78,
         "cbr": 16.3,
         "tfr": 1.85,
-        "births_m": 1.838
+        "births_m": 1.838,
+        "median_age": 31.01
       },
       {
         "year": 1977,
         "pop_m": 113.87,
         "cbr": 15.5,
         "tfr": 1.8,
-        "births_m": 1.765
+        "births_m": 1.765,
+        "median_age": 31.35
       },
       {
         "year": 1978,
         "pop_m": 114.91,
         "cbr": 14.9,
         "tfr": 1.79,
-        "births_m": 1.712
+        "births_m": 1.712,
+        "median_age": 31.72
       },
       {
         "year": 1979,
         "pop_m": 115.89,
         "cbr": 14.2,
         "tfr": 1.77,
-        "births_m": 1.646
+        "births_m": 1.646,
+        "median_age": 32.1
       },
       {
         "year": 1980,
         "pop_m": 116.81,
         "cbr": 13.6,
         "tfr": 1.75,
-        "births_m": 1.589
+        "births_m": 1.589,
+        "median_age": 32.5
       },
       {
         "year": 1981,
         "pop_m": 117.66,
         "cbr": 13.0,
         "tfr": 1.74,
-        "births_m": 1.53
+        "births_m": 1.53,
+        "median_age": 32.93
       },
       {
         "year": 1982,
         "pop_m": 118.48,
         "cbr": 12.8,
         "tfr": 1.77,
-        "births_m": 1.517
+        "births_m": 1.517,
+        "median_age": 33.39
       },
       {
         "year": 1983,
         "pop_m": 119.31,
         "cbr": 12.7,
         "tfr": 1.8,
-        "births_m": 1.515
+        "births_m": 1.515,
+        "median_age": 33.87
       },
       {
         "year": 1984,
         "pop_m": 120.08,
         "cbr": 12.5,
         "tfr": 1.81,
-        "births_m": 1.501
+        "births_m": 1.501,
+        "median_age": 34.36
       },
       {
         "year": 1985,
         "pop_m": 120.84,
         "cbr": 11.9,
         "tfr": 1.76,
-        "births_m": 1.438
+        "births_m": 1.438,
+        "median_age": 34.87
       },
       {
         "year": 1986,
         "pop_m": 121.48,
         "cbr": 11.4,
         "tfr": 1.72,
-        "births_m": 1.385
+        "births_m": 1.385,
+        "median_age": 35.38
       },
       {
         "year": 1987,
         "pop_m": 122.07,
         "cbr": 11.1,
         "tfr": 1.69,
-        "births_m": 1.355
+        "births_m": 1.355,
+        "median_age": 35.88
       },
       {
         "year": 1988,
         "pop_m": 122.58,
         "cbr": 10.8,
         "tfr": 1.66,
-        "births_m": 1.324
+        "births_m": 1.324,
+        "median_age": 36.37
       },
       {
         "year": 1989,
         "pop_m": 123.07,
         "cbr": 10.2,
         "tfr": 1.57,
-        "births_m": 1.255
+        "births_m": 1.255,
+        "median_age": 36.85
       },
       {
         "year": 1990,
         "pop_m": 123.48,
         "cbr": 10.0,
         "tfr": 1.54,
-        "births_m": 1.235
+        "births_m": 1.235,
+        "median_age": 37.3
       },
       {
         "year": 1991,
         "pop_m": 123.96,
         "cbr": 9.9,
         "tfr": 1.53,
-        "births_m": 1.227
+        "births_m": 1.227,
+        "median_age": 37.74
       },
       {
         "year": 1992,
         "pop_m": 124.43,
         "cbr": 9.8,
         "tfr": 1.5,
-        "births_m": 1.219
+        "births_m": 1.219,
+        "median_age": 38.16
       },
       {
         "year": 1993,
         "pop_m": 124.83,
         "cbr": 9.6,
         "tfr": 1.46,
-        "births_m": 1.198
+        "births_m": 1.198,
+        "median_age": 38.58
       },
       {
         "year": 1994,
         "pop_m": 125.18,
         "cbr": 10.0,
         "tfr": 1.5,
-        "births_m": 1.252
+        "births_m": 1.252,
+        "median_age": 38.99
       },
       {
         "year": 1995,
         "pop_m": 125.47,
         "cbr": 9.6,
         "tfr": 1.42,
-        "births_m": 1.205
+        "births_m": 1.205,
+        "median_age": 39.39
       },
       {
         "year": 1996,
         "pop_m": 125.76,
         "cbr": 9.7,
         "tfr": 1.43,
-        "births_m": 1.22
+        "births_m": 1.22,
+        "median_age": 39.78
       },
       {
         "year": 1997,
         "pop_m": 126.06,
         "cbr": 9.5,
         "tfr": 1.39,
-        "births_m": 1.198
+        "births_m": 1.198,
+        "median_age": 40.17
       },
       {
         "year": 1998,
         "pop_m": 126.4,
         "cbr": 9.6,
         "tfr": 1.38,
-        "births_m": 1.213
+        "births_m": 1.213,
+        "median_age": 40.55
       },
       {
         "year": 1999,
         "pop_m": 126.63,
         "cbr": 9.4,
         "tfr": 1.34,
-        "births_m": 1.19
+        "births_m": 1.19,
+        "median_age": 40.93
       },
       {
         "year": 2000,
         "pop_m": 126.84,
         "cbr": 9.5,
         "tfr": 1.36,
-        "births_m": 1.205
+        "births_m": 1.205,
+        "median_age": 41.3
       },
       {
         "year": 2001,
         "pop_m": 127.15,
         "cbr": 9.3,
         "tfr": 1.33,
-        "births_m": 1.182
+        "births_m": 1.182,
+        "median_age": 41.66
       },
       {
         "year": 2002,
         "pop_m": 127.45,
         "cbr": 9.2,
         "tfr": 1.32,
-        "births_m": 1.173
+        "births_m": 1.173,
+        "median_age": 42.01
       },
       {
         "year": 2003,
         "pop_m": 127.72,
         "cbr": 8.9,
         "tfr": 1.29,
-        "births_m": 1.137
+        "births_m": 1.137,
+        "median_age": 42.35
       },
       {
         "year": 2004,
         "pop_m": 127.76,
         "cbr": 8.8,
         "tfr": 1.29,
-        "births_m": 1.124
+        "births_m": 1.124,
+        "median_age": 42.69
       },
       {
         "year": 2005,
         "pop_m": 127.77,
         "cbr": 8.4,
         "tfr": 1.26,
-        "births_m": 1.073
+        "births_m": 1.073,
+        "median_age": 43.02
       },
       {
         "year": 2006,
         "pop_m": 127.85,
         "cbr": 8.7,
         "tfr": 1.32,
-        "births_m": 1.112
+        "births_m": 1.112,
+        "median_age": 43.35
       },
       {
         "year": 2007,
         "pop_m": 128.0,
         "cbr": 8.6,
         "tfr": 1.34,
-        "births_m": 1.101
+        "births_m": 1.101,
+        "median_age": 43.68
       },
       {
         "year": 2008,
         "pop_m": 128.06,
         "cbr": 8.7,
         "tfr": 1.37,
-        "births_m": 1.114
+        "births_m": 1.114,
+        "median_age": 44.01
       },
       {
         "year": 2009,
         "pop_m": 128.05,
         "cbr": 8.5,
         "tfr": 1.37,
-        "births_m": 1.088
+        "births_m": 1.088,
+        "median_age": 44.35
       },
       {
         "year": 2010,
         "pop_m": 128.07,
         "cbr": 8.5,
         "tfr": 1.39,
-        "births_m": 1.089
+        "births_m": 1.089,
+        "median_age": 44.7
       },
       {
         "year": 2011,
         "pop_m": 127.83,
         "cbr": 8.3,
         "tfr": 1.39,
-        "births_m": 1.061
+        "births_m": 1.061,
+        "median_age": 45.06
       },
       {
         "year": 2012,
         "pop_m": 127.63,
         "cbr": 8.2,
         "tfr": 1.41,
-        "births_m": 1.047
+        "births_m": 1.047,
+        "median_age": 45.43
       },
       {
         "year": 2013,
         "pop_m": 127.45,
         "cbr": 8.2,
         "tfr": 1.43,
-        "births_m": 1.045
+        "births_m": 1.045,
+        "median_age": 45.81
       },
       {
         "year": 2014,
         "pop_m": 127.28,
         "cbr": 8.0,
         "tfr": 1.42,
-        "births_m": 1.018
+        "births_m": 1.018,
+        "median_age": 46.19
       },
       {
         "year": 2015,
         "pop_m": 127.14,
         "cbr": 8.0,
         "tfr": 1.45,
-        "births_m": 1.017
+        "births_m": 1.017,
+        "median_age": 46.57
       },
       {
         "year": 2016,
         "pop_m": 127.08,
         "cbr": 7.8,
         "tfr": 1.44,
-        "births_m": 0.991
+        "births_m": 0.991,
+        "median_age": 46.95
       },
       {
         "year": 2017,
         "pop_m": 126.97,
         "cbr": 7.6,
         "tfr": 1.43,
-        "births_m": 0.965
+        "births_m": 0.965,
+        "median_age": 47.32
       },
       {
         "year": 2018,
         "pop_m": 126.81,
         "cbr": 7.4,
         "tfr": 1.42,
-        "births_m": 0.938
+        "births_m": 0.938,
+        "median_age": 47.69
       },
       {
         "year": 2019,
         "pop_m": 126.63,
         "cbr": 7.0,
         "tfr": 1.36,
-        "births_m": 0.886
+        "births_m": 0.886,
+        "median_age": 48.05
       },
       {
         "year": 2020,
         "pop_m": 126.26,
         "cbr": 6.8,
         "tfr": 1.33,
-        "births_m": 0.859
+        "births_m": 0.859,
+        "median_age": 48.4
       },
       {
         "year": 2021,
         "pop_m": 125.68,
         "cbr": 6.6,
         "tfr": 1.3,
-        "births_m": 0.829
+        "births_m": 0.829,
+        "median_age": 48.71
       },
       {
         "year": 2022,
         "pop_m": 125.12,
         "cbr": 6.3,
         "tfr": 1.26,
-        "births_m": 0.788
+        "births_m": 0.788,
+        "median_age": 48.98
       },
       {
         "year": 2023,
         "pop_m": 124.52,
         "cbr": 6.0,
         "tfr": 1.2,
-        "births_m": 0.747
+        "births_m": 0.747,
+        "median_age": 49.24
       },
       {
         "year": 2024,
         "pop_m": 123.98,
         "cbr": 5.7,
         "tfr": 1.15,
-        "births_m": 0.707
+        "births_m": 0.707,
+        "median_age": 49.5
       },
       {
         "year": 2025,
         "pop_m": 123.37,
         "cbr": 5.5,
         "tfr": 1.14,
-        "births_m": 0.679
+        "births_m": 0.679,
+        "median_age": 49.8
       },
       {
         "year": 2026,
         "pop_m": 122.728,
         "cbr": 5.47,
         "tfr": 1.144,
-        "births_m": 0.671
+        "births_m": 0.671,
+        "median_age": 50.15
       },
       {
         "year": 2027,
         "pop_m": 122.095,
         "cbr": 5.43,
         "tfr": 1.148,
-        "births_m": 0.663
+        "births_m": 0.663,
+        "median_age": 50.54
       },
       {
         "year": 2028,
         "pop_m": 121.457,
         "cbr": 5.4,
         "tfr": 1.152,
-        "births_m": 0.656
+        "births_m": 0.656,
+        "median_age": 50.93
       },
       {
         "year": 2029,
         "pop_m": 120.803,
         "cbr": 5.37,
         "tfr": 1.156,
-        "births_m": 0.649
+        "births_m": 0.649,
+        "median_age": 51.3
       },
       {
         "year": 2030,
         "pop_m": 120.12,
         "cbr": 5.35,
         "tfr": 1.16,
-        "births_m": 0.643
+        "births_m": 0.643,
+        "median_age": 51.6
       },
       {
         "year": 2031,
         "pop_m": 119.417,
         "cbr": 5.33,
         "tfr": 1.165,
-        "births_m": 0.637
+        "births_m": 0.637,
+        "median_age": 51.85
       },
       {
         "year": 2032,
         "pop_m": 118.711,
         "cbr": 5.32,
         "tfr": 1.17,
-        "births_m": 0.632
+        "births_m": 0.632,
+        "median_age": 52.1
       },
       {
         "year": 2033,
         "pop_m": 118.002,
         "cbr": 5.31,
         "tfr": 1.175,
-        "births_m": 0.627
+        "births_m": 0.627,
+        "median_age": 52.34
       },
       {
         "year": 2034,
         "pop_m": 117.287,
         "cbr": 5.3,
         "tfr": 1.18,
-        "births_m": 0.622
+        "births_m": 0.622,
+        "median_age": 52.56
       },
       {
         "year": 2035,
         "pop_m": 116.567,
         "cbr": 5.29,
         "tfr": 1.185,
-        "births_m": 0.617
+        "births_m": 0.617,
+        "median_age": 52.77
       },
       {
         "year": 2036,
         "pop_m": 115.84,
         "cbr": 5.28,
         "tfr": 1.19,
-        "births_m": 0.612
+        "births_m": 0.612,
+        "median_age": 52.98
       },
       {
         "year": 2037,
         "pop_m": 115.104,
         "cbr": 5.28,
         "tfr": 1.196,
-        "births_m": 0.607
+        "births_m": 0.607,
+        "median_age": 53.18
       },
       {
         "year": 2038,
         "pop_m": 114.36,
         "cbr": 5.27,
         "tfr": 1.201,
-        "births_m": 0.602
+        "births_m": 0.602,
+        "median_age": 53.36
       },
       {
         "year": 2039,
         "pop_m": 113.606,
         "cbr": 5.26,
         "tfr": 1.205,
-        "births_m": 0.597
+        "births_m": 0.597,
+        "median_age": 53.54
       },
       {
         "year": 2040,
         "pop_m": 112.84,
         "cbr": 5.25,
         "tfr": 1.21,
-        "births_m": 0.592
+        "births_m": 0.592,
+        "median_age": 53.7
       },
       {
         "year": 2041,
         "pop_m": 112.062,
         "cbr": 5.24,
         "tfr": 1.215,
-        "births_m": 0.587
+        "births_m": 0.587,
+        "median_age": 53.85
       },
       {
         "year": 2042,
         "pop_m": 111.272,
         "cbr": 5.23,
         "tfr": 1.219,
-        "births_m": 0.582
+        "births_m": 0.582,
+        "median_age": 53.99
       },
       {
         "year": 2043,
         "pop_m": 110.471,
         "cbr": 5.22,
         "tfr": 1.224,
-        "births_m": 0.576
+        "births_m": 0.576,
+        "median_age": 54.12
       },
       {
         "year": 2044,
         "pop_m": 109.661,
         "cbr": 5.21,
         "tfr": 1.228,
-        "births_m": 0.571
+        "births_m": 0.571,
+        "median_age": 54.24
       },
       {
         "year": 2045,
         "pop_m": 108.844,
         "cbr": 5.2,
         "tfr": 1.233,
-        "births_m": 0.566
+        "births_m": 0.566,
+        "median_age": 54.35
       },
       {
         "year": 2046,
         "pop_m": 108.02,
         "cbr": 5.19,
         "tfr": 1.237,
-        "births_m": 0.56
+        "births_m": 0.56,
+        "median_age": 54.45
       },
       {
         "year": 2047,
         "pop_m": 107.191,
         "cbr": 5.18,
         "tfr": 1.241,
-        "births_m": 0.555
+        "births_m": 0.555,
+        "median_age": 54.55
       },
       {
         "year": 2048,
         "pop_m": 106.359,
         "cbr": 5.17,
         "tfr": 1.244,
-        "births_m": 0.55
+        "births_m": 0.55,
+        "median_age": 54.63
       },
       {
         "year": 2049,
         "pop_m": 105.525,
         "cbr": 5.16,
         "tfr": 1.247,
-        "births_m": 0.544
+        "births_m": 0.544,
+        "median_age": 54.72
       },
       {
         "year": 2050,
         "pop_m": 104.69,
         "cbr": 5.15,
         "tfr": 1.25,
-        "births_m": 0.539
+        "births_m": 0.539,
+        "median_age": 54.8
       },
       {
         "year": 2051,
         "pop_m": 103.855,
         "cbr": 5.14,
         "tfr": 1.252,
-        "births_m": 0.534
+        "births_m": 0.534,
+        "median_age": 54.88
       },
       {
         "year": 2052,
         "pop_m": 103.017,
         "cbr": 5.14,
         "tfr": 1.254,
-        "births_m": 0.529
+        "births_m": 0.529,
+        "median_age": 54.95
       },
       {
         "year": 2053,
         "pop_m": 102.176,
         "cbr": 5.13,
         "tfr": 1.256,
-        "births_m": 0.524
+        "births_m": 0.524,
+        "median_age": 55.02
       },
       {
         "year": 2054,
         "pop_m": 101.331,
         "cbr": 5.12,
         "tfr": 1.258,
-        "births_m": 0.519
+        "births_m": 0.519,
+        "median_age": 55.08
       },
       {
         "year": 2055,
         "pop_m": 100.483,
         "cbr": 5.12,
         "tfr": 1.26,
-        "births_m": 0.514
+        "births_m": 0.514,
+        "median_age": 55.14
       },
       {
         "year": 2056,
         "pop_m": 99.629,
         "cbr": 5.11,
         "tfr": 1.262,
-        "births_m": 0.509
+        "births_m": 0.509,
+        "median_age": 55.19
       },
       {
         "year": 2057,
         "pop_m": 98.769,
         "cbr": 5.11,
         "tfr": 1.264,
-        "births_m": 0.504
+        "births_m": 0.504,
+        "median_age": 55.23
       },
       {
         "year": 2058,
         "pop_m": 97.903,
         "cbr": 5.1,
         "tfr": 1.265,
-        "births_m": 0.5
+        "births_m": 0.5,
+        "median_age": 55.26
       },
       {
         "year": 2059,
         "pop_m": 97.03,
         "cbr": 5.1,
         "tfr": 1.267,
-        "births_m": 0.495
+        "births_m": 0.495,
+        "median_age": 55.29
       },
       {
         "year": 2060,
         "pop_m": 96.15,
         "cbr": 5.1,
         "tfr": 1.268,
-        "births_m": 0.49
+        "births_m": 0.49,
+        "median_age": 55.3
       },
       {
         "year": 2061,
         "pop_m": 95.254,
         "cbr": 5.1,
         "tfr": 1.27,
-        "births_m": 0.486
+        "births_m": 0.486,
+        "median_age": 55.3
       },
       {
         "year": 2062,
         "pop_m": 94.34,
         "cbr": 5.1,
         "tfr": 1.271,
-        "births_m": 0.481
+        "births_m": 0.481,
+        "median_age": 55.29
       },
       {
         "year": 2063,
         "pop_m": 93.411,
         "cbr": 5.11,
         "tfr": 1.272,
-        "births_m": 0.477
+        "births_m": 0.477,
+        "median_age": 55.27
       },
       {
         "year": 2064,
         "pop_m": 92.475,
         "cbr": 5.11,
         "tfr": 1.274,
-        "births_m": 0.473
+        "births_m": 0.473,
+        "median_age": 55.24
       },
       {
         "year": 2065,
         "pop_m": 91.537,
         "cbr": 5.12,
         "tfr": 1.275,
-        "births_m": 0.468
+        "births_m": 0.468,
+        "median_age": 55.2
       },
       {
         "year": 2066,
         "pop_m": 90.601,
         "cbr": 5.12,
         "tfr": 1.276,
-        "births_m": 0.464
+        "births_m": 0.464,
+        "median_age": 55.16
       },
       {
         "year": 2067,
         "pop_m": 89.675,
         "cbr": 5.13,
         "tfr": 1.277,
-        "births_m": 0.46
+        "births_m": 0.46,
+        "median_age": 55.12
       },
       {
         "year": 2068,
         "pop_m": 88.762,
         "cbr": 5.13,
         "tfr": 1.278,
-        "births_m": 0.456
+        "births_m": 0.456,
+        "median_age": 55.08
       },
       {
         "year": 2069,
         "pop_m": 87.868,
         "cbr": 5.14,
         "tfr": 1.279,
-        "births_m": 0.452
+        "births_m": 0.452,
+        "median_age": 55.04
       },
       {
         "year": 2070,
         "pop_m": 87.0,
         "cbr": 5.15,
         "tfr": 1.28,
-        "births_m": 0.448
+        "births_m": 0.448,
+        "median_age": 55.0
       },
       {
         "year": 2071,
         "pop_m": 86.146,
         "cbr": 5.16,
         "tfr": 1.281,
-        "births_m": 0.444
+        "births_m": 0.444,
+        "median_age": 54.97
       },
       {
         "year": 2072,
         "pop_m": 85.292,
         "cbr": 5.17,
         "tfr": 1.282,
-        "births_m": 0.441
+        "births_m": 0.441,
+        "median_age": 54.94
       },
       {
         "year": 2073,
         "pop_m": 84.44,
         "cbr": 5.18,
         "tfr": 1.283,
-        "births_m": 0.437
+        "births_m": 0.437,
+        "median_age": 54.9
       },
       {
         "year": 2074,
         "pop_m": 83.591,
         "cbr": 5.19,
         "tfr": 1.284,
-        "births_m": 0.433
+        "births_m": 0.433,
+        "median_age": 54.87
       },
       {
         "year": 2075,
         "pop_m": 82.747,
         "cbr": 5.2,
         "tfr": 1.284,
-        "births_m": 0.43
+        "births_m": 0.43,
+        "median_age": 54.84
       },
       {
         "year": 2076,
         "pop_m": 81.907,
         "cbr": 5.21,
         "tfr": 1.285,
-        "births_m": 0.426
+        "births_m": 0.426,
+        "median_age": 54.8
       },
       {
         "year": 2077,
         "pop_m": 81.075,
         "cbr": 5.22,
         "tfr": 1.286,
-        "births_m": 0.423
+        "births_m": 0.423,
+        "median_age": 54.77
       },
       {
         "year": 2078,
         "pop_m": 80.25,
         "cbr": 5.23,
         "tfr": 1.287,
-        "births_m": 0.419
+        "births_m": 0.419,
+        "median_age": 54.74
       },
       {
         "year": 2079,
         "pop_m": 79.434,
         "cbr": 5.24,
         "tfr": 1.287,
-        "births_m": 0.416
+        "births_m": 0.416,
+        "median_age": 54.7
       },
       {
         "year": 2080,
         "pop_m": 78.629,
         "cbr": 5.25,
         "tfr": 1.288,
-        "births_m": 0.413
+        "births_m": 0.413,
+        "median_age": 54.67
       },
       {
         "year": 2081,
         "pop_m": 77.835,
         "cbr": 5.26,
         "tfr": 1.289,
-        "births_m": 0.409
+        "births_m": 0.409,
+        "median_age": 54.63
       },
       {
         "year": 2082,
         "pop_m": 77.054,
         "cbr": 5.27,
         "tfr": 1.289,
-        "births_m": 0.406
+        "births_m": 0.406,
+        "median_age": 54.6
       },
       {
         "year": 2083,
         "pop_m": 76.287,
         "cbr": 5.28,
         "tfr": 1.29,
-        "births_m": 0.403
+        "births_m": 0.403,
+        "median_age": 54.57
       },
       {
         "year": 2084,
         "pop_m": 75.535,
         "cbr": 5.29,
         "tfr": 1.291,
-        "births_m": 0.4
+        "births_m": 0.4,
+        "median_age": 54.53
       },
       {
         "year": 2085,
         "pop_m": 74.8,
         "cbr": 5.3,
         "tfr": 1.291,
-        "births_m": 0.396
+        "births_m": 0.396,
+        "median_age": 54.5
       },
       {
         "year": 2086,
         "pop_m": 74.085,
         "cbr": 5.31,
         "tfr": 1.292,
-        "births_m": 0.393
+        "births_m": 0.393,
+        "median_age": 54.47
       },
       {
         "year": 2087,
         "pop_m": 73.39,
         "cbr": 5.32,
         "tfr": 1.292,
-        "births_m": 0.39
+        "births_m": 0.39,
+        "median_age": 54.43
       },
       {
         "year": 2088,
         "pop_m": 72.714,
         "cbr": 5.33,
         "tfr": 1.293,
-        "births_m": 0.388
+        "births_m": 0.388,
+        "median_age": 54.4
       },
       {
         "year": 2089,
         "pop_m": 72.054,
         "cbr": 5.34,
         "tfr": 1.294,
-        "births_m": 0.385
+        "births_m": 0.385,
+        "median_age": 54.37
       },
       {
         "year": 2090,
         "pop_m": 71.407,
         "cbr": 5.35,
         "tfr": 1.294,
-        "births_m": 0.382
+        "births_m": 0.382,
+        "median_age": 54.33
       },
       {
         "year": 2091,
         "pop_m": 70.773,
         "cbr": 5.36,
         "tfr": 1.295,
-        "births_m": 0.379
+        "births_m": 0.379,
+        "median_age": 54.3
       },
       {
         "year": 2092,
         "pop_m": 70.147,
         "cbr": 5.37,
         "tfr": 1.295,
-        "births_m": 0.377
+        "births_m": 0.377,
+        "median_age": 54.27
       },
       {
         "year": 2093,
         "pop_m": 69.529,
         "cbr": 5.38,
         "tfr": 1.296,
-        "births_m": 0.374
+        "births_m": 0.374,
+        "median_age": 54.23
       },
       {
         "year": 2094,
         "pop_m": 68.915,
         "cbr": 5.39,
         "tfr": 1.296,
-        "births_m": 0.371
+        "births_m": 0.371,
+        "median_age": 54.2
       },
       {
         "year": 2095,
         "pop_m": 68.304,
         "cbr": 5.4,
         "tfr": 1.297,
-        "births_m": 0.369
+        "births_m": 0.369,
+        "median_age": 54.17
       },
       {
         "year": 2096,
         "pop_m": 67.692,
         "cbr": 5.41,
         "tfr": 1.297,
-        "births_m": 0.366
+        "births_m": 0.366,
+        "median_age": 54.13
       },
       {
         "year": 2097,
         "pop_m": 67.078,
         "cbr": 5.42,
         "tfr": 1.298,
-        "births_m": 0.364
+        "births_m": 0.364,
+        "median_age": 54.1
       },
       {
         "year": 2098,
         "pop_m": 66.46,
         "cbr": 5.43,
         "tfr": 1.299,
-        "births_m": 0.361
+        "births_m": 0.361,
+        "median_age": 54.07
       },
       {
         "year": 2099,
         "pop_m": 65.835,
         "cbr": 5.44,
         "tfr": 1.299,
-        "births_m": 0.358
+        "births_m": 0.358,
+        "median_age": 54.03
       },
       {
         "year": 2100,
         "pop_m": 65.2,
         "cbr": 5.45,
         "tfr": 1.3,
-        "births_m": 0.355
+        "births_m": 0.355,
+        "median_age": 54.0
       }
     ],
     "KOR": [
@@ -10431,917 +11086,1048 @@
         "pop_m": 32.24,
         "cbr": 31.2,
         "tfr": 4.53,
-        "births_m": 1.006
+        "births_m": 1.006,
+        "median_age": 18.5
       },
       {
         "year": 1971,
         "pop_m": 32.88,
         "cbr": 31.2,
         "tfr": 4.54,
-        "births_m": 1.026
+        "births_m": 1.026,
+        "median_age": 18.82
       },
       {
         "year": 1972,
         "pop_m": 33.51,
         "cbr": 28.4,
         "tfr": 4.12,
-        "births_m": 0.952
+        "births_m": 0.952,
+        "median_age": 19.13
       },
       {
         "year": 1973,
         "pop_m": 34.1,
         "cbr": 28.3,
         "tfr": 4.07,
-        "births_m": 0.965
+        "births_m": 0.965,
+        "median_age": 19.43
       },
       {
         "year": 1974,
         "pop_m": 34.69,
         "cbr": 26.6,
         "tfr": 3.77,
-        "births_m": 0.923
+        "births_m": 0.923,
+        "median_age": 19.73
       },
       {
         "year": 1975,
         "pop_m": 35.28,
         "cbr": 24.8,
         "tfr": 3.43,
-        "births_m": 0.875
+        "births_m": 0.875,
+        "median_age": 20.03
       },
       {
         "year": 1976,
         "pop_m": 35.85,
         "cbr": 22.2,
         "tfr": 3.0,
-        "births_m": 0.796
+        "births_m": 0.796,
+        "median_age": 20.34
       },
       {
         "year": 1977,
         "pop_m": 36.41,
         "cbr": 22.7,
         "tfr": 2.99,
-        "births_m": 0.827
+        "births_m": 0.827,
+        "median_age": 20.67
       },
       {
         "year": 1978,
         "pop_m": 36.97,
         "cbr": 20.3,
         "tfr": 2.64,
-        "births_m": 0.75
+        "births_m": 0.75,
+        "median_age": 21.02
       },
       {
         "year": 1979,
         "pop_m": 37.53,
         "cbr": 23.0,
         "tfr": 2.9,
-        "births_m": 0.863
+        "births_m": 0.863,
+        "median_age": 21.39
       },
       {
         "year": 1980,
         "pop_m": 38.12,
         "cbr": 22.6,
         "tfr": 2.82,
-        "births_m": 0.862
+        "births_m": 0.862,
+        "median_age": 21.8
       },
       {
         "year": 1981,
         "pop_m": 38.72,
         "cbr": 22.4,
         "tfr": 2.57,
-        "births_m": 0.867
+        "births_m": 0.867,
+        "median_age": 22.24
       },
       {
         "year": 1982,
         "pop_m": 39.33,
         "cbr": 21.6,
         "tfr": 2.39,
-        "births_m": 0.85
+        "births_m": 0.85,
+        "median_age": 22.72
       },
       {
         "year": 1983,
         "pop_m": 39.91,
         "cbr": 19.3,
         "tfr": 2.06,
-        "births_m": 0.77
+        "births_m": 0.77,
+        "median_age": 23.23
       },
       {
         "year": 1984,
         "pop_m": 40.41,
         "cbr": 16.7,
         "tfr": 1.74,
-        "births_m": 0.675
+        "births_m": 0.675,
+        "median_age": 23.76
       },
       {
         "year": 1985,
         "pop_m": 40.81,
         "cbr": 16.1,
         "tfr": 1.66,
-        "births_m": 0.657
+        "births_m": 0.657,
+        "median_age": 24.31
       },
       {
         "year": 1986,
         "pop_m": 41.21,
         "cbr": 15.4,
         "tfr": 1.58,
-        "births_m": 0.635
+        "births_m": 0.635,
+        "median_age": 24.86
       },
       {
         "year": 1987,
         "pop_m": 41.62,
         "cbr": 15.0,
         "tfr": 1.53,
-        "births_m": 0.624
+        "births_m": 0.624,
+        "median_age": 25.41
       },
       {
         "year": 1988,
         "pop_m": 42.03,
         "cbr": 15.1,
         "tfr": 1.55,
-        "births_m": 0.635
+        "births_m": 0.635,
+        "median_age": 25.96
       },
       {
         "year": 1989,
         "pop_m": 42.45,
         "cbr": 15.1,
         "tfr": 1.56,
-        "births_m": 0.641
+        "births_m": 0.641,
+        "median_age": 26.49
       },
       {
         "year": 1990,
         "pop_m": 42.87,
         "cbr": 15.2,
         "tfr": 1.57,
-        "births_m": 0.652
+        "births_m": 0.652,
+        "median_age": 27.0
       },
       {
         "year": 1991,
         "pop_m": 43.3,
         "cbr": 16.4,
         "tfr": 1.71,
-        "births_m": 0.71
+        "births_m": 0.71,
+        "median_age": 27.49
       },
       {
         "year": 1992,
         "pop_m": 43.75,
         "cbr": 16.7,
         "tfr": 1.76,
-        "births_m": 0.731
+        "births_m": 0.731,
+        "median_age": 27.96
       },
       {
         "year": 1993,
         "pop_m": 44.19,
         "cbr": 16.0,
         "tfr": 1.65,
-        "births_m": 0.707
+        "births_m": 0.707,
+        "median_age": 28.43
       },
       {
         "year": 1994,
         "pop_m": 44.64,
         "cbr": 16.0,
         "tfr": 1.66,
-        "births_m": 0.714
+        "births_m": 0.714,
+        "median_age": 28.89
       },
       {
         "year": 1995,
         "pop_m": 45.09,
         "cbr": 15.7,
         "tfr": 1.63,
-        "births_m": 0.708
+        "births_m": 0.708,
+        "median_age": 29.34
       },
       {
         "year": 1996,
         "pop_m": 45.52,
         "cbr": 15.0,
         "tfr": 1.57,
-        "births_m": 0.683
+        "births_m": 0.683,
+        "median_age": 29.81
       },
       {
         "year": 1997,
         "pop_m": 45.95,
         "cbr": 14.5,
         "tfr": 1.54,
-        "births_m": 0.666
+        "births_m": 0.666,
+        "median_age": 30.28
       },
       {
         "year": 1998,
         "pop_m": 46.29,
         "cbr": 13.7,
         "tfr": 1.46,
-        "births_m": 0.634
+        "births_m": 0.634,
+        "median_age": 30.76
       },
       {
         "year": 1999,
         "pop_m": 46.62,
         "cbr": 13.2,
         "tfr": 1.43,
-        "births_m": 0.615
+        "births_m": 0.615,
+        "median_age": 31.27
       },
       {
         "year": 2000,
         "pop_m": 47.01,
         "cbr": 13.5,
         "tfr": 1.48,
-        "births_m": 0.635
+        "births_m": 0.635,
+        "median_age": 31.8
       },
       {
         "year": 2001,
         "pop_m": 47.37,
         "cbr": 11.7,
         "tfr": 1.31,
-        "births_m": 0.554
+        "births_m": 0.554,
+        "median_age": 32.36
       },
       {
         "year": 2002,
         "pop_m": 47.64,
         "cbr": 10.3,
         "tfr": 1.18,
-        "births_m": 0.491
+        "births_m": 0.491,
+        "median_age": 32.94
       },
       {
         "year": 2003,
         "pop_m": 47.89,
         "cbr": 10.2,
         "tfr": 1.19,
-        "births_m": 0.488
+        "births_m": 0.488,
+        "median_age": 33.54
       },
       {
         "year": 2004,
         "pop_m": 48.08,
         "cbr": 9.8,
         "tfr": 1.16,
-        "births_m": 0.471
+        "births_m": 0.471,
+        "median_age": 34.16
       },
       {
         "year": 2005,
         "pop_m": 48.18,
         "cbr": 9.0,
         "tfr": 1.09,
-        "births_m": 0.434
+        "births_m": 0.434,
+        "median_age": 34.79
       },
       {
         "year": 2006,
         "pop_m": 48.44,
         "cbr": 9.2,
         "tfr": 1.13,
-        "births_m": 0.446
+        "births_m": 0.446,
+        "median_age": 35.42
       },
       {
         "year": 2007,
         "pop_m": 48.68,
         "cbr": 10.1,
         "tfr": 1.26,
-        "births_m": 0.492
+        "births_m": 0.492,
+        "median_age": 36.05
       },
       {
         "year": 2008,
         "pop_m": 49.05,
         "cbr": 9.4,
         "tfr": 1.19,
-        "births_m": 0.461
+        "births_m": 0.461,
+        "median_age": 36.68
       },
       {
         "year": 2009,
         "pop_m": 49.31,
         "cbr": 9.0,
         "tfr": 1.15,
-        "births_m": 0.444
+        "births_m": 0.444,
+        "median_age": 37.3
       },
       {
         "year": 2010,
         "pop_m": 49.55,
         "cbr": 9.4,
         "tfr": 1.23,
-        "births_m": 0.466
+        "births_m": 0.466,
+        "median_age": 37.9
       },
       {
         "year": 2011,
         "pop_m": 49.94,
         "cbr": 9.4,
         "tfr": 1.24,
-        "births_m": 0.469
+        "births_m": 0.469,
+        "median_age": 38.49
       },
       {
         "year": 2012,
         "pop_m": 50.2,
         "cbr": 9.6,
         "tfr": 1.3,
-        "births_m": 0.482
+        "births_m": 0.482,
+        "median_age": 39.08
       },
       {
         "year": 2013,
         "pop_m": 50.43,
         "cbr": 8.6,
         "tfr": 1.19,
-        "births_m": 0.434
+        "births_m": 0.434,
+        "median_age": 39.66
       },
       {
         "year": 2014,
         "pop_m": 50.75,
         "cbr": 8.6,
         "tfr": 1.21,
-        "births_m": 0.436
+        "births_m": 0.436,
+        "median_age": 40.24
       },
       {
         "year": 2015,
         "pop_m": 51.01,
         "cbr": 8.6,
         "tfr": 1.24,
-        "births_m": 0.439
+        "births_m": 0.439,
+        "median_age": 40.82
       },
       {
         "year": 2016,
         "pop_m": 51.22,
         "cbr": 7.9,
         "tfr": 1.17,
-        "births_m": 0.405
+        "births_m": 0.405,
+        "median_age": 41.39
       },
       {
         "year": 2017,
         "pop_m": 51.36,
         "cbr": 7.0,
         "tfr": 1.05,
-        "births_m": 0.36
+        "births_m": 0.36,
+        "median_age": 41.97
       },
       {
         "year": 2018,
         "pop_m": 51.59,
         "cbr": 6.4,
         "tfr": 0.98,
-        "births_m": 0.33
+        "births_m": 0.33,
+        "median_age": 42.54
       },
       {
         "year": 2019,
         "pop_m": 51.76,
         "cbr": 5.9,
         "tfr": 0.92,
-        "births_m": 0.305
+        "births_m": 0.305,
+        "median_age": 43.12
       },
       {
         "year": 2020,
         "pop_m": 51.84,
         "cbr": 5.3,
         "tfr": 0.84,
-        "births_m": 0.275
+        "births_m": 0.275,
+        "median_age": 43.7
       },
       {
         "year": 2021,
         "pop_m": 51.77,
         "cbr": 5.1,
         "tfr": 0.81,
-        "births_m": 0.264
+        "births_m": 0.264,
+        "median_age": 44.28
       },
       {
         "year": 2022,
         "pop_m": 51.67,
         "cbr": 4.9,
         "tfr": 0.78,
-        "births_m": 0.253
+        "births_m": 0.253,
+        "median_age": 44.85
       },
       {
         "year": 2023,
         "pop_m": 51.71,
         "cbr": 4.5,
         "tfr": 0.72,
-        "births_m": 0.233
+        "births_m": 0.233,
+        "median_age": 45.43
       },
       {
         "year": 2024,
         "pop_m": 51.75,
         "cbr": 4.7,
         "tfr": 0.75,
-        "births_m": 0.243
+        "births_m": 0.243,
+        "median_age": 46.01
       },
       {
         "year": 2025,
         "pop_m": 51.68,
         "cbr": 4.9,
         "tfr": 0.8,
-        "births_m": 0.253
+        "births_m": 0.253,
+        "median_age": 46.6
       },
       {
         "year": 2026,
         "pop_m": 51.611,
         "cbr": 4.87,
         "tfr": 0.806,
-        "births_m": 0.251
+        "births_m": 0.251,
+        "median_age": 47.22
       },
       {
         "year": 2027,
         "pop_m": 51.548,
         "cbr": 4.84,
         "tfr": 0.811,
-        "births_m": 0.249
+        "births_m": 0.249,
+        "median_age": 47.86
       },
       {
         "year": 2028,
         "pop_m": 51.482,
         "cbr": 4.81,
         "tfr": 0.817,
-        "births_m": 0.248
+        "births_m": 0.248,
+        "median_age": 48.51
       },
       {
         "year": 2029,
         "pop_m": 51.406,
         "cbr": 4.78,
         "tfr": 0.823,
-        "births_m": 0.246
+        "births_m": 0.246,
+        "median_age": 49.13
       },
       {
         "year": 2030,
         "pop_m": 51.31,
         "cbr": 4.75,
         "tfr": 0.83,
-        "births_m": 0.244
+        "births_m": 0.244,
+        "median_age": 49.7
       },
       {
         "year": 2031,
         "pop_m": 51.206,
         "cbr": 4.72,
         "tfr": 0.838,
-        "births_m": 0.242
+        "births_m": 0.242,
+        "median_age": 50.24
       },
       {
         "year": 2032,
         "pop_m": 51.109,
         "cbr": 4.69,
         "tfr": 0.847,
-        "births_m": 0.24
+        "births_m": 0.24,
+        "median_age": 50.77
       },
       {
         "year": 2033,
         "pop_m": 51.014,
         "cbr": 4.67,
         "tfr": 0.856,
-        "births_m": 0.238
+        "births_m": 0.238,
+        "median_age": 51.3
       },
       {
         "year": 2034,
         "pop_m": 50.916,
         "cbr": 4.64,
         "tfr": 0.866,
-        "births_m": 0.236
+        "births_m": 0.236,
+        "median_age": 51.82
       },
       {
         "year": 2035,
         "pop_m": 50.813,
         "cbr": 4.61,
         "tfr": 0.876,
-        "births_m": 0.234
+        "births_m": 0.234,
+        "median_age": 52.33
       },
       {
         "year": 2036,
         "pop_m": 50.699,
         "cbr": 4.58,
         "tfr": 0.885,
-        "births_m": 0.232
+        "births_m": 0.232,
+        "median_age": 52.82
       },
       {
         "year": 2037,
         "pop_m": 50.571,
         "cbr": 4.55,
         "tfr": 0.895,
-        "births_m": 0.23
+        "births_m": 0.23,
+        "median_age": 53.31
       },
       {
         "year": 2038,
         "pop_m": 50.424,
         "cbr": 4.52,
         "tfr": 0.904,
-        "births_m": 0.228
+        "births_m": 0.228,
+        "median_age": 53.79
       },
       {
         "year": 2039,
         "pop_m": 50.255,
         "cbr": 4.49,
         "tfr": 0.912,
-        "births_m": 0.226
+        "births_m": 0.226,
+        "median_age": 54.25
       },
       {
         "year": 2040,
         "pop_m": 50.06,
         "cbr": 4.45,
         "tfr": 0.92,
-        "births_m": 0.223
+        "births_m": 0.223,
+        "median_age": 54.7
       },
       {
         "year": 2041,
         "pop_m": 49.842,
         "cbr": 4.41,
         "tfr": 0.927,
-        "births_m": 0.22
+        "births_m": 0.22,
+        "median_age": 55.13
       },
       {
         "year": 2042,
         "pop_m": 49.609,
         "cbr": 4.36,
         "tfr": 0.935,
-        "births_m": 0.216
+        "births_m": 0.216,
+        "median_age": 55.56
       },
       {
         "year": 2043,
         "pop_m": 49.359,
         "cbr": 4.31,
         "tfr": 0.942,
-        "births_m": 0.213
+        "births_m": 0.213,
+        "median_age": 55.97
       },
       {
         "year": 2044,
         "pop_m": 49.092,
         "cbr": 4.25,
         "tfr": 0.948,
-        "births_m": 0.209
+        "births_m": 0.209,
+        "median_age": 56.37
       },
       {
         "year": 2045,
         "pop_m": 48.808,
         "cbr": 4.2,
         "tfr": 0.955,
-        "births_m": 0.205
+        "births_m": 0.205,
+        "median_age": 56.76
       },
       {
         "year": 2046,
         "pop_m": 48.506,
         "cbr": 4.14,
         "tfr": 0.961,
-        "births_m": 0.201
+        "births_m": 0.201,
+        "median_age": 57.14
       },
       {
         "year": 2047,
         "pop_m": 48.185,
         "cbr": 4.09,
         "tfr": 0.966,
-        "births_m": 0.197
+        "births_m": 0.197,
+        "median_age": 57.5
       },
       {
         "year": 2048,
         "pop_m": 47.846,
         "cbr": 4.04,
         "tfr": 0.971,
-        "births_m": 0.193
+        "births_m": 0.193,
+        "median_age": 57.85
       },
       {
         "year": 2049,
         "pop_m": 47.488,
         "cbr": 3.99,
         "tfr": 0.976,
-        "births_m": 0.19
+        "births_m": 0.19,
+        "median_age": 58.18
       },
       {
         "year": 2050,
         "pop_m": 47.11,
         "cbr": 3.95,
         "tfr": 0.98,
-        "births_m": 0.186
+        "births_m": 0.186,
+        "median_age": 58.5
       },
       {
         "year": 2051,
         "pop_m": 46.706,
         "cbr": 3.91,
         "tfr": 0.984,
-        "births_m": 0.183
+        "births_m": 0.183,
+        "median_age": 58.8
       },
       {
         "year": 2052,
         "pop_m": 46.272,
         "cbr": 3.88,
         "tfr": 0.987,
-        "births_m": 0.18
+        "births_m": 0.18,
+        "median_age": 59.09
       },
       {
         "year": 2053,
         "pop_m": 45.813,
         "cbr": 3.85,
         "tfr": 0.991,
-        "births_m": 0.176
+        "births_m": 0.176,
+        "median_age": 59.37
       },
       {
         "year": 2054,
         "pop_m": 45.333,
         "cbr": 3.82,
         "tfr": 0.994,
-        "births_m": 0.173
+        "births_m": 0.173,
+        "median_age": 59.63
       },
       {
         "year": 2055,
         "pop_m": 44.839,
         "cbr": 3.8,
         "tfr": 0.997,
-        "births_m": 0.17
+        "births_m": 0.17,
+        "median_age": 59.88
       },
       {
         "year": 2056,
         "pop_m": 44.333,
         "cbr": 3.77,
         "tfr": 1.0,
-        "births_m": 0.167
+        "births_m": 0.167,
+        "median_age": 60.12
       },
       {
         "year": 2057,
         "pop_m": 43.822,
         "cbr": 3.75,
         "tfr": 1.004,
-        "births_m": 0.164
+        "births_m": 0.164,
+        "median_age": 60.34
       },
       {
         "year": 2058,
         "pop_m": 43.31,
         "cbr": 3.73,
         "tfr": 1.006,
-        "births_m": 0.162
+        "births_m": 0.162,
+        "median_age": 60.54
       },
       {
         "year": 2059,
         "pop_m": 42.801,
         "cbr": 3.71,
         "tfr": 1.009,
-        "births_m": 0.159
+        "births_m": 0.159,
+        "median_age": 60.73
       },
       {
         "year": 2060,
         "pop_m": 42.3,
         "cbr": 3.7,
         "tfr": 1.012,
-        "births_m": 0.157
+        "births_m": 0.157,
+        "median_age": 60.9
       },
       {
         "year": 2061,
         "pop_m": 41.804,
         "cbr": 3.69,
         "tfr": 1.015,
-        "births_m": 0.154
+        "births_m": 0.154,
+        "median_age": 61.06
       },
       {
         "year": 2062,
         "pop_m": 41.305,
         "cbr": 3.68,
         "tfr": 1.017,
-        "births_m": 0.152
+        "births_m": 0.152,
+        "median_age": 61.21
       },
       {
         "year": 2063,
         "pop_m": 40.805,
         "cbr": 3.67,
         "tfr": 1.02,
-        "births_m": 0.15
+        "births_m": 0.15,
+        "median_age": 61.34
       },
       {
         "year": 2064,
         "pop_m": 40.302,
         "cbr": 3.66,
         "tfr": 1.022,
-        "births_m": 0.148
+        "births_m": 0.148,
+        "median_age": 61.47
       },
       {
         "year": 2065,
         "pop_m": 39.798,
         "cbr": 3.66,
         "tfr": 1.025,
-        "births_m": 0.145
+        "births_m": 0.145,
+        "median_age": 61.59
       },
       {
         "year": 2066,
         "pop_m": 39.291,
         "cbr": 3.65,
         "tfr": 1.027,
-        "births_m": 0.143
+        "births_m": 0.143,
+        "median_age": 61.69
       },
       {
         "year": 2067,
         "pop_m": 38.783,
         "cbr": 3.65,
         "tfr": 1.029,
-        "births_m": 0.142
+        "births_m": 0.142,
+        "median_age": 61.79
       },
       {
         "year": 2068,
         "pop_m": 38.274,
         "cbr": 3.65,
         "tfr": 1.032,
-        "births_m": 0.14
+        "births_m": 0.14,
+        "median_age": 61.87
       },
       {
         "year": 2069,
         "pop_m": 37.762,
         "cbr": 3.65,
         "tfr": 1.034,
-        "births_m": 0.138
+        "births_m": 0.138,
+        "median_age": 61.94
       },
       {
         "year": 2070,
         "pop_m": 37.25,
         "cbr": 3.65,
         "tfr": 1.036,
-        "births_m": 0.136
+        "births_m": 0.136,
+        "median_age": 62.01
       },
       {
         "year": 2071,
         "pop_m": 36.735,
         "cbr": 3.65,
         "tfr": 1.038,
-        "births_m": 0.134
+        "births_m": 0.134,
+        "median_age": 62.06
       },
       {
         "year": 2072,
         "pop_m": 36.22,
         "cbr": 3.65,
         "tfr": 1.04,
-        "births_m": 0.132
+        "births_m": 0.132,
+        "median_age": 62.1
       },
       {
         "year": 2073,
         "pop_m": 35.7,
         "cbr": 3.65,
         "tfr": 1.042,
-        "births_m": 0.13
+        "births_m": 0.13,
+        "median_age": 62.13
       },
       {
         "year": 2074,
         "pop_m": 35.171,
         "cbr": 3.66,
         "tfr": 1.044,
-        "births_m": 0.129
+        "births_m": 0.129,
+        "median_age": 62.15
       },
       {
         "year": 2075,
         "pop_m": 34.637,
         "cbr": 3.66,
         "tfr": 1.046,
-        "births_m": 0.127
+        "births_m": 0.127,
+        "median_age": 62.15
       },
       {
         "year": 2076,
         "pop_m": 34.099,
         "cbr": 3.67,
         "tfr": 1.047,
-        "births_m": 0.125
+        "births_m": 0.125,
+        "median_age": 62.15
       },
       {
         "year": 2077,
         "pop_m": 33.56,
         "cbr": 3.68,
         "tfr": 1.049,
-        "births_m": 0.123
+        "births_m": 0.123,
+        "median_age": 62.14
       },
       {
         "year": 2078,
         "pop_m": 33.02,
         "cbr": 3.68,
         "tfr": 1.051,
-        "births_m": 0.122
+        "births_m": 0.122,
+        "median_age": 62.12
       },
       {
         "year": 2079,
         "pop_m": 32.482,
         "cbr": 3.69,
         "tfr": 1.052,
-        "births_m": 0.12
+        "births_m": 0.12,
+        "median_age": 62.09
       },
       {
         "year": 2080,
         "pop_m": 31.947,
         "cbr": 3.7,
         "tfr": 1.054,
-        "births_m": 0.118
+        "births_m": 0.118,
+        "median_age": 62.05
       },
       {
         "year": 2081,
         "pop_m": 31.419,
         "cbr": 3.71,
         "tfr": 1.055,
-        "births_m": 0.117
+        "births_m": 0.117,
+        "median_age": 62.01
       },
       {
         "year": 2082,
         "pop_m": 30.898,
         "cbr": 3.72,
         "tfr": 1.057,
-        "births_m": 0.115
+        "births_m": 0.115,
+        "median_age": 61.96
       },
       {
         "year": 2083,
         "pop_m": 30.387,
         "cbr": 3.73,
         "tfr": 1.058,
-        "births_m": 0.113
+        "births_m": 0.113,
+        "median_age": 61.91
       },
       {
         "year": 2084,
         "pop_m": 29.887,
         "cbr": 3.74,
         "tfr": 1.059,
-        "births_m": 0.112
+        "births_m": 0.112,
+        "median_age": 61.86
       },
       {
         "year": 2085,
         "pop_m": 29.4,
         "cbr": 3.75,
         "tfr": 1.061,
-        "births_m": 0.11
+        "births_m": 0.11,
+        "median_age": 61.8
       },
       {
         "year": 2086,
         "pop_m": 28.926,
         "cbr": 3.76,
         "tfr": 1.062,
-        "births_m": 0.109
+        "births_m": 0.109,
+        "median_age": 61.74
       },
       {
         "year": 2087,
         "pop_m": 28.461,
         "cbr": 3.77,
         "tfr": 1.063,
-        "births_m": 0.107
+        "births_m": 0.107,
+        "median_age": 61.67
       },
       {
         "year": 2088,
         "pop_m": 28.005,
         "cbr": 3.78,
         "tfr": 1.065,
-        "births_m": 0.106
+        "births_m": 0.106,
+        "median_age": 61.6
       },
       {
         "year": 2089,
         "pop_m": 27.555,
         "cbr": 3.79,
         "tfr": 1.066,
-        "births_m": 0.104
+        "births_m": 0.104,
+        "median_age": 61.52
       },
       {
         "year": 2090,
         "pop_m": 27.113,
         "cbr": 3.8,
         "tfr": 1.067,
-        "births_m": 0.103
+        "births_m": 0.103,
+        "median_age": 61.43
       },
       {
         "year": 2091,
         "pop_m": 26.675,
         "cbr": 3.81,
         "tfr": 1.068,
-        "births_m": 0.102
+        "births_m": 0.102,
+        "median_age": 61.34
       },
       {
         "year": 2092,
         "pop_m": 26.242,
         "cbr": 3.82,
         "tfr": 1.07,
-        "births_m": 0.1
+        "births_m": 0.1,
+        "median_age": 61.25
       },
       {
         "year": 2093,
         "pop_m": 25.812,
         "cbr": 3.83,
         "tfr": 1.071,
-        "births_m": 0.099
+        "births_m": 0.099,
+        "median_age": 61.16
       },
       {
         "year": 2094,
         "pop_m": 25.383,
         "cbr": 3.84,
         "tfr": 1.072,
-        "births_m": 0.097
+        "births_m": 0.097,
+        "median_age": 61.06
       },
       {
         "year": 2095,
         "pop_m": 24.956,
         "cbr": 3.85,
         "tfr": 1.073,
-        "births_m": 0.096
+        "births_m": 0.096,
+        "median_age": 60.97
       },
       {
         "year": 2096,
         "pop_m": 24.529,
         "cbr": 3.86,
         "tfr": 1.075,
-        "births_m": 0.095
+        "births_m": 0.095,
+        "median_age": 60.87
       },
       {
         "year": 2097,
         "pop_m": 24.101,
         "cbr": 3.87,
         "tfr": 1.076,
-        "births_m": 0.093
+        "births_m": 0.093,
+        "median_age": 60.77
       },
       {
         "year": 2098,
         "pop_m": 23.671,
         "cbr": 3.88,
         "tfr": 1.077,
-        "births_m": 0.092
+        "births_m": 0.092,
+        "median_age": 60.68
       },
       {
         "year": 2099,
         "pop_m": 23.238,
         "cbr": 3.89,
         "tfr": 1.079,
-        "births_m": 0.09
+        "births_m": 0.09,
+        "median_age": 60.59
       },
       {
         "year": 2100,
         "pop_m": 22.8,
         "cbr": 3.9,
         "tfr": 1.08,
-        "births_m": 0.089
+        "births_m": 0.089,
+        "median_age": 60.5
       }
     ],
     "TWN": [
@@ -11350,917 +12136,1048 @@
         "pop_m": 14.68,
         "cbr": 27.16,
         "tfr": 4.0,
-        "births_m": 0.399
+        "births_m": 0.399,
+        "median_age": 18.9
       },
       {
         "year": 1971,
         "pop_m": 14.985,
         "cbr": 25.66,
         "tfr": 3.68,
-        "births_m": 0.384
+        "births_m": 0.384,
+        "median_age": 19.35
       },
       {
         "year": 1972,
         "pop_m": 15.29,
         "cbr": 24.15,
         "tfr": 3.36,
-        "births_m": 0.369
+        "births_m": 0.369,
+        "median_age": 19.81
       },
       {
         "year": 1973,
         "pop_m": 15.577,
         "cbr": 23.76,
         "tfr": 3.183,
-        "births_m": 0.37
+        "births_m": 0.37,
+        "median_age": 20.27
       },
       {
         "year": 1974,
         "pop_m": 15.863,
         "cbr": 23.37,
         "tfr": 3.007,
-        "births_m": 0.371
+        "births_m": 0.371,
+        "median_age": 20.72
       },
       {
         "year": 1975,
         "pop_m": 16.15,
         "cbr": 22.98,
         "tfr": 2.83,
-        "births_m": 0.371
+        "births_m": 0.371,
+        "median_age": 21.18
       },
       {
         "year": 1976,
         "pop_m": 16.51,
         "cbr": 25.93,
         "tfr": 3.08,
-        "births_m": 0.428
+        "births_m": 0.428,
+        "median_age": 21.64
       },
       {
         "year": 1977,
         "pop_m": 16.825,
         "cbr": 25.02,
         "tfr": 2.895,
-        "births_m": 0.421
+        "births_m": 0.421,
+        "median_age": 22.09
       },
       {
         "year": 1978,
         "pop_m": 17.14,
         "cbr": 24.11,
         "tfr": 2.71,
-        "births_m": 0.413
+        "births_m": 0.413,
+        "median_age": 22.53
       },
       {
         "year": 1979,
         "pop_m": 17.475,
         "cbr": 23.75,
         "tfr": 2.615,
-        "births_m": 0.415
+        "births_m": 0.415,
+        "median_age": 22.97
       },
       {
         "year": 1980,
         "pop_m": 17.81,
         "cbr": 23.38,
         "tfr": 2.52,
-        "births_m": 0.416
+        "births_m": 0.416,
+        "median_age": 23.4
       },
       {
         "year": 1981,
         "pop_m": 18.135,
         "cbr": 22.73,
         "tfr": 2.42,
-        "births_m": 0.412
+        "births_m": 0.412,
+        "median_age": 23.82
       },
       {
         "year": 1982,
         "pop_m": 18.46,
         "cbr": 22.08,
         "tfr": 2.32,
-        "births_m": 0.408
+        "births_m": 0.408,
+        "median_age": 24.22
       },
       {
         "year": 1983,
         "pop_m": 18.735,
         "cbr": 20.84,
         "tfr": 2.185,
-        "births_m": 0.39
+        "births_m": 0.39,
+        "median_age": 24.61
       },
       {
         "year": 1984,
         "pop_m": 19.01,
         "cbr": 19.6,
         "tfr": 2.05,
-        "births_m": 0.373
+        "births_m": 0.373,
+        "median_age": 25.0
       },
       {
         "year": 1985,
         "pop_m": 19.26,
         "cbr": 18.04,
         "tfr": 1.88,
-        "births_m": 0.347
+        "births_m": 0.347,
+        "median_age": 25.39
       },
       {
         "year": 1986,
         "pop_m": 19.45,
         "cbr": 15.93,
         "tfr": 1.68,
-        "births_m": 0.31
+        "births_m": 0.31,
+        "median_age": 25.77
       },
       {
         "year": 1987,
         "pop_m": 19.675,
         "cbr": 16.59,
         "tfr": 1.77,
-        "births_m": 0.326
+        "births_m": 0.326,
+        "median_age": 26.16
       },
       {
         "year": 1988,
         "pop_m": 19.9,
         "cbr": 17.24,
         "tfr": 1.86,
-        "births_m": 0.343
+        "births_m": 0.343,
+        "median_age": 26.56
       },
       {
         "year": 1989,
         "pop_m": 20.15,
         "cbr": 16.89,
         "tfr": 1.835,
-        "births_m": 0.34
+        "births_m": 0.34,
+        "median_age": 26.97
       },
       {
         "year": 1990,
         "pop_m": 20.4,
         "cbr": 16.55,
         "tfr": 1.81,
-        "births_m": 0.338
+        "births_m": 0.338,
+        "median_age": 27.4
       },
       {
         "year": 1991,
         "pop_m": 20.6,
         "cbr": 16.04,
         "tfr": 1.77,
-        "births_m": 0.33
+        "births_m": 0.33,
+        "median_age": 27.84
       },
       {
         "year": 1992,
         "pop_m": 20.8,
         "cbr": 15.53,
         "tfr": 1.73,
-        "births_m": 0.323
+        "births_m": 0.323,
+        "median_age": 28.28
       },
       {
         "year": 1993,
         "pop_m": 20.99,
         "cbr": 15.43,
         "tfr": 1.745,
-        "births_m": 0.324
+        "births_m": 0.324,
+        "median_age": 28.74
       },
       {
         "year": 1994,
         "pop_m": 21.18,
         "cbr": 15.32,
         "tfr": 1.76,
-        "births_m": 0.324
+        "births_m": 0.324,
+        "median_age": 29.2
       },
       {
         "year": 1995,
         "pop_m": 21.36,
         "cbr": 15.5,
         "tfr": 1.78,
-        "births_m": 0.331
+        "births_m": 0.331,
+        "median_age": 29.66
       },
       {
         "year": 1996,
         "pop_m": 21.55,
         "cbr": 15.29,
         "tfr": 1.775,
-        "births_m": 0.329
+        "births_m": 0.329,
+        "median_age": 30.14
       },
       {
         "year": 1997,
         "pop_m": 21.74,
         "cbr": 15.07,
         "tfr": 1.77,
-        "births_m": 0.328
+        "births_m": 0.328,
+        "median_age": 30.62
       },
       {
         "year": 1998,
         "pop_m": 21.93,
         "cbr": 12.43,
         "tfr": 1.47,
-        "births_m": 0.273
+        "births_m": 0.273,
+        "median_age": 31.1
       },
       {
         "year": 1999,
         "pop_m": 22.09,
         "cbr": 12.89,
         "tfr": 1.56,
-        "births_m": 0.285
+        "births_m": 0.285,
+        "median_age": 31.6
       },
       {
         "year": 2000,
         "pop_m": 22.28,
         "cbr": 13.76,
         "tfr": 1.68,
-        "births_m": 0.307
+        "births_m": 0.307,
+        "median_age": 32.1
       },
       {
         "year": 2001,
         "pop_m": 22.41,
         "cbr": 11.65,
         "tfr": 1.4,
-        "births_m": 0.261
+        "births_m": 0.261,
+        "median_age": 32.61
       },
       {
         "year": 2002,
         "pop_m": 22.52,
         "cbr": 11.02,
         "tfr": 1.34,
-        "births_m": 0.248
+        "births_m": 0.248,
+        "median_age": 33.14
       },
       {
         "year": 2003,
         "pop_m": 22.6,
         "cbr": 10.06,
         "tfr": 1.24,
-        "births_m": 0.227
+        "births_m": 0.227,
+        "median_age": 33.67
       },
       {
         "year": 2004,
         "pop_m": 22.69,
         "cbr": 9.56,
         "tfr": 1.18,
-        "births_m": 0.217
+        "births_m": 0.217,
+        "median_age": 34.22
       },
       {
         "year": 2005,
         "pop_m": 22.77,
         "cbr": 9.06,
         "tfr": 1.12,
-        "births_m": 0.206
+        "births_m": 0.206,
+        "median_age": 34.77
       },
       {
         "year": 2006,
         "pop_m": 22.88,
         "cbr": 8.96,
         "tfr": 1.12,
-        "births_m": 0.205
+        "births_m": 0.205,
+        "median_age": 35.32
       },
       {
         "year": 2007,
         "pop_m": 22.96,
         "cbr": 8.92,
         "tfr": 1.1,
-        "births_m": 0.205
+        "births_m": 0.205,
+        "median_age": 35.87
       },
       {
         "year": 2008,
         "pop_m": 23.04,
         "cbr": 8.64,
         "tfr": 1.05,
-        "births_m": 0.199
+        "births_m": 0.199,
+        "median_age": 36.42
       },
       {
         "year": 2009,
         "pop_m": 23.12,
         "cbr": 8.29,
         "tfr": 1.03,
-        "births_m": 0.192
+        "births_m": 0.192,
+        "median_age": 36.96
       },
       {
         "year": 2010,
         "pop_m": 23.16,
         "cbr": 7.21,
         "tfr": 0.9,
-        "births_m": 0.167
+        "births_m": 0.167,
+        "median_age": 37.5
       },
       {
         "year": 2011,
         "pop_m": 23.22,
         "cbr": 8.48,
         "tfr": 1.07,
-        "births_m": 0.197
+        "births_m": 0.197,
+        "median_age": 38.03
       },
       {
         "year": 2012,
         "pop_m": 23.32,
         "cbr": 9.86,
         "tfr": 1.27,
-        "births_m": 0.23
+        "births_m": 0.23,
+        "median_age": 38.55
       },
       {
         "year": 2013,
         "pop_m": 23.37,
         "cbr": 8.53,
         "tfr": 1.07,
-        "births_m": 0.199
+        "births_m": 0.199,
+        "median_age": 39.06
       },
       {
         "year": 2014,
         "pop_m": 23.43,
         "cbr": 8.99,
         "tfr": 1.17,
-        "births_m": 0.211
+        "births_m": 0.211,
+        "median_age": 39.58
       },
       {
         "year": 2015,
         "pop_m": 23.49,
         "cbr": 9.1,
         "tfr": 1.18,
-        "births_m": 0.214
+        "births_m": 0.214,
+        "median_age": 40.09
       },
       {
         "year": 2016,
         "pop_m": 23.54,
         "cbr": 8.86,
         "tfr": 1.17,
-        "births_m": 0.209
+        "births_m": 0.209,
+        "median_age": 40.6
       },
       {
         "year": 2017,
         "pop_m": 23.57,
         "cbr": 8.23,
         "tfr": 1.13,
-        "births_m": 0.194
+        "births_m": 0.194,
+        "median_age": 41.12
       },
       {
         "year": 2018,
         "pop_m": 23.59,
         "cbr": 7.7,
         "tfr": 1.06,
-        "births_m": 0.182
+        "births_m": 0.182,
+        "median_age": 41.64
       },
       {
         "year": 2019,
         "pop_m": 23.6,
         "cbr": 7.53,
         "tfr": 1.05,
-        "births_m": 0.178
+        "births_m": 0.178,
+        "median_age": 42.16
       },
       {
         "year": 2020,
         "pop_m": 23.56,
         "cbr": 7.01,
         "tfr": 0.99,
-        "births_m": 0.165
+        "births_m": 0.165,
+        "median_age": 42.7
       },
       {
         "year": 2021,
         "pop_m": 23.38,
         "cbr": 6.55,
         "tfr": 0.98,
-        "births_m": 0.153
+        "births_m": 0.153,
+        "median_age": 43.25
       },
       {
         "year": 2022,
         "pop_m": 23.26,
         "cbr": 5.96,
         "tfr": 0.87,
-        "births_m": 0.139
+        "births_m": 0.139,
+        "median_age": 43.83
       },
       {
         "year": 2023,
         "pop_m": 23.42,
         "cbr": 5.82,
         "tfr": 0.87,
-        "births_m": 0.136
+        "births_m": 0.136,
+        "median_age": 44.41
       },
       {
         "year": 2024,
         "pop_m": 23.4,
         "cbr": 5.76,
         "tfr": 0.89,
-        "births_m": 0.135
+        "births_m": 0.135,
+        "median_age": 45.01
       },
       {
         "year": 2025,
         "pop_m": 23.3,
         "cbr": 4.62,
         "tfr": 0.7,
-        "births_m": 0.108
+        "births_m": 0.108,
+        "median_age": 45.6
       },
       {
         "year": 2026,
         "pop_m": 23.19,
         "cbr": 4.05,
         "tfr": 0.66,
-        "births_m": 0.094
+        "births_m": 0.094,
+        "median_age": 46.2
       },
       {
         "year": 2027,
         "pop_m": 23.06,
         "cbr": 3.98,
         "tfr": 0.668,
-        "births_m": 0.092
+        "births_m": 0.092,
+        "median_age": 46.82
       },
       {
         "year": 2028,
         "pop_m": 22.934,
         "cbr": 3.98,
         "tfr": 0.682,
-        "births_m": 0.091
+        "births_m": 0.091,
+        "median_age": 47.43
       },
       {
         "year": 2029,
         "pop_m": 22.809,
         "cbr": 4.0,
         "tfr": 0.699,
-        "births_m": 0.091
+        "births_m": 0.091,
+        "median_age": 48.03
       },
       {
         "year": 2030,
         "pop_m": 22.684,
         "cbr": 4.0,
         "tfr": 0.71,
-        "births_m": 0.091
+        "births_m": 0.091,
+        "median_age": 48.6
       },
       {
         "year": 2031,
         "pop_m": 22.556,
         "cbr": 3.97,
         "tfr": 0.717,
-        "births_m": 0.09
+        "births_m": 0.09,
+        "median_age": 49.16
       },
       {
         "year": 2032,
         "pop_m": 22.423,
         "cbr": 3.94,
         "tfr": 0.723,
-        "births_m": 0.088
+        "births_m": 0.088,
+        "median_age": 49.72
       },
       {
         "year": 2033,
         "pop_m": 22.282,
         "cbr": 3.91,
         "tfr": 0.729,
-        "births_m": 0.087
+        "births_m": 0.087,
+        "median_age": 50.27
       },
       {
         "year": 2034,
         "pop_m": 22.132,
         "cbr": 3.87,
         "tfr": 0.735,
-        "births_m": 0.086
+        "births_m": 0.086,
+        "median_age": 50.83
       },
       {
         "year": 2035,
         "pop_m": 21.97,
         "cbr": 3.84,
         "tfr": 0.74,
-        "births_m": 0.084
+        "births_m": 0.084,
+        "median_age": 51.38
       },
       {
         "year": 2036,
         "pop_m": 21.798,
         "cbr": 3.8,
         "tfr": 0.745,
-        "births_m": 0.083
+        "births_m": 0.083,
+        "median_age": 51.92
       },
       {
         "year": 2037,
         "pop_m": 21.618,
         "cbr": 3.76,
         "tfr": 0.749,
-        "births_m": 0.081
+        "births_m": 0.081,
+        "median_age": 52.44
       },
       {
         "year": 2038,
         "pop_m": 21.432,
         "cbr": 3.73,
         "tfr": 0.753,
-        "births_m": 0.08
+        "births_m": 0.08,
+        "median_age": 52.95
       },
       {
         "year": 2039,
         "pop_m": 21.24,
         "cbr": 3.69,
         "tfr": 0.757,
-        "births_m": 0.078
+        "births_m": 0.078,
+        "median_age": 53.44
       },
       {
         "year": 2040,
         "pop_m": 21.043,
         "cbr": 3.65,
         "tfr": 0.76,
-        "births_m": 0.077
+        "births_m": 0.077,
+        "median_age": 53.9
       },
       {
         "year": 2041,
         "pop_m": 20.839,
         "cbr": 3.61,
         "tfr": 0.763,
-        "births_m": 0.075
+        "births_m": 0.075,
+        "median_age": 54.34
       },
       {
         "year": 2042,
         "pop_m": 20.631,
         "cbr": 3.57,
         "tfr": 0.766,
-        "births_m": 0.074
+        "births_m": 0.074,
+        "median_age": 54.76
       },
       {
         "year": 2043,
         "pop_m": 20.418,
         "cbr": 3.53,
         "tfr": 0.769,
-        "births_m": 0.072
+        "births_m": 0.072,
+        "median_age": 55.16
       },
       {
         "year": 2044,
         "pop_m": 20.201,
         "cbr": 3.49,
         "tfr": 0.771,
-        "births_m": 0.07
+        "births_m": 0.07,
+        "median_age": 55.55
       },
       {
         "year": 2045,
         "pop_m": 19.98,
         "cbr": 3.45,
         "tfr": 0.774,
-        "births_m": 0.069
+        "births_m": 0.069,
+        "median_age": 55.92
       },
       {
         "year": 2046,
         "pop_m": 19.753,
         "cbr": 3.41,
         "tfr": 0.776,
-        "births_m": 0.067
+        "births_m": 0.067,
+        "median_age": 56.28
       },
       {
         "year": 2047,
         "pop_m": 19.52,
         "cbr": 3.36,
         "tfr": 0.778,
-        "births_m": 0.066
+        "births_m": 0.066,
+        "median_age": 56.62
       },
       {
         "year": 2048,
         "pop_m": 19.28,
         "cbr": 3.32,
         "tfr": 0.78,
-        "births_m": 0.064
+        "births_m": 0.064,
+        "median_age": 56.96
       },
       {
         "year": 2049,
         "pop_m": 19.036,
         "cbr": 3.29,
         "tfr": 0.782,
-        "births_m": 0.063
+        "births_m": 0.063,
+        "median_age": 57.28
       },
       {
         "year": 2050,
         "pop_m": 18.787,
         "cbr": 3.25,
         "tfr": 0.783,
-        "births_m": 0.061
+        "births_m": 0.061,
+        "median_age": 57.6
       },
       {
         "year": 2051,
         "pop_m": 18.535,
         "cbr": 3.21,
         "tfr": 0.785,
-        "births_m": 0.06
+        "births_m": 0.06,
+        "median_age": 57.91
       },
       {
         "year": 2052,
         "pop_m": 18.28,
         "cbr": 3.18,
         "tfr": 0.786,
-        "births_m": 0.058
+        "births_m": 0.058,
+        "median_age": 58.22
       },
       {
         "year": 2053,
         "pop_m": 18.024,
         "cbr": 3.15,
         "tfr": 0.788,
-        "births_m": 0.057
+        "births_m": 0.057,
+        "median_age": 58.51
       },
       {
         "year": 2054,
         "pop_m": 17.767,
         "cbr": 3.11,
         "tfr": 0.789,
-        "births_m": 0.055
+        "births_m": 0.055,
+        "median_age": 58.8
       },
       {
         "year": 2055,
         "pop_m": 17.51,
         "cbr": 3.08,
         "tfr": 0.79,
-        "births_m": 0.054
+        "births_m": 0.054,
+        "median_age": 59.07
       },
       {
         "year": 2056,
         "pop_m": 17.252,
         "cbr": 3.05,
         "tfr": 0.791,
-        "births_m": 0.053
+        "births_m": 0.053,
+        "median_age": 59.33
       },
       {
         "year": 2057,
         "pop_m": 16.991,
         "cbr": 3.02,
         "tfr": 0.792,
-        "births_m": 0.051
+        "births_m": 0.051,
+        "median_age": 59.58
       },
       {
         "year": 2058,
         "pop_m": 16.727,
         "cbr": 2.99,
         "tfr": 0.793,
-        "births_m": 0.05
+        "births_m": 0.05,
+        "median_age": 59.81
       },
       {
         "year": 2059,
         "pop_m": 16.462,
         "cbr": 2.97,
         "tfr": 0.793,
-        "births_m": 0.049
+        "births_m": 0.049,
+        "median_age": 60.01
       },
       {
         "year": 2060,
         "pop_m": 16.194,
         "cbr": 2.95,
         "tfr": 0.794,
-        "births_m": 0.048
+        "births_m": 0.048,
+        "median_age": 60.2
       },
       {
         "year": 2061,
         "pop_m": 15.926,
         "cbr": 2.93,
         "tfr": 0.794,
-        "births_m": 0.047
+        "births_m": 0.047,
+        "median_age": 60.37
       },
       {
         "year": 2062,
         "pop_m": 15.657,
         "cbr": 2.92,
         "tfr": 0.794,
-        "births_m": 0.046
+        "births_m": 0.046,
+        "median_age": 60.53
       },
       {
         "year": 2063,
         "pop_m": 15.388,
         "cbr": 2.9,
         "tfr": 0.794,
-        "births_m": 0.045
+        "births_m": 0.045,
+        "median_age": 60.69
       },
       {
         "year": 2064,
         "pop_m": 15.118,
         "cbr": 2.89,
         "tfr": 0.794,
-        "births_m": 0.044
+        "births_m": 0.044,
+        "median_age": 60.84
       },
       {
         "year": 2065,
         "pop_m": 14.85,
         "cbr": 2.87,
         "tfr": 0.795,
-        "births_m": 0.043
+        "births_m": 0.043,
+        "median_age": 60.98
       },
       {
         "year": 2066,
         "pop_m": 14.579,
         "cbr": 2.86,
         "tfr": 0.795,
-        "births_m": 0.042
+        "births_m": 0.042,
+        "median_age": 61.11
       },
       {
         "year": 2067,
         "pop_m": 14.302,
         "cbr": 2.85,
         "tfr": 0.795,
-        "births_m": 0.041
+        "births_m": 0.041,
+        "median_age": 61.23
       },
       {
         "year": 2068,
         "pop_m": 14.022,
         "cbr": 2.84,
         "tfr": 0.795,
-        "births_m": 0.04
+        "births_m": 0.04,
+        "median_age": 61.35
       },
       {
         "year": 2069,
         "pop_m": 13.74,
         "cbr": 2.83,
         "tfr": 0.795,
-        "births_m": 0.039
+        "births_m": 0.039,
+        "median_age": 61.46
       },
       {
         "year": 2070,
         "pop_m": 13.46,
         "cbr": 2.83,
         "tfr": 0.796,
-        "births_m": 0.038
+        "births_m": 0.038,
+        "median_age": 61.57
       },
       {
         "year": 2071,
         "pop_m": 13.183,
         "cbr": 2.82,
         "tfr": 0.796,
-        "births_m": 0.037
+        "births_m": 0.037,
+        "median_age": 61.66
       },
       {
         "year": 2072,
         "pop_m": 12.911,
         "cbr": 2.81,
         "tfr": 0.797,
-        "births_m": 0.036
+        "births_m": 0.036,
+        "median_age": 61.76
       },
       {
         "year": 2073,
         "pop_m": 12.647,
         "cbr": 2.81,
         "tfr": 0.798,
-        "births_m": 0.036
+        "births_m": 0.036,
+        "median_age": 61.84
       },
       {
         "year": 2074,
         "pop_m": 12.393,
         "cbr": 2.8,
         "tfr": 0.799,
-        "births_m": 0.035
+        "births_m": 0.035,
+        "median_age": 61.92
       },
       {
         "year": 2075,
         "pop_m": 12.15,
         "cbr": 2.8,
         "tfr": 0.8,
-        "births_m": 0.034
+        "births_m": 0.034,
+        "median_age": 62.0
       },
       {
         "year": 2076,
         "pop_m": 11.916,
         "cbr": 2.8,
         "tfr": 0.801,
-        "births_m": 0.033
+        "births_m": 0.033,
+        "median_age": 62.07
       },
       {
         "year": 2077,
         "pop_m": 11.684,
         "cbr": 2.8,
         "tfr": 0.803,
-        "births_m": 0.033
+        "births_m": 0.033,
+        "median_age": 62.13
       },
       {
         "year": 2078,
         "pop_m": 11.456,
         "cbr": 2.8,
         "tfr": 0.804,
-        "births_m": 0.032
+        "births_m": 0.032,
+        "median_age": 62.18
       },
       {
         "year": 2079,
         "pop_m": 11.231,
         "cbr": 2.8,
         "tfr": 0.806,
-        "births_m": 0.031
+        "births_m": 0.031,
+        "median_age": 62.23
       },
       {
         "year": 2080,
         "pop_m": 11.009,
         "cbr": 2.8,
         "tfr": 0.808,
-        "births_m": 0.031
+        "births_m": 0.031,
+        "median_age": 62.27
       },
       {
         "year": 2081,
         "pop_m": 10.79,
         "cbr": 2.8,
         "tfr": 0.81,
-        "births_m": 0.03
+        "births_m": 0.03,
+        "median_age": 62.3
       },
       {
         "year": 2082,
         "pop_m": 10.574,
         "cbr": 2.81,
         "tfr": 0.812,
-        "births_m": 0.03
+        "births_m": 0.03,
+        "median_age": 62.33
       },
       {
         "year": 2083,
         "pop_m": 10.361,
         "cbr": 2.81,
         "tfr": 0.814,
-        "births_m": 0.029
+        "births_m": 0.029,
+        "median_age": 62.35
       },
       {
         "year": 2084,
         "pop_m": 10.151,
         "cbr": 2.81,
         "tfr": 0.816,
-        "births_m": 0.029
+        "births_m": 0.029,
+        "median_age": 62.36
       },
       {
         "year": 2085,
         "pop_m": 9.944,
         "cbr": 2.82,
         "tfr": 0.818,
-        "births_m": 0.028
+        "births_m": 0.028,
+        "median_age": 62.38
       },
       {
         "year": 2086,
         "pop_m": 9.74,
         "cbr": 2.83,
         "tfr": 0.82,
-        "births_m": 0.028
+        "births_m": 0.028,
+        "median_age": 62.39
       },
       {
         "year": 2087,
         "pop_m": 9.538,
         "cbr": 2.83,
         "tfr": 0.822,
-        "births_m": 0.027
+        "births_m": 0.027,
+        "median_age": 62.39
       },
       {
         "year": 2088,
         "pop_m": 9.339,
         "cbr": 2.84,
         "tfr": 0.824,
-        "births_m": 0.027
+        "births_m": 0.027,
+        "median_age": 62.4
       },
       {
         "year": 2089,
         "pop_m": 9.143,
         "cbr": 2.84,
         "tfr": 0.826,
-        "births_m": 0.026
+        "births_m": 0.026,
+        "median_age": 62.4
       },
       {
         "year": 2090,
         "pop_m": 8.95,
         "cbr": 2.85,
         "tfr": 0.828,
-        "births_m": 0.026
+        "births_m": 0.026,
+        "median_age": 62.4
       },
       {
         "year": 2091,
         "pop_m": 8.764,
         "cbr": 2.86,
         "tfr": 0.831,
-        "births_m": 0.025
+        "births_m": 0.025,
+        "median_age": 62.39
       },
       {
         "year": 2092,
         "pop_m": 8.589,
         "cbr": 2.86,
         "tfr": 0.833,
-        "births_m": 0.025
+        "births_m": 0.025,
+        "median_age": 62.37
       },
       {
         "year": 2093,
         "pop_m": 8.423,
         "cbr": 2.87,
         "tfr": 0.835,
-        "births_m": 0.024
+        "births_m": 0.024,
+        "median_age": 62.34
       },
       {
         "year": 2094,
         "pop_m": 8.264,
         "cbr": 2.88,
         "tfr": 0.837,
-        "births_m": 0.024
+        "births_m": 0.024,
+        "median_age": 62.3
       },
       {
         "year": 2095,
         "pop_m": 8.11,
         "cbr": 2.9,
         "tfr": 0.839,
-        "births_m": 0.023
+        "births_m": 0.023,
+        "median_age": 62.25
       },
       {
         "year": 2096,
         "pop_m": 7.959,
         "cbr": 2.91,
         "tfr": 0.842,
-        "births_m": 0.023
+        "births_m": 0.023,
+        "median_age": 62.2
       },
       {
         "year": 2097,
         "pop_m": 7.81,
         "cbr": 2.92,
         "tfr": 0.844,
-        "births_m": 0.023
+        "births_m": 0.023,
+        "median_age": 62.15
       },
       {
         "year": 2098,
         "pop_m": 7.66,
         "cbr": 2.93,
         "tfr": 0.846,
-        "births_m": 0.022
+        "births_m": 0.022,
+        "median_age": 62.09
       },
       {
         "year": 2099,
         "pop_m": 7.507,
         "cbr": 2.94,
         "tfr": 0.848,
-        "births_m": 0.022
+        "births_m": 0.022,
+        "median_age": 62.04
       },
       {
         "year": 2100,
         "pop_m": 7.35,
         "cbr": 2.95,
         "tfr": 0.85,
-        "births_m": 0.022
+        "births_m": 0.022,
+        "median_age": 62.0
       }
     ]
   }
